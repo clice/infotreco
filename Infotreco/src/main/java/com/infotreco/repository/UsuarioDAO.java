@@ -19,7 +19,6 @@ public class UsuarioDAO {
     }
 
 
-
     ////////////////////MÉTODO PARA SALVAR OU ALTERAR AS INFORMAÇÕES DO USUARIO////////////////////
     public Usuario salvar(Usuario usuario) throws Exception {
         EntityManager em = getEM();
@@ -108,15 +107,9 @@ public class UsuarioDAO {
         }
     }
     
-    /*
-    public static void main(String[] args) {
-        FabricaDeConexao fab = new FabricaDeConexao();
-        fab.abrirConexao();
-    }*/
 
     public void LoginUsuario(JTextField ctLoginUsuario, JPasswordField pwSenhaUsuario) {
         throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
 }
-
