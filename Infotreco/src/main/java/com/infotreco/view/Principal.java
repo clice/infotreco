@@ -64,30 +64,28 @@ public class Principal extends JFrame {
 		mnCadastrar.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\cadastrar.png"));
 		menuBar.add(mnCadastrar);
 
-		JMenuItem mntmNewMenuItem = new JMenuItem("Consulta");
-		mntmNewMenuItem.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\consulta12.png"));
-		mnCadastrar.add(mntmNewMenuItem);
+		JMenuItem mntmCadastrarConsulta = new JMenuItem("Consulta");
+		mntmCadastrarConsulta.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\consulta12.png"));
+		mnCadastrar.add(mntmCadastrarConsulta);
 
-		JMenuItem mntmNewMenuItem_1 = new JMenuItem("Dentista");
-		mntmNewMenuItem_1.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\dentista12.png"));
-		mnCadastrar.add(mntmNewMenuItem_1);
+		JMenuItem mntmCadastrarDentista = new JMenuItem("Dentista");
+		mntmCadastrarDentista.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\dentista12.png"));
+		mnCadastrar.add(mntmCadastrarDentista);
 
-		JMenuItem mntmNewMenuItem_2 = new JMenuItem("Paciente");
-		mntmNewMenuItem_2.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\paciente12.png"));
-		mnCadastrar.add(mntmNewMenuItem_2);
-
-
+		JMenuItem mntmCadastrarPaciente = new JMenuItem("Paciente");
+		mntmCadastrarPaciente.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\paciente12.png"));
+		mnCadastrar.add(mntmCadastrarPaciente);
 		
-		JMenuItem mntmNewMenuItem_3 = new JMenuItem("Usuário");
-		mntmNewMenuItem_3.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		JMenuItem mntmCadastrarUsuario = new JMenuItem("Usuário");
+		mntmCadastrarUsuario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
 				CadastroUsuario ca = new CadastroUsuario();
 				ca.setLocationRelativeTo(null);
 		    	ca.setVisible(true);
 			}
 		});
-		mntmNewMenuItem_3.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\user12.png"));
-		mnCadastrar.add(mntmNewMenuItem_3);
+		mntmCadastrarUsuario.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\user12.png"));
+		mnCadastrar.add(mntmCadastrarUsuario);
 
 		JMenu mnListar = new JMenu("Listar");
 		mnListar.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\List-12.png"));
@@ -105,9 +103,16 @@ public class Principal extends JFrame {
 		mntmPacientes.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\paciente12.png"));
 		mnListar.add(mntmPacientes);
 		
-		JMenuItem mntmUsurios = new JMenuItem("Usuários");
-		mntmUsurios.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\user12.png"));
-		mnListar.add(mntmUsurios);
+		JMenuItem mntmUsuarios = new JMenuItem("Usuários");
+		mntmUsuarios.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				ListaUsuario lu = new ListaUsuario();
+				lu.setLocationRelativeTo(null);
+				lu.setVisible(true);
+			}
+		});
+		mntmUsuarios.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\user12.png"));
+		mnListar.add(mntmUsuarios);
 
 		JMenu mnSair = new JMenu("Sair");
 		mnSair.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\sair12.png"));

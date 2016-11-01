@@ -62,22 +62,6 @@ public class Login extends JFrame {
 	 * 
 	 * @throws SQLException
 	 */
-	/*
-	 * @SuppressWarnings("deprecation") public void acessarSistema() { try {
-	 * Conexao conexao = new Conexao(); conexao.abrirConexao(); conexao.stmt =
-	 * conexao.con.createStatement();
-	 * 
-	 * conexao.rs.first(); if
-	 * (tfLoginUsuario.getText().equals(conexao.rs.getString("nomeUsuario")) &&
-	 * pwSenhaUsuario.getText().equals(conexao.rs.getString("senhaUsuario"))) {
-	 * JOptionPane.showMessageDialog(null, "Acesso permitido!"); } else {
-	 * JOptionPane.showMessageDialog(null, "Acesso negado!"); }
-	 * }catch(SQLException e) {
-	 * 
-	 * } /* UsuarioDAO usuarioDAO = new UsuarioDAO(); (tfLoginUsuario.getText(),
-	 * pwSenhaUsuario.getText());
-	 */
-
 	public Login() {
 		setIconImage(
 				Toolkit.getDefaultToolkit().getImage("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\login50.png"));
@@ -140,29 +124,6 @@ public class Login extends JFrame {
 				} else {
 					JOptionPane.showMessageDialog(null, "Login ou Senha Incorretos");
 				}
-
-				/*
-				 * Acesso a = new Acesso(); a.Acesso(tfLoginUsuario.getText(),
-				 * pwSenhaUsuario.getText()); if(a.acesso == true){ Principal p
-				 * = new Principal(); p.show(); p.setExtendedState(new
-				 * Principal().MAXIMIZED_BOTH); dispose(); }
-				 * 
-				 * if(a.acesso == false){ tfLoginUsuario.setText("");
-				 * pwSenhaUsuario.setText(""); tfLoginUsuario.requestFocus(); }
-				 * 
-				 * a.acesso = false;
-				 */
-
-				/*
-				 * @Override public void actionPerformed(ActionEvent e) { String
-				 * senha = String.valueOf(pwSenhaUsuario.getPassword());
-				 * if(tfLoginUsuario.getText().equals("java7") &&
-				 * senha.equals("java7")){ JOptionPane.showMessageDialog(null,
-				 * "Acesso permitido!"); dispose(); Principal p = new
-				 * Principal(); p.setVisible(true); }else{
-				 * JOptionPane.showMessageDialog(null,
-				 * "Login ou Senha incorretas"); }
-				 */
 
 			}
 		});

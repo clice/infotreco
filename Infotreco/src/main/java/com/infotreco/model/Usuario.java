@@ -62,8 +62,8 @@ public class Usuario {
 		return idUsuario;
 	}
 
-	public void setIdUsuario(int i) {/*Long idUsuario*/
-		this.idUsuario = (long) i;
+	public void setIdUsuario(long idUsuario) {/*Long idUsuario*/
+		this.idUsuario = idUsuario;
 	}
 
 	public String getNomeUsuario() {

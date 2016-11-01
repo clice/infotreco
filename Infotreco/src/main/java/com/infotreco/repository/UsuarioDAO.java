@@ -1,16 +1,14 @@
 package com.infotreco.repository;
 
-
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-
 import com.infotreco.model.Usuario;
 
-public class UsuarioDAO {
+public class UsuarioDAO extends GenericDAO<Usuario> {
 
 	/**Váriavel estática que definirá se o acesso (Autenticação) realmente aconteceu */
 	public static boolean acesso;
@@ -38,7 +36,7 @@ public class UsuarioDAO {
 			/**Se  os dados que foram passados existirem no banco de dados então pegamos esses dados e passamos para o objeto que foi instanciado */
 			if (tabela.next()) {
 				/**Repare que para pegar os dados temos que usar o tabela.get... */
-				user.setIdUsuario(tabela.getInt("idUsuario"));
+				user.setIdUsuario(tabela.getLong("idUsuario"));
 				user.setNomeUsuario(tabela.getString("nomeUsuario"));
 				user.setLoginUsuario(tabela.getString("loginUsuario"));
 				user.setSenhaUsuario(tabela.getString("senhaUsuario"));
