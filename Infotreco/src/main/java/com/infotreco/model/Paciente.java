@@ -1,179 +1,172 @@
 package com.infotreco.model;
 
-
-
-import java.util.Date;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
-
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
 
 public class Paciente {
 
-@Id //INDICA QUE É UMA CHAVE PRIMARIA
-@GeneratedValue(strategy = GenerationType.IDENTITY)
+	//////////////////// ATRIBUTOS////////////////////
+	@Id
+	@GeneratedValue
+	private Long idPaciente;
 
-////////////////////ATRIBUTOS DO PACIENTE////////////////////
-private Long idPaciente;
-private String nomePaciente;
+	@Column(nullable = false, length = 200)
+	private String nomePaciente;
 
-@Temporal(TemporalType.DATE)
-private Date dataNascimentoPaciente;
-private String numeroProntuario;
-private String enderecoPaciente;
-private String telPaciente;
-private String ufPaciente;
-private String cidadePaciente;
-private String bairroPaciente;
-private String cepPaciente;
-private String cpfPaciente;
-private String emailPaciente;
-private String estadoCivilPaciente;
-private String sexoPaciente;
+	@Column(length = 20)
+	private String cpfPaciente;
 
-// @ManyToOne(cascade = CascadeType.ALL)
-//private Paciente paciente;
+	@Column(length = 10)
+	private String dataNascimentoPaciente;
 
-////////////////////CONSTRUTOR PACIENTE////////////////////
-public Paciente() {
+	@Column(length = 10)
+	private String numeroProntuario;
 
-}
+	@Column(length = 200)
+	private String enderecoPaciente;
 
-////////////////////METODOS DO DENTISTA////////////////////
-////////////////////GET E SET PACIENTE////////////////////
-/*public void setPaciente(Paciente paciente) {
-this.paciente = paciente;
-}
+	@Column(length = 30)
+	private String estadoPaciente;
 
-public Paciente getPaciente() {
-return paciente;
-}*/
+	@Column(length = 15)
+	private String telPaciente;
 
-////////////////////GET E SET IDPACIENTE////////////////////
-public Long getIdPaciente() {
-return idPaciente;
-}
+	@Column(length = 30)
+	private String cidadePaciente;
 
-public void setIdPaciente(Long idPaciente) {
-this.idPaciente = idPaciente;
-}
+	@Column(length = 30)
+	private String bairroPaciente;
 
-////////////////////GET E SET NOMEPACIENTE////////////////////
-public String getNomePaciente() {
-return nomePaciente;
-}
+	@Column(length = 10)
+	private String cepPaciente;
 
-public void setNomePaciente(String nomePaciente) {
-this.nomePaciente = nomePaciente;
-}
+	@Column(length = 10)
+	private String sexoPaciente;
 
-////////////////////GET E SET DATANASCIMENTOPACIENTE////////////////////
-public Date getDataNascimentoPaciente() {
-return dataNascimentoPaciente;
-}
+	@Column(length = 30)
+	private String emailPaciente;
 
-public void setDataNascimentoPaciente(Date dataNascimentoPaciente) {
-this.dataNascimentoPaciente = dataNascimentoPaciente;
-}
+	@Column(length = 20)
+	private String estadoCivilPaciente;
 
-////////////////////GET E SET ENDERECOPACIENTE////////////////////
-public String getEnderecoPaciente() {
-return enderecoPaciente;
-}
+	//////////////////// CONSTRUTOR////////////////////
+	public Paciente() {
 
-public void setEnderecoPaciente(String enderecoPaciente) {
-this.enderecoPaciente = enderecoPaciente;
-}
+	}
 
-////////////////////GET E SET TELPACIENTE////////////////////
-public String getTelPaciente() {
-return telPaciente;
-}
+	//////////////////// METODOS////////////////////
+	public Long getIdPaciente() {
+		return idPaciente;
+	}
 
-public void setTelPaciente(String telPaciente) {
-this.telPaciente = telPaciente;
-}
+	public void setIdPaciente(Long idPaciente) {
+		this.idPaciente = idPaciente;
+	}
 
-////////////////////GET E SET UFPACIENTE////////////////////
-public String getUfPaciente() {
-return ufPaciente;
-}
+	public String getNomePaciente() {
+		return nomePaciente;
+	}
 
-public void setUfPaciente(String ufPaciente) {
-this.ufPaciente = ufPaciente;
-}
+	public void setNomePaciente(String nomePaciente) {
+		this.nomePaciente = nomePaciente;
+	}
 
-////////////////////GET E SET CIDADEPACIENTE////////////////////
-public String getCidadePaciente() {
-return cidadePaciente;
-}
+	public String getCPFPaciente() {
+		return cpfPaciente;
+	}
 
-public void setCidadePaciente(String cidadePaciente) {
-this.cidadePaciente = cidadePaciente;
-}
+	public void setCPFPaciente(String cpfPaciente) {
+		this.cpfPaciente = cpfPaciente;
+	}
 
-////////////////////GET E SET BAIRROPACIENTE////////////////////
-public String getBairroPaciente() {
-return bairroPaciente;
-}
+	public String getDataNascimentoPaciente() {
+		return dataNascimentoPaciente;
+	}
 
-public void setBairroPaciente(String bairroPaciente) {
-this.bairroPaciente = bairroPaciente;
-}
+	public void setDataNascimentoPaciente(String dataNascimentoPaciente) {
+		this.dataNascimentoPaciente = dataNascimentoPaciente;
+	}
 
-////////////////////GET E SET CEPPACIENTE////////////////////
-public String getCepPaciente() {
-return cepPaciente;
-}
+	public String getEnderecoPaciente() {
+		return enderecoPaciente;
+	}
 
-public void setCepPaciente(String cepPaciente) {
-this.cepPaciente = cepPaciente;
-}
+	public void setEnderecoPaciente(String enderecoPaciente) {
+		this.enderecoPaciente = enderecoPaciente;
+	}
 
-////////////////////GET E SET CPFPACIENTE////////////////////
-public String getCpfPaciente() {
-return cpfPaciente;
-}
+	public String getEstadoPaciente() {
+		return estadoPaciente;
+	}
 
-public void setCpfPaciente(String cpfPaciente) {
-this.cpfPaciente = cpfPaciente;
-}
+	public void setEstadoPaciente(String estadoPaciente) {
+		this.estadoPaciente = estadoPaciente;
+	}
 
-////////////////////GET E SET EMAILPACIENTE////////////////////
-public String getEmailPaciente() {
-return emailPaciente;
-}
+	public String getTelPaciente() {
+		return telPaciente;
+	}
 
-public void setEmailPaciente(String emailPaciente) {
-this.emailPaciente = emailPaciente;
-}
+	public void setTelPaciente(String telPaciente) {
+		this.telPaciente = telPaciente;
+	}
 
-////////////////////GET E SET NUMEROPRONTUARIO////////////////////
-public String getNumeroProntuario() {
-return numeroProntuario;
-}
+	public String getCidadePaciente() {
+		return cidadePaciente;
+	}
 
-public void setNumeroProntuario(String numeroProntuario) {
-this.numeroProntuario = numeroProntuario;
-}
-////////////////////GET E SET ESTADOCIVIL////////////////////
+	public void setCidadePaciente(String cidadePaciente) {
+		this.cidadePaciente = cidadePaciente;
+	}
 
-public String getEstadoCivilPaciente() {
-return estadoCivilPaciente;
-}
+	public String getBairroPaciente() {
+		return bairroPaciente;
+	}
 
-public void setEstadoCivilPaciente(String estadoCivilPaciente) {
-this.estadoCivilPaciente = estadoCivilPaciente;
-}
-////////////////////GET E SET SEXOPACIENTE////////////////////
-public String getSexoPaciente() {
-return sexoPaciente;
-}
+	public void setBairroPaciente(String bairroPaciente) {
+		this.bairroPaciente = bairroPaciente;
+	}
 
-public void setSexoPaciente(String sexoPaciente) {
-this.sexoPaciente = sexoPaciente;
-}
+	public String getCEPPaciente() {
+		return cepPaciente;
+	}
+
+	public void setCEPPaciente(String cepPaciente) {
+		this.cepPaciente = cepPaciente;
+	}
+
+	public String getSexoPaciente() {
+		return sexoPaciente;
+	}
+
+	public void setSexoPaciente(String sexoPaciente) {
+		this.sexoPaciente = sexoPaciente;
+	}
+
+	public String getNumeroProntuarioPaciente() {
+		return numeroProntuario;
+	}
+
+	public void setNumeroProntuario(String numeroProntuario) {
+		this.numeroProntuario = numeroProntuario;
+	}
+
+	public String getEmailPaciente() {
+		return emailPaciente;
+	}
+
+	public void setEmailPaciente(String emailPaciente) {
+		this.emailPaciente = emailPaciente;
+	}
+
+	public String getEstadoCivilPaciente() {
+		return estadoCivilPaciente;
+	}
+
+	public void setEstadoCivilPaciente(String estadoCivilPaciente) {
+		this.estadoCivilPaciente = estadoCivilPaciente;
+	}
 
 }

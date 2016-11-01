@@ -1,254 +1,295 @@
 package com.infotreco.view;
 
 import java.awt.BorderLayout;
-import java.awt.FlowLayout;
+import java.awt.EventQueue;
 
-import javax.swing.JButton;
-import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
-import javax.swing.JTextField;
-import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-import javax.swing.JLabel;
-import java.awt.Color;
 import java.awt.SystemColor;
-import javax.swing.UIManager;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 import javax.swing.JComboBox;
+import javax.swing.JButton;
 import javax.swing.DefaultComboBoxModel;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+import com.infotreco.model.Usuario;
+import com.infotreco.repository.DAO;
+import com.infotreco.repository.UsuarioDAO;
+import javax.swing.JPasswordField;
+import javax.swing.JFormattedTextField;
 import javax.swing.ImageIcon;
 
-public class CadastroUsuario extends JDialog {
+public class CadastroUsuario extends JFrame {
 
-	private final JPanel contentPanel = new JPanel();
-	private JTextField textField;
-	private JTextField textField_1;
-	private JTextField textField_2;
-	private final JLabel lblNewLabel = new JLabel("Nome: *");
-	private JLabel lblNome;
-	private JLabel lblCep;
-	private JTextField textField_3;
-	private JLabel lblDataDeNascimento;
-	private JLabel lblEstado;
-	private JTextField textField_4;
-	private JLabel lblCidade;
-	private JTextField textField_5;
-	private JLabel lblBairro;
-	private JTextField textField_6;
-	private JLabel lblTelefone;
-	private JComboBox comboBox_1;
-	private JLabel lblSexo;
-	private JTextField textField_7;
-	private JLabel lblCpf;
-	private JPanel panel;
-	private JPanel panel_1;
-	private JTextField textField_8;
-	private JLabel lblLogin;
-	private JTextField textField_9;
-	private JLabel lblSenha;
-	private JTextField textField_10;
-	private JLabel lblConfirmeASenha;
-	private JButton btnSalvar;
-	private JButton btnNewButton;
-	private JButton btnNewButton_1;
+	private JPanel contentPane;
+	private JTextField tfBairroUsuario;
+	private JTextField tfCEPUsuario;
+	private JTextField tfCidadeUsuario;
+	private JTextField tfCPFUsuario;
+	private JTextField tfDataNascimentoUsuario;
+	private JTextField tfEnderecoUsuario;
+	private JTextField tfNomeUsuario;
+	private JTextField tfLoginUsuario;
+	private JTextField tfTelUsuario;
+	private JPasswordField pfSenhaUsuario;
+	private JPasswordField pfConfirmaSenhaUsuario;
 
 	/**
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
-		try {
-			CadastroUsuario dialog = new CadastroUsuario();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					CadastroUsuario frame = new CadastroUsuario();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
 	}
 
 	/**
-	 * Create the dialog.
+	 * Create the frame.
 	 */
 	public CadastroUsuario() {
-		setIconImage(Toolkit.getDefaultToolkit().getImage("D:\\Java\\Spring Projects\\maven.1477724156257\\Infotreco\\src\\imgs\\user12.png"));
-		setBounds(100, 100, 726, 430);
-		getContentPane().setLayout(new BorderLayout());
-		contentPanel.setBackground(UIManager.getColor("Button.light"));
-		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
-		getContentPane().add(contentPanel, BorderLayout.CENTER);
-		contentPanel.setLayout(null);
-		{
-			textField_3 = new JTextField();
-			textField_3.setColumns(10);
-			textField_3.setBounds(483, 83, 160, 20);
-			contentPanel.add(textField_3);
-		}
-		{
-			lblDataDeNascimento = new JLabel("Data de nascimento: *");
-			lblDataDeNascimento.setBounds(483, 59, 140, 31);
-			contentPanel.add(lblDataDeNascimento);
-		}
+		Usuario usuario = new Usuario();
+		DAO daoUsuario = new UsuarioDAO();
+
+		setTitle("Cadastro de Usuário");
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setBounds(100, 100, 739, 438);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		contentPane.setLayout(new BorderLayout(0, 0));
+		setContentPane(contentPane);
+
+		//////////////////// PAINEL PRINCIPAL////////////////////
+		JPanel MainPanel = new JPanel();
+		MainPanel.setLayout(null);
+		MainPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
+		MainPanel.setBackground(SystemColor.controlHighlight);
+		contentPane.add(MainPanel, BorderLayout.CENTER);
+
+		//////////////////// PAINEL 1////////////////////
+		JPanel Panel1 = new JPanel();
+		Panel1.setLayout(null);
+		Panel1.setBounds(10, 11, 690, 215);
+		MainPanel.add(Panel1);
+
+		//////////////////// LABELS////////////////////
+		JLabel lbBairroUsuario = new JLabel("Bairro: *");
+		lbBairroUsuario.setBounds(548, 103, 98, 31);
+		Panel1.add(lbBairroUsuario);
+
+		JLabel lbCEPUsuario = new JLabel("CEP: *");
+		lbCEPUsuario.setBounds(10, 103, 98, 31);
+		Panel1.add(lbCEPUsuario);
+
+		JLabel lbCidadeUsuario = new JLabel("Cidade: *");
+		lbCidadeUsuario.setBounds(370, 103, 98, 31);
+		Panel1.add(lbCidadeUsuario);
+
+		JLabel lbCPFUsuario = new JLabel("CPF: *");
+		lbCPFUsuario.setBounds(186, 160, 98, 31);
+		Panel1.add(lbCPFUsuario);
+
+		JLabel lbDataNascimentoUsuario = new JLabel("Data de nascimento: *");
+		lbDataNascimentoUsuario.setBounds(548, 48, 140, 31);
+		Panel1.add(lbDataNascimentoUsuario);
+
+		JLabel lbEnderecoUsuario = new JLabel("Endereço: *");
+		lbEnderecoUsuario.setBounds(10, 48, 98, 31);
+		Panel1.add(lbEnderecoUsuario);
+
+		JLabel lbEstadoUsuario = new JLabel("Estado: *");
+		lbEstadoUsuario.setBounds(186, 103, 98, 31);
+		Panel1.add(lbEstadoUsuario);
+
+		JLabel lbNomeUsuario = new JLabel("Nome: *");
+		lbNomeUsuario.setBounds(10, 0, 98, 31);
+		Panel1.add(lbNomeUsuario);
+
+		JLabel lbSexoUsuario = new JLabel("Sexo: *");
+		lbSexoUsuario.setBounds(370, 160, 98, 31);
+		Panel1.add(lbSexoUsuario);
+
+		JLabel lbTelUsuario = new JLabel("Telefone: *");
+		lbTelUsuario.setBounds(10, 160, 98, 31);
+		Panel1.add(lbTelUsuario);
+
+		//////////////////// TEXT FIELDS, COMBO BOXES, ETC////////////////////
+		tfBairroUsuario = new JTextField();
+		tfBairroUsuario.setColumns(10);
+		tfBairroUsuario.setBounds(548, 126, 134, 20);
+		Panel1.add(tfBairroUsuario);
 		
-		JComboBox comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] {"Selecione", "Acre", "Alagoas", "Amapá ", "Amazonas\t ", "Bahia\t ", "Ceará\t ", "Distrito Federal\t ", "Espírito Santo\t ", "Goiás", "Maranhão\t ", "Mato Grosso", "Mato Grosso do Sul", "Minas Gerais", "Pará", "Paraíba\t ", "Paraná ", "Pernambuco ", "Piauí", "Rio de Janeiro", "Rio Grande do Norte", "Rio Grande do Sul", "Rondônia", "Roraima", "Santa Catarina ", "São Paulo", "Sergipe\t ", "Tocantins"}));
-		comboBox.setToolTipText("");
-		comboBox.setBounds(174, 133, 120, 20);
-		contentPanel.add(comboBox);
-		{
-			lblEstado = new JLabel("Estado: *");
-			lblEstado.setBounds(176, 110, 98, 31);
-			contentPanel.add(lblEstado);
+		tfCEPUsuario = new JFormattedTextField();
+		try {
+			javax.swing.text.MaskFormatter tf_CEPUsuario = new javax.swing.text.MaskFormatter("##.###-###");
+			tfCEPUsuario = new javax.swing.JFormattedTextField(tf_CEPUsuario);
+		} catch (Exception e) {
 		}
-		{
-			textField_4 = new JTextField();
-			textField_4.setColumns(10);
-			textField_4.setBounds(321, 137, 166, 20);
-			contentPanel.add(textField_4);
+		tfCEPUsuario.setBounds(10, 125, 134, 22);
+		Panel1.add(tfCEPUsuario);
+
+		tfCidadeUsuario = new JTextField();
+		tfCidadeUsuario.setColumns(10);
+		tfCidadeUsuario.setBounds(370, 126, 134, 20);
+		Panel1.add(tfCidadeUsuario);
+		
+		tfCPFUsuario = new JTextField();
+		try {
+			javax.swing.text.MaskFormatter tf_CPFUsuario = new javax.swing.text.MaskFormatter("###.###.###-##");
+			tfCPFUsuario = new javax.swing.JFormattedTextField(tf_CPFUsuario);
+		} catch (Exception e) {
 		}
-		{
-			lblCidade = new JLabel("Cidade: *");
-			lblCidade.setBounds(321, 114, 98, 31);
-			contentPanel.add(lblCidade);
+		tfCPFUsuario.setBounds(186, 182, 134, 22);
+		Panel1.add(tfCPFUsuario);
+		
+		tfDataNascimentoUsuario = new JFormattedTextField();
+		try {
+			javax.swing.text.MaskFormatter tf_dataNascimentoUsuario = new javax.swing.text.MaskFormatter("##/##/####");
+			tfDataNascimentoUsuario = new javax.swing.JFormattedTextField(tf_dataNascimentoUsuario);
+		} catch (Exception e) {
 		}
-		{
-			textField_5 = new JTextField();
-			textField_5.setColumns(10);
-			textField_5.setBounds(508, 137, 134, 20);
-			contentPanel.add(textField_5);
+		tfDataNascimentoUsuario.setBounds(548, 71, 134, 22);
+		Panel1.add(tfDataNascimentoUsuario);
+
+		tfEnderecoUsuario = new JTextField();
+		tfEnderecoUsuario.setColumns(10);
+		tfEnderecoUsuario.setBounds(10, 72, 494, 20);
+		Panel1.add(tfEnderecoUsuario);
+
+		JComboBox cbEstadoUsuario = new JComboBox();
+		cbEstadoUsuario.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Acre (AC)", "Alagoas (AL)",
+				"Amapá (AP)", "Amazonas (AM)", "Bahia (BA)", "Ceará (CE)", "Distrito Federal (DF)",
+				"Espírito Santo (ES)", "Goiás (GO)", "Maranhão (MA)", "Mato Grosso (MT)", "Mato Grosso do Sul (MS)",
+				"Minas Gerais (MG)", "Pará (PA) ", "Paraíba (PB)", "Paraná (PR)", "Pernambuco (PE)", "Piauí (PI)",
+				"Rio de Janeiro (RJ)", "Rio Grande do Norte (RN)", "Rio Grande do Sul (RS)", "Rondônia (RO)",
+				"Roraima (RR)", "Santa Catarina (SC)", "São Paulo (SP)", "Sergipe (SE)", "Tocantins (TO)" }));
+		cbEstadoUsuario.setBounds(186, 125, 135, 22);
+		Panel1.add(cbEstadoUsuario);
+
+		tfNomeUsuario = new JTextField();
+		tfNomeUsuario.setColumns(10);
+		tfNomeUsuario.setBounds(10, 23, 672, 20);
+		Panel1.add(tfNomeUsuario);
+
+		JComboBox cbSexoUsuario = new JComboBox();
+		cbSexoUsuario.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Feminino", "Masculino" }));
+		cbSexoUsuario.setToolTipText("");
+		cbSexoUsuario.setBounds(370, 183, 134, 20);
+		Panel1.add(cbSexoUsuario);
+		
+		tfTelUsuario = new JFormattedTextField();
+		try {
+			javax.swing.text.MaskFormatter tf_telUsuario = new javax.swing.text.MaskFormatter("(##)####-####");
+			tfTelUsuario = new javax.swing.JFormattedTextField(tf_telUsuario);
+		} catch (Exception e) {
 		}
-		{
-			lblBairro = new JLabel("Bairro: *");
-			lblBairro.setBounds(508, 114, 98, 31);
-			contentPanel.add(lblBairro);
-		}
-		{
-			comboBox_1 = new JComboBox();
-			comboBox_1.setModel(new DefaultComboBoxModel(new String[] {"Selecione", "Masculino", "Feminino"}));
-			comboBox_1.setToolTipText("");
-			comboBox_1.setBounds(331, 194, 120, 20);
-			contentPanel.add(comboBox_1);
-		}
-		{
-			lblSexo = new JLabel("Sexo: *");
-			lblSexo.setBounds(333, 171, 98, 31);
-			contentPanel.add(lblSexo);
-		}
-		{
-			textField_7 = new JTextField();
-			textField_7.setColumns(10);
-			textField_7.setBounds(174, 194, 134, 20);
-			contentPanel.add(textField_7);
-		}
-		{
-			lblCpf = new JLabel("CPF: *");
-			lblCpf.setBounds(174, 171, 98, 31);
-			contentPanel.add(lblCpf);
-		}
-		{
-			panel = new JPanel();
-			panel.setBounds(10, 240, 690, 69);
-			contentPanel.add(panel);
-			panel.setLayout(null);
-			{
-				textField_8 = new JTextField();
-				textField_8.setBounds(10, 27, 211, 20);
-				textField_8.setColumns(10);
-				panel.add(textField_8);
-			}
-			{
-				lblLogin = new JLabel("Login: *");
-				lblLogin.setBounds(10, 11, 55, 14);
-				panel.add(lblLogin);
-			}
-			{
-				textField_9 = new JTextField();
-				textField_9.setColumns(10);
-				textField_9.setBounds(240, 27, 211, 20);
-				panel.add(textField_9);
-			}
-			{
-				lblSenha = new JLabel("Senha: *");
-				lblSenha.setBounds(240, 11, 55, 14);
-				panel.add(lblSenha);
-			}
-			{
-				textField_10 = new JTextField();
-				textField_10.setColumns(10);
-				textField_10.setBounds(469, 27, 211, 20);
-				panel.add(textField_10);
-			}
-			{
-				lblConfirmeASenha = new JLabel("Confirme a senha: *");
-				lblConfirmeASenha.setBounds(469, 11, 136, 14);
-				panel.add(lblConfirmeASenha);
-			}
-		}
-		{
-			panel_1 = new JPanel();
-			panel_1.setBounds(10, 11, 690, 215);
-			contentPanel.add(panel_1);
-			panel_1.setLayout(null);
-			{
-				textField_1 = new JTextField();
-				textField_1.setBounds(10, 72, 436, 20);
-				panel_1.add(textField_1);
-				textField_1.setColumns(10);
-			}
-			{
-				lblNome = new JLabel("Endereço: *");
-				lblNome.setBounds(10, 48, 98, 31);
-				panel_1.add(lblNome);
-			}
-			{
-				textField = new JTextField();
-				textField.setBounds(10, 23, 672, 20);
-				panel_1.add(textField);
-				textField.setColumns(10);
-			}
-			lblNewLabel.setBounds(10, 0, 98, 31);
-			panel_1.add(lblNewLabel);
-			{
-				lblCep = new JLabel("CEP: *");
-				lblCep.setBounds(10, 103, 98, 31);
-				panel_1.add(lblCep);
-			}
-			{
-				textField_2 = new JTextField();
-				textField_2.setBounds(10, 126, 134, 20);
-				panel_1.add(textField_2);
-				textField_2.setColumns(10);
-			}
-			{
-				textField_6 = new JTextField();
-				textField_6.setBounds(10, 183, 134, 20);
-				panel_1.add(textField_6);
-				textField_6.setColumns(10);
-			}
-			{
-				lblTelefone = new JLabel("Telefone: *");
-				lblTelefone.setBounds(10, 160, 98, 31);
-				panel_1.add(lblTelefone);
-			}
-		}
-		{
-			btnSalvar = new JButton("Salvar");
-			btnSalvar.setIcon(new ImageIcon("D:\\Java\\Spring Projects\\maven.1477724156257\\Infotreco\\src\\imgs\\salvar.png"));
-			btnSalvar.setBounds(148, 332, 114, 37);
-			contentPanel.add(btnSalvar);
-		}
-		{
-			
-			btnNewButton = new JButton("Sair");
-			btnNewButton.setIcon(new ImageIcon("D:\\Java\\Spring Projects\\maven.1477724156257\\Infotreco\\src\\imgs\\sair.png"));
-			btnNewButton.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent arg0) {{
-						System.exit(0);
+		tfTelUsuario.setBounds(10, 182, 134, 22);
+		Panel1.add(tfTelUsuario);
+
+		//////////////////// PAINEL 2////////////////////
+		JPanel Panel2 = new JPanel();
+		Panel2.setLayout(null);
+		Panel2.setBounds(10, 240, 690, 69);
+		MainPanel.add(Panel2);
+
+		//////////////////// LABELS////////////////////
+		JLabel lbConfirmaSenhaUsuario = new JLabel("Confirme a senha: *");
+		lbConfirmaSenhaUsuario.setBounds(469, 11, 136, 14);
+		Panel2.add(lbConfirmaSenhaUsuario);
+
+		JLabel lbLoginUsuario = new JLabel("Login: *");
+		lbLoginUsuario.setBounds(10, 11, 55, 14);
+		Panel2.add(lbLoginUsuario);
+
+		JLabel lbSenhaUsuario = new JLabel("Senha: *");
+		lbSenhaUsuario.setBounds(240, 11, 55, 14);
+		Panel2.add(lbSenhaUsuario);
+
+		tfLoginUsuario = new JTextField();
+		tfLoginUsuario.setColumns(10);
+		tfLoginUsuario.setBounds(10, 27, 211, 20);
+		Panel2.add(tfLoginUsuario);
+
+		pfSenhaUsuario = new JPasswordField();
+		pfSenhaUsuario.setBounds(240, 26, 212, 22);
+		Panel2.add(pfSenhaUsuario);
+
+		pfConfirmaSenhaUsuario = new JPasswordField();
+		pfConfirmaSenhaUsuario.setBounds(469, 26, 212, 22);
+		Panel2.add(pfConfirmaSenhaUsuario);
+
+		//////////////////// BOTÕES////////////////////
+		JButton btnSalvar = new JButton("Salvar");
+		btnSalvar.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\salvar.png"));
+		btnSalvar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				if (!tfNomeUsuario.getText().isEmpty()) {
+					usuario.setNomeUsuario(tfNomeUsuario.getText());
+					usuario.setCPFUsuario(tfCPFUsuario.getText().toString());
+					usuario.setDataNascimentoUsuario(tfDataNascimentoUsuario.getText().toString());
+					usuario.setEnderecoUsuario(tfEnderecoUsuario.getText());
+					usuario.setEstadoUsuario((String) cbEstadoUsuario.getSelectedItem());
+					usuario.setTelUsuario(tfTelUsuario.getText().toString());
+					usuario.setCidadeUsuario(tfCidadeUsuario.getText());
+					usuario.setBairroUsuario(tfBairroUsuario.getText());
+					usuario.setCEPUsuario(tfCEPUsuario.getText().toString());
+					usuario.setSexoUsuario((String) cbSexoUsuario.getSelectedItem());
+					usuario.setLoginUsuario(tfLoginUsuario.getText());
+					usuario.setSenhaUsuario(pfSenhaUsuario.getText());
+					usuario.setConfirmaSenha(pfConfirmaSenhaUsuario.getText());
+
+					if (pfSenhaUsuario.getText().equals(pfConfirmaSenhaUsuario.getText())) {
+						if (daoUsuario.salvar(usuario)) {
+							tfNomeUsuario.setText(null);
+							tfCPFUsuario.setText(null);
+							tfDataNascimentoUsuario.setText(null);
+							tfEnderecoUsuario.setText(null);
+							cbEstadoUsuario.setSelectedItem(0);
+							tfTelUsuario.setText(null);
+							tfCidadeUsuario.setText(null);
+							tfBairroUsuario.setText(null);
+							tfCEPUsuario.setText(null);
+							cbSexoUsuario.setSelectedItem(0);
+							tfLoginUsuario.setText(null);
+							pfSenhaUsuario.setText(null);
+							pfConfirmaSenhaUsuario.setText(null);
+							
+							JOptionPane.showMessageDialog(null, "Usuário salvo com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+						} else {
+							JOptionPane.showMessageDialog(null, "Falha ao cadastrar o usuário!", "Falha", JOptionPane.ERROR_MESSAGE);
+						}
+					} else {
+						JOptionPane.showMessageDialog(null, "Falha ao cadastraro usuário! Senhas diferentes!", "Falha", JOptionPane.ERROR_MESSAGE);
 					}
+				} else {
+					JOptionPane.showMessageDialog(null, "Informe o campo Nome!", "Falha", JOptionPane.ERROR_MESSAGE);
+					tfNomeUsuario.requestFocus();
 				}
-			});
-			btnNewButton.setBounds(426, 332, 114, 37);
-			contentPanel.add(btnNewButton);
-		}
+			}
+		});
+		btnSalvar.setBounds(176, 332, 114, 37);
+		MainPanel.add(btnSalvar);
+
+		JButton btnSair = new JButton("Sair");
+		btnSair.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				dispose();
+			}
+		});
+		btnSair.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\sair.png"));
+	
+
+		btnSair.setBounds(445, 332, 114, 37);
+		MainPanel.add(btnSair);
 	}
 }

@@ -1,115 +1,183 @@
 package com.infotreco.repository;
 
-
-import com.infotreco.model.Usuario;
-import java.sql.*;
-import java.util.List;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.mapping.List;
+import org.hibernate.sql.ordering.antlr.Factory;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
+import javax.persistence.NoResultException;
 import javax.persistence.Persistence;
-import javax.swing.JOptionPane;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
+ 
 
-public class UsuarioDAO {
+import com.infotreco.model.Usuario;
 
-    public EntityManager getEM() {
-        EntityManagerFactory factory = Persistence.createEntityManagerFactory("ProjetoClinica");
-        return factory.createEntityManager();
-    }
+public class UsuarioDAO extends GenericDAO<Usuario> {
+	   
+	     /*   private EntityManagerFactory factory = Persistence
+	                    .createEntityManagerFactory("usuarios");
+	        private EntityManager em = factory.createEntityManager();
+	   
+	        public Usuario getUsuario(String nomeUsuario, String senha) {
+	   
+	              try {
+	                    Usuario usuario = (Usuario) em
+	                               .createQuery(
+	                                           "SELECT u from Usuario u where u.nomeUsuario = :name and u.senha = :senha")
+	                               .setParameter("name", nomeUsuario)
+	                               .setParameter("senha", senha).getSingleResult();
+	   
+	                    return usuario;
+	              } catch (NoResultException e) {
+	                    return null;
+	              }
+	        }
+	   
+	      public boolean inserirUsuario(Usuario usuario) {
+	              try {
+	                    em.persist(usuario);
+	                    return true;
+	              } catch (Exception e) {
+	                    e.printStackTrace();
+	                    return false;
+	              }
+	        }
+	        
+	        public boolean deletarUsuario(Usuario usuario) {
+	              try {
+	                    em.remove(usuario);
+	                    return true;
+	              } catch (Exception e) {
+	                    e.printStackTrace();
+	                    return false;
+	              }
+	        }
+	   
+	  }
+	
+	
+}
+	
+	/*public Usuario LoginUsuario(Usuario usuario) throws Exception {
+		Usuario us = null;
 
+		try {
+			session = HibernateUtil.getSessionFactory().openSession();
+			String hql = "FROM Usuario WHERE nombre = '" + usuario.getNombre()
+					+ "' and clave = '" + usuario.getClave() + "'";
+			Query query = session.createQuery(hql);
 
-    ////////////////////MÉTODO PARA SALVAR OU ALTERAR AS INFORMAÇÕES DO USUARIO////////////////////
-    public Usuario salvar(Usuario usuario) throws Exception {
-        EntityManager em = getEM();
+			if (!query.list().isEmpty()) {
+				us = (Usuario) query.list().get(0);
+			}
 
-        try {
-            em.getTransaction().begin();
+		} catch (Exception e) {
+			throw e;
+		}
 
-            //CASO O ID AINDA SEJA VAZIO, CRIAR NOVO USUARIO
-            if (usuario.getIdUsuario() == null) {
-                em.persist(usuario); //PREPARA UM INSERT
-            } //CASO NÃO SEJA, PREPARAR UPDATE
-            else {
-                em.merge(usuario); //PREPARA UM UPDATE
-            }
+		return us;
+	}
+	
+	/*public Usuario LoginUsuario(String login, String senha){
+		//Inicia Conexao
+		Session session = HibernateUtil.getSessionFactory().getCurrentSession();
+		session.beginTransaction();
+		//Puxa os Dados do Banco
+		Usuario s = (Usuario)session.load(Usuario.class,login);
+		s.setLogin(senha);
+		s.setSenha(login);
+		//Fecha Conexao
+		session.beginTransaction().commit();
+		//Retorna os Dados
+		return s;
+		};
+	
+	
+	/*public UsuarioDAO get(String tfLoginUsuario) {
 
-            em.getTransaction().commit(); //COMETE A AÇÃO DE INSERT ou UPDATE
-        } catch (Exception e) {
-            em.getTransaction().rollback(); //DESFAZ A TRANSAÇÃO
-        } finally {
-            em.close(); //FECHA A CONEXÃO
-        }
+		UsuarioDAO us = null;
+	    SessionFactory sf = null;
+	    Session session1 = null;
+	    try {
+	        sf = new Configuration().configure("/hibernate.cfg.xml").buildSessionFactory();
+	        session1 = sf.openSession();
+	        Transaction tx = session1.beginTransaction();
 
-        return usuario;
-    }
+	        us = (UsuarioDAO) session1.get(UsuarioDAO.class, tfLoginUsuario); // line 64
+	        tx.commit();
+	        session1.close();
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    } finally {
+	        sf.close();
+	    }
+	    return us;
+*/
+	/*public void login() {
+		/*Session session = null;
 
-    ////////////////////METODO PARA REMOVER AS INFORMAÇÕES DO USUARIO////////////////////
-    public void remove(Long id) throws Exception {
-        EntityManager em = getEM();
+		try {
+			session = getSession().openSession();
+			session.beginTransaction();
+			session.getTransaction().commit();
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			return false;
+		} finally {
+			session.close();
+		}
+		return true;*/
+	
+	/*
 
-        //ENCONTRAR USUARIO ESCOLHIDO A PARTIR DO ID
-        Usuario usuario = em.find(Usuario.class, id);
+	
+	 SessionFactory getSession() { return new
+	 Configuration().configure().buildSessionFactory(); }
+	 
 
-        //REMOVER USUARIO ESCOLHIDO
-        try {
-            em.getTransaction().begin();
-            em.remove(usuario);
-            em.getTransaction().commit();
-        } finally {
-            em.close();
-        }
-    }
+	//////////////////// METODO PARA LOGIN DO USUARIO////////////////////
+	
+	  public boolean LoginUsuario(Usuario usuario) { Session session = null;
+	  
+	  try {
+	  
+	  }
+	  return true; }
+	 
+	  Session sess = factory.openSession();
+	  Transaction tx;
+	  
+	  try {
+	      tx = sess.beginTransaction();
+	      //do some work
+	      ...
+	      tx.commit();
+	  }
+	  catch (Exception e) {
+	      if (tx!=null) tx.rollback();
+	      throw e;
+	  }
+	  finally {
+	      sess.close();
+	  }
+*/
 
-    ////////////////////METODO PARA PEGAR O ID DO USUARIO////////////////////
-    public Usuario listaUsuarioID(Long id) {
-        EntityManager em = getEM();
+	/*
+	 
+	 //BUSCAR DENTISTAS PELO NOME INFORMADO try { List Usuario =
+	  em.createQuery("SELECT u FROM Usuario u WHERE u.loginUsuario LIKE '" +
+	  login + "' AND u.senhaUsuario LIKE '" + senha + "'").getResultList();
+	  return Usuario; } finally { em.close(); } }
+	 
 
-        return em.find(Usuario.class, id);
-    }
-
-    ////////////////////METODO PARA LISTAR OS USUARIO SALVOS////////////////////
-    public List<Usuario> listaUsuario() {
-        EntityManager em = getEM();
-
-        //LISTAR OS USUARIO JÁ CADASTRADOS NO BANCO 
-        try {
-            List Dentista = em.createQuery("SELECT u FROM Usuario u").getResultList();
-            return Dentista;
-        } finally {
-            em.close();
-        }
-    }
-
-    ////////////////////METODO PARA BUSCAR USUARIO POR NOME////////////////////
-    public List<Usuario> BuscaNomeUsuario(String nome) {
-        EntityManager em = getEM();
-
-        //BUSCAR DENTISTAS PELO NOME INFORMADO
-        try {
-            List Usuario = em.createQuery("SELECT u FROM Usuario u WHERE u.nomeUsuario LIKE '%" + nome + "%' ORDER BY u.nomeUsuario").getResultList();
-            return Usuario;
-        } finally {
-            em.close();
-        }
-    }
-    
-    ////////////////////METODO PARA LOGIN DO USUARIO////////////////////
-    public List<Usuario> LoginUsuario(String login, String senha) {
-        EntityManager em = getEM();
-
-        //BUSCAR DENTISTAS PELO NOME INFORMADO
-        try {
-            List Usuario = em.createQuery("SELECT u FROM Usuario u WHERE u.loginUsuario LIKE '" + login + "' AND u.senhaUsuario LIKE '" + senha + "'").getResultList();
-            return Usuario;
-        } finally {
-            em.close();
-        }
-    }
-    
-
-    public void LoginUsuario(JTextField ctLoginUsuario, JPasswordField pwSenhaUsuario) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
-    }
-
+	
+	  public boolean salvar(Generic generic) { Session session = null; * try {
+	  session = getSession().openSession(); session.beginTransaction();
+	  session.save(generic); session.getTransaction().commit(); } catch
+	  (Exception e) { System.out.println(e.getMessage()); return false; }
+	  finally { session.close(); } return true; }
+	 
+*/
 }

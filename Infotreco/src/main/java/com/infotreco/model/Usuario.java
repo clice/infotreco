@@ -1,40 +1,63 @@
 package com.infotreco.model;
 
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
 
+@Entity
 public class Usuario {
 
-	@Id // INDICA QUE É UMA CHAVE PRIMARIA
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-
-	//////////////////// ATRIBUTOS DO USUARIO////////////////////
+	//////////////////// ATRIBUTOS////////////////////
+	@Id
+	@GeneratedValue
 	private Long idUsuario;
+
+	@Column(nullable = false, length = 200)
 	private String nomeUsuario;
 
-	@Temporal(TemporalType.DATE)
-	private String DataNascimentoUsuario;
-	private String enderecoUsuario;
-	private String ufUsuario;
-	private String telUsuario;
-	private String cidadeUsuario;
-	private String bairroUsuario;
-	private String cepUsuario;
+	@Column(length = 20)
 	private String cpfUsuario;
+
+	@Column(length = 10)
+	private String dataNascimentoUsuario;
+
+	@Column(length = 200)
+	private String enderecoUsuario;
+
+	@Column(length = 30)
+	private String estadoUsuario;
+
+	@Column(length = 15)
+	private String telUsuario;
+
+	@Column(length = 30)
+	private String cidadeUsuario;
+
+	@Column(length = 30)
+	private String bairroUsuario;
+
+	@Column(length = 10)
+	private String cepUsuario;
+
+	@Column(length = 10)
 	private String sexoUsuario;
+
+	@Column(length = 30)
 	private String loginUsuario;
+
+	@Column(length = 20)
 	private String senhaUsuario;
+
+	@Column(length = 20)
 	private String confirmaSenhaUsuario;
 
+	//////////////////// CONSTRUTOR////////////////////
 	public Usuario() {
 
 	}
 
-	//////////////////// METODOS DO USUARIO////////////////////
-	//////////////////// GET E SET IDUSUARIO////////////////////
+	//////////////////// METODOS////////////////////
 	public Long getIdUsuario() {
 		return idUsuario;
 	}
@@ -43,7 +66,6 @@ public class Usuario {
 		this.idUsuario = idUsuario;
 	}
 
-	//////////////////// GET E SET NOMEUSUARIO////////////////////
 	public String getNomeUsuario() {
 		return nomeUsuario;
 	}
@@ -52,16 +74,22 @@ public class Usuario {
 		this.nomeUsuario = nomeUsuario;
 	}
 
-	//////////////////// GET E SET DATANASCIMENTOUSUARIO////////////////////
+	public String getCPFUsuario() {
+		return cpfUsuario;
+	}
+
+	public void setCPFUsuario(String cpfUsuario) {
+		this.cpfUsuario = cpfUsuario;
+	}
+
 	public String getDataNascimentoUsuario() {
-		return DataNascimentoUsuario;
+		return dataNascimentoUsuario;
 	}
 
 	public void setDataNascimentoUsuario(String dataNascimentoUsuario) {
-		DataNascimentoUsuario = dataNascimentoUsuario;
+		this.dataNascimentoUsuario = dataNascimentoUsuario;
 	}
-	
-	//////////////////// GET E SET ENDERECOUSUARIO////////////////////
+
 	public String getEnderecoUsuario() {
 		return enderecoUsuario;
 	}
@@ -70,7 +98,14 @@ public class Usuario {
 		this.enderecoUsuario = enderecoUsuario;
 	}
 
-	//////////////////// GET E SET TELUSUARIO////////////////////
+	public String getEstadoUsuario() {
+		return estadoUsuario;
+	}
+
+	public void setEstadoUsuario(String estadoUsuario) {
+		this.estadoUsuario = estadoUsuario;
+	}
+
 	public String getTelUsuario() {
 		return telUsuario;
 	}
@@ -79,7 +114,6 @@ public class Usuario {
 		this.telUsuario = telUsuario;
 	}
 
-	//////////////////// GET E SET CIDADEUSUARIO////////////////////
 	public String getCidadeUsuario() {
 		return cidadeUsuario;
 	}
@@ -88,7 +122,6 @@ public class Usuario {
 		this.cidadeUsuario = cidadeUsuario;
 	}
 
-	//////////////////// GET E SET BAIRROUSUARIO////////////////////
 	public String getBairroUsuario() {
 		return bairroUsuario;
 	}
@@ -97,25 +130,14 @@ public class Usuario {
 		this.bairroUsuario = bairroUsuario;
 	}
 
-	//////////////////// GET E SET CEPUSUARIO////////////////////
-	public String getCepUsuario() {
+	public String getCEPUsuario() {
 		return cepUsuario;
 	}
 
-	public void setCepUsuario(String cepUsuario) {
+	public void setCEPUsuario(String cepUsuario) {
 		this.cepUsuario = cepUsuario;
 	}
 
-	//////////////////// GET E SET CPFUSUARIO////////////////////
-	public String getCpfUsuario() {
-		return cpfUsuario;
-	}
-
-	public void setCpfUsuario(String cpfUsuario) {
-		this.cpfUsuario = cpfUsuario;
-	}
-
-	//////////////////// GET E SET SEXOUSUARIO////////////////////
 	public String getSexoUsuario() {
 		return sexoUsuario;
 	}
@@ -124,7 +146,6 @@ public class Usuario {
 		this.sexoUsuario = sexoUsuario;
 	}
 
-	//////////////////// GET E SET LOGINUSUARIO////////////////////
 	public String getLoginUsuario() {
 		return loginUsuario;
 	}
@@ -133,7 +154,6 @@ public class Usuario {
 		this.loginUsuario = loginUsuario;
 	}
 
-	//////////////////// GET E SET SENHAUSUARIO////////////////////
 	public String getSenhaUsuario() {
 		return senhaUsuario;
 	}
@@ -142,22 +162,12 @@ public class Usuario {
 		this.senhaUsuario = senhaUsuario;
 	}
 
-	//////////////////// GET E SET CONFIRMARSENHAUSUARIO////////////////////
-	public String getConfirmaSenhaUsuario() {
+	public String getConfirmaSenha() {
 		return confirmaSenhaUsuario;
 	}
 
-	public void setConfirmaSenhaUsuario(String confirmaSenhaUsuario) {
+	public void setConfirmaSenha(String confirmaSenhaUsuario) {
 		this.confirmaSenhaUsuario = confirmaSenhaUsuario;
-	}
-	//////////////////// GET E SET UF USUARIO////////////////////
-
-	public String getUfUsuario() {
-		return ufUsuario;
-	}
-
-	public void setUfUsuario(String ufUsuario) {
-		this.ufUsuario = ufUsuario;
 	}
 
 }
