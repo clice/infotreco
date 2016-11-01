@@ -1,13 +1,15 @@
 package com.infotreco.view;
 
 import com.infotreco.model.Usuario;
+import com.infotreco.model.UsuarioModel;
+import com.infotreco.repository.DAO;
 import com.infotreco.repository.UsuarioDAO;
 import java.text.SimpleDateFormat;
 import java.util.List;
-import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import java.awt.Color;
 import javax.swing.ImageIcon;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.GroupLayout.Alignment;
 import javax.swing.LayoutStyle.ComponentPlacement;
@@ -15,10 +17,12 @@ import javax.swing.GroupLayout;
 import java.awt.Font;
 import javax.swing.UIManager;
 import java.awt.Toolkit;
+import java.awt.SystemColor;
+import javax.swing.JTable;
 
 
-	public class ListaUsuario extends javax.swing.JDialog {
-
+	public class ListaUsuario  {
+		
 	    //CHAMANDO A LISTA PACIENTES
 	    List<Usuario> usuarios;
 
@@ -33,53 +37,33 @@ import java.awt.Toolkit;
 	    	getContentPane().setForeground(Color.WHITE);
 	        initComponents();
 	        setTitle("Lista de Usuarios");
-	        linha = (DefaultTableModel) tbUsuarios.getModel();
+	        
+	        
+	        DAO<Usuario> dao = new UsuarioDAO();
+	        dadosTabelaUsuario(dao.listar());
+	    }
+	    
+	    public void dadosTabelaUsuario(List<Usuario> usuarios){
+	    	UsuarioModel um = new UsuarioModel(usuarios);
+	    	table.setModel(um);
 	    }
                        
 	    private void initComponents() {
-
-	        jScrollPane1 = new javax.swing.JScrollPane();
-	        tbUsuarios = new javax.swing.JTable();
 	        btCadastrarPaciente = new javax.swing.JButton();
 	        btSair = new javax.swing.JButton();
-	        jLabel1 = new javax.swing.JLabel();
 	        btExcluirUsuario = new javax.swing.JButton();
 	        btAlterarUsuario = new javax.swing.JButton();
 	        jPanel2 = new javax.swing.JPanel();
 	        new javax.swing.JLabel();
 	        jLabel2 = new javax.swing.JLabel();
 	        jSeparator1 = new javax.swing.JSeparator();
+	        jSeparator1.setForeground(SystemColor.textHighlight);
+	        jSeparator1.setBackground(SystemColor.textHighlight);
 	        cfPesquisarUsuario = new javax.swing.JFormattedTextField();
 
-	        addWindowListener(new java.awt.event.WindowAdapter() {
-	            public void windowActivated(java.awt.event.WindowEvent evt) {
-	                formWindowActivated(evt);
-	            }
-	            public void windowOpened(java.awt.event.WindowEvent evt) {
-	                formWindowOpened(evt);
-	            }
-	        });
+	 
 
-	        tbUsuarios.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-	        tbUsuarios.setModel(new javax.swing.table.DefaultTableModel(
-	            new Object [][] {
-	                {},
-	                {},
-	                {},
-	                {}
-	            },
-	            new String [] {
-
-	            }
-	        ));
-	        tbUsuarios.addMouseListener(new java.awt.event.MouseAdapter() {
-	            public void mouseClicked(java.awt.event.MouseEvent evt) {
-	                tbUsuariosMouseClicked(evt);
-	            }
-	        });
-	        jScrollPane1.setViewportView(tbUsuarios);
-
-	        btCadastrarPaciente.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\cadastrarnovo.png")); // NOI18N
+	        btCadastrarPaciente.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/cadastrarnovo.png"))); // NOI18N
 	        btCadastrarPaciente.setText("Cadastrar Usuario");
 	        btCadastrarPaciente.addActionListener(new java.awt.event.ActionListener() {
 	            public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -87,7 +71,7 @@ import java.awt.Toolkit;
 	            }
 	        });
 
-	        btSair.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\sair.png")); // NOI18N
+	        btSair.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/sair.png"))); // NOI18N
 	        btSair.setText("Sair");
 	        btSair.addActionListener(new java.awt.event.ActionListener() {
 	            public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -95,9 +79,9 @@ import java.awt.Toolkit;
 	            }
 	        });
 
-	        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imgs/buscar.png"))); // NOI18N
 
-	        btExcluirUsuario.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\cadastrarnovo.png")); // NOI18N
+
+	        btExcluirUsuario.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/excluir.png"))); // NOI18N
 	        btExcluirUsuario.setText("Excluir Usuario");
 	        btExcluirUsuario.addActionListener(new java.awt.event.ActionListener() {
 	            public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -105,7 +89,7 @@ import java.awt.Toolkit;
 	            }
 	        });
 
-	        btAlterarUsuario.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\alteraUsuario.png")); // NOI18N
+	        btAlterarUsuario.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/alteraUsuario.png"))); // NOI18N
 	        btAlterarUsuario.setText("Alterar Usuario");
 	        btAlterarUsuario.addActionListener(new java.awt.event.ActionListener() {
 	            public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -120,74 +104,67 @@ import java.awt.Toolkit;
 	        jLabel2.setForeground(new java.awt.Color(51, 153, 255));
 	        jLabel2.setText("LISTA DE USUARIOS");
 
-	        cfPesquisarUsuario.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.NumberFormatter()));
-	        cfPesquisarUsuario.addKeyListener(new java.awt.event.KeyAdapter() {
-	            public void keyPressed(java.awt.event.KeyEvent evt) {
-	                cfPesquisarUsuarioKeyPressed(evt);
-	            }
-	            public void keyReleased(java.awt.event.KeyEvent evt) {
-	                cfPesquisarUsuarioKeyReleased(evt);
-	            }
-	        });
 	        
 	        lblNewLabel = new JLabel("");
 	        lblNewLabel.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\buscar.png"));
+	        
+	        JLabel iconBusca = new JLabel("");
+	        iconBusca.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/buscar.png")));
+	        
+	        table = new JTable();
 
 	        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
 	        layout.setHorizontalGroup(
-	        	layout.createParallelGroup(Alignment.TRAILING)
+	        	layout.createParallelGroup(Alignment.LEADING)
 	        		.addGroup(layout.createSequentialGroup()
 	        			.addContainerGap(20, Short.MAX_VALUE)
-	        			.addGroup(layout.createParallelGroup(Alignment.LEADING)
+	        			.addGroup(layout.createParallelGroup(Alignment.TRAILING)
 	        				.addGroup(layout.createSequentialGroup()
-	        					.addComponent(jLabel1)
 	        					.addGap(18)
 	        					.addComponent(lblNewLabel)
-	        					.addPreferredGap(ComponentPlacement.UNRELATED)
-	        					.addComponent(cfPesquisarUsuario, GroupLayout.PREFERRED_SIZE, 159, GroupLayout.PREFERRED_SIZE)
-	        					.addGap(37)
-	        					.addComponent(btExcluirUsuario, GroupLayout.PREFERRED_SIZE, 140, GroupLayout.PREFERRED_SIZE)
-	        					.addPreferredGap(ComponentPlacement.RELATED)
-	        					.addComponent(btCadastrarPaciente, GroupLayout.PREFERRED_SIZE, 151, GroupLayout.PREFERRED_SIZE)
-	        					.addPreferredGap(ComponentPlacement.RELATED)
-	        					.addComponent(btAlterarUsuario, GroupLayout.PREFERRED_SIZE, 151, GroupLayout.PREFERRED_SIZE)
-	        					.addPreferredGap(ComponentPlacement.UNRELATED)
-	        					.addComponent(btSair, GroupLayout.PREFERRED_SIZE, 140, GroupLayout.PREFERRED_SIZE))
+	        					.addPreferredGap(ComponentPlacement.RELATED, 234, Short.MAX_VALUE))
 	        				.addGroup(layout.createSequentialGroup()
-	        					.addGap(153)
-	        					.addComponent(jScrollPane1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-	        				.addComponent(jSeparator1, GroupLayout.PREFERRED_SIZE, 900, GroupLayout.PREFERRED_SIZE))
-	        			.addContainerGap())
-	        		.addComponent(jPanel2, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 930, Short.MAX_VALUE)
-	        );
+	        					.addPreferredGap(ComponentPlacement.RELATED)
+	        					.addComponent(iconBusca)
+	        					.addPreferredGap(ComponentPlacement.RELATED)
+	        					.addComponent(cfPesquisarUsuario, GroupLayout.PREFERRED_SIZE, 159, GroupLayout.PREFERRED_SIZE)
+	        					.addGap(32)))
+	        			.addComponent(btExcluirUsuario, GroupLayout.PREFERRED_SIZE, 140, GroupLayout.PREFERRED_SIZE)
+	        			.addGap(18)
+	        			.addComponent(btCadastrarPaciente, GroupLayout.PREFERRED_SIZE, 151, GroupLayout.PREFERRED_SIZE)
+	        			.addGap(18)
+	        			.addComponent(btAlterarUsuario, GroupLayout.PREFERRED_SIZE, 151, GroupLayout.PREFERRED_SIZE)
+	        			.addGap(18)
+	        			.addComponent(btSair, GroupLayout.PREFERRED_SIZE, 140, GroupLayout.PREFERRED_SIZE)
+	        		.addComponent(jPanel2, GroupLayout.DEFAULT_SIZE, 930, Short.MAX_VALUE)
+	        		.addComponent(jSeparator1, GroupLayout.DEFAULT_SIZE, 930, Short.MAX_VALUE)
+	        		.addGroup(layout.createSequentialGroup()
+	        			.addContainerGap()
+	        			.addComponent(table, GroupLayout.DEFAULT_SIZE, 910, Short.MAX_VALUE)
+	        			.addContainerGap())));
 	        layout.setVerticalGroup(
 	        	layout.createParallelGroup(Alignment.TRAILING)
 	        		.addGroup(layout.createSequentialGroup()
 	        			.addComponent(jPanel2, GroupLayout.PREFERRED_SIZE, 95, GroupLayout.PREFERRED_SIZE)
-	        			.addGap(65)
-	        			.addGroup(layout.createParallelGroup(Alignment.LEADING)
+	        			.addPreferredGap(ComponentPlacement.UNRELATED)
+	        			.addComponent(table, GroupLayout.PREFERRED_SIZE, 280, GroupLayout.PREFERRED_SIZE)
+	        			.addGap(18)
+	        			.addComponent(jSeparator1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+	        			.addPreferredGap(ComponentPlacement.RELATED, 73, Short.MAX_VALUE)
+	        			.addGroup(layout.createParallelGroup(Alignment.TRAILING)
 	        				.addGroup(layout.createSequentialGroup()
-	        					.addPreferredGap(ComponentPlacement.RELATED, 337, Short.MAX_VALUE)
-	        					.addComponent(jLabel1, GroupLayout.PREFERRED_SIZE, 33, GroupLayout.PREFERRED_SIZE)
+	        					.addComponent(jLabel1_1, GroupLayout.PREFERRED_SIZE, 33, GroupLayout.PREFERRED_SIZE)
 	        					.addContainerGap())
 	        				.addGroup(layout.createSequentialGroup()
-	        					.addGap(30)
-	        					.addComponent(jScrollPane1, GroupLayout.PREFERRED_SIZE, 196, GroupLayout.PREFERRED_SIZE)
-	        					.addPreferredGap(ComponentPlacement.RELATED)
-	        					.addGroup(layout.createParallelGroup(Alignment.LEADING)
-	        						.addGroup(layout.createSequentialGroup()
-	        							.addGap(24)
-	        							.addComponent(jSeparator1, GroupLayout.PREFERRED_SIZE, 10, GroupLayout.PREFERRED_SIZE)
-	        							.addPreferredGap(ComponentPlacement.RELATED, 88, Short.MAX_VALUE)
-	        							.addComponent(lblNewLabel))
-	        						.addGroup(layout.createSequentialGroup()
-	        							.addPreferredGap(ComponentPlacement.RELATED, 89, Short.MAX_VALUE)
-	        							.addGroup(layout.createParallelGroup(Alignment.BASELINE)
-	        								.addComponent(btExcluirUsuario)
-	        								.addComponent(btCadastrarPaciente)
-	        								.addComponent(btAlterarUsuario)
-	        								.addComponent(btSair)
-	        								.addComponent(cfPesquisarUsuario, GroupLayout.PREFERRED_SIZE, 33, GroupLayout.PREFERRED_SIZE))))
+	        					.addGroup(layout.createParallelGroup(Alignment.TRAILING)
+	        						.addComponent(lblNewLabel)
+	        						.addComponent(iconBusca)
+	        						.addGroup(layout.createParallelGroup(Alignment.BASELINE)
+	        							.addComponent(btSair)
+	        							.addComponent(btAlterarUsuario)
+	        							.addComponent(btCadastrarPaciente)
+	        							.addComponent(btExcluirUsuario)
+	        							.addComponent(cfPesquisarUsuario, GroupLayout.PREFERRED_SIZE, 33, GroupLayout.PREFERRED_SIZE)))
 	        					.addGap(39))))
 	        );
 	        jPanel2.setLayout(null);
@@ -231,20 +208,20 @@ import java.awt.Toolkit;
 	    }                                      
 
 	    private void btExcluirUsuarioActionPerformed(java.awt.event.ActionEvent evt) {                                                 
-	        try {
-	            if (tbUsuarios.getSelectedRow() < 0) {
+	      /*  try {
+	            if (Usuario.getSelectedRow() < 0) {
 	                JOptionPane.showMessageDialog(rootPane, "Selecione uma linha");
 	            } else {
 	                UsuarioDAO usuarioDAO = new UsuarioDAO();
 
 	                if (JOptionPane.showConfirmDialog(rootPane, "Deseja excluir o paciente?") == 0) {
-	                   /* usuarioDAO.remove((Long) Usuarios.getValueAt(tbUsuarios.getSelectedRow(), 0));*/
+	                   /* usuarioDAO.remove((Long) Usuarios.getValueAt(tbUsuarios.getSelectedRow(), 0));
 	                    JOptionPane.showMessageDialog(rootPane, "Registro excluído");
 	                }
 	            }
 	        } catch (Exception e) {
 	            JOptionPane.showMessageDialog(rootPane, "Erro na exclusão do registro");
-	        }
+	        }*/
 	    }                                                
 
 	    private void btAlterarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {                                                 
@@ -276,42 +253,11 @@ import java.awt.Toolkit;
 	            fcu.setModal(true);
 	            fcu.setVisible(true);
 	        }*/
-	    }                                              
-
-	    private void formWindowOpened(java.awt.event.WindowEvent evt) {                                  
-	        UsuarioDAO usuarioDAO = new UsuarioDAO();
-	       /* usuarios = usuarioDAO.listaUsuario();*/
-	        preencherTabela();
-	    }                                 
-
-	    private void formWindowActivated(java.awt.event.WindowEvent evt) {                                     
-	        formWindowOpened(evt);
-	    }                                    
-
-	   private void tbUsuariosMouseClicked(java.awt.event.MouseEvent evt) {                                        
-	 /*       UsuarioDAO usuarioDAO = new UsuarioDAO();
-	        Usuario usuario = new Usuario();
-
-	        if (tbUsuarios.getSelectedRow() >= 0) {
-	            //PEGAR O ID DO CLIENTE QUE FOI SELECIONADO
-	            usuario = usuarioDAO.listaUsuarioID(usuarios.get(tbUsuarios.getSelectedRow()).getIdUsuario());
-
-	        }*/
-	    }                                       
-
-	    private void cfPesquisarUsuarioKeyPressed(java.awt.event.KeyEvent evt) {                                              
-
-	    }                                             
-
-	    private void cfPesquisarUsuarioKeyReleased(java.awt.event.KeyEvent evt) {                                               
-
-	            buscarPaciente();
-
-	    }                                              
+	    }                                                                                         
 
 	    
 	    ////////////////////METODO PARA BUSCAR USUARIO////////////////////
-	    private void buscarPaciente() {
+	   /* private void buscarPaciente() {
 /*	        UsuarioDAO usuarioDAO = new UsuarioDAO();
 
 	        //BUSCAR PELO NOME
@@ -322,7 +268,6 @@ import java.awt.Toolkit;
 	        }
 
 	        preencherTabela();*/
-	    }
 	    ////////////////////METODO PARA PREENCHER A TABELA USUARIO////////////////////
 	    private void preencherTabela() {
 	    /*    Usuarios.setModel(new DefaultTableModel(
@@ -360,12 +305,7 @@ import java.awt.Toolkit;
 	     * @param args the command line arguments
 	     */
 	    public static void main(String args[]) {
-	        /* Set the Nimbus look and feel */
-	        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-	        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-	         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-	         */
-	        try {
+	     /*   try {
 	            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
 	                if ("Nimbus".equals(info.getName())) {
 	                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
@@ -386,21 +326,19 @@ import java.awt.Toolkit;
 	            public void run() {
 	                new ListaUsuario().setVisible(true);
 	            }
-	        });
+	        });*/
 	    }
-
                    
 	    private javax.swing.JButton btAlterarUsuario;
 	    private javax.swing.JButton btCadastrarPaciente;
 	    private javax.swing.JButton btExcluirUsuario;
 	    private javax.swing.JButton btSair;
 	    private javax.swing.JFormattedTextField cfPesquisarUsuario;
-	    private javax.swing.JLabel jLabel1;
+	    private JLabel jLabel1_1;
 	    private javax.swing.JLabel jLabel2;
 	    private javax.swing.JPanel jPanel2;
 	    private javax.swing.JPanel jPanel3;
-	    private javax.swing.JScrollPane jScrollPane1;
 	    private javax.swing.JSeparator jSeparator1;
-	    private javax.swing.JTable tbUsuarios;
 	    private JLabel lblNewLabel;
+	    private JTable table;
 	}

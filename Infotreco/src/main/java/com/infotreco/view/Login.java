@@ -63,8 +63,7 @@ public class Login extends JFrame {
 	 * @throws SQLException
 	 */
 	public Login() {
-		setIconImage(
-				Toolkit.getDefaultToolkit().getImage("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\login50.png"));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(Login.class.getResource("/com/infotreco/img/login50.png")));
 
 		setTitle("Login");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -100,23 +99,16 @@ public class Login extends JFrame {
 		panel.add(pwSenhaUsuario);
 
 		JButton btnEntrar = new JButton("Entrar");
-		btnEntrar.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\Entrar.png"));
+		btnEntrar.setIcon(new ImageIcon(Login.class.getResource("/com/infotreco/img/Entrar.png")));
 		btnEntrar.addActionListener(new ActionListener() {
-
 
 			public void actionPerformed(ActionEvent arg0) {
 				UsuarioDAO usuarioDAO = new UsuarioDAO();
 				Usuario usuario = new Usuario();
 				usuario = usuarioDAO.Acesso(tfLoginUsuario.getText(), pwSenhaUsuario.getText());
 
-				/**
-				 * Para chamar uma variavel estatica não precisa instanciar a
-				 * classe, enfim se o acesso == true então estamos logados Caso
-				 * Contrário algo está incorreto
-				 */
 				if (UsuarioDAO.acesso) {
 					JOptionPane.showMessageDialog(null, "Usuario Logado: " + usuario.getNomeUsuario());
-					// Chama uma tela
 					Principal p = new Principal();
 					p.setVisible(true);
 					dispose();
@@ -133,7 +125,7 @@ public class Login extends JFrame {
 		panel.add(btnEntrar);
 
 		JButton btnSair = new JButton("Sair");
-		btnSair.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\sair.png"));
+		btnSair.setIcon(new ImageIcon(Login.class.getResource("/com/infotreco/img/sair.png")));
 		btnSair.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				System.exit(0);
@@ -144,7 +136,7 @@ public class Login extends JFrame {
 		panel.add(btnSair);
 
 		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\userFormLogin.png"));
+		lblNewLabel.setIcon(new ImageIcon(Login.class.getResource("/com/infotreco/img/userFormLogin.png")));
 		lblNewLabel.setBounds(134, 37, 50, 57);
 		panel.add(lblNewLabel);
 	}

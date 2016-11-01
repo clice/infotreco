@@ -22,6 +22,7 @@ import com.infotreco.repository.UsuarioDAO;
 import javax.swing.JPasswordField;
 import javax.swing.JFormattedTextField;
 import javax.swing.ImageIcon;
+import java.awt.Toolkit;
 
 public class CadastroUsuario extends JFrame {
 
@@ -58,6 +59,7 @@ public class CadastroUsuario extends JFrame {
 	 * Create the frame.
 	 */
 	public CadastroUsuario() {
+		setIconImage(Toolkit.getDefaultToolkit().getImage(CadastroUsuario.class.getResource("/com/infotreco/img/cadastrar.png")));
 		Usuario usuario = new Usuario();
 		DAO daoUsuario = (DAO) new UsuarioDAO();
 
@@ -230,7 +232,7 @@ public class CadastroUsuario extends JFrame {
 
 		//////////////////// BOTÕES////////////////////
 		JButton btnSalvar = new JButton("Salvar");
-		btnSalvar.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\salvar.png"));
+		btnSalvar.setIcon(new ImageIcon(CadastroUsuario.class.getResource("/com/infotreco/img/sair.png")));
 		btnSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				if (!tfNomeUsuario.getText().isEmpty()) {
@@ -289,7 +291,7 @@ public class CadastroUsuario extends JFrame {
 				dispose();
 			}
 		});
-		btnSair.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\sair.png"));
+		btnSair.setIcon(new ImageIcon(CadastroUsuario.class.getResource("/com/infotreco/img/sair.png")));
 
 		btnSair.setBounds(445, 332, 114, 37);
 		MainPanel.add(btnSair);

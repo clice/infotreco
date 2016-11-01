@@ -49,7 +49,7 @@ public class Principal extends JFrame {
 	 * Create the frame.
 	 */
 	public Principal() {
-		setIconImage(Toolkit.getDefaultToolkit().getImage("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\icon.png"));
+		setIconImage(Toolkit.getDefaultToolkit().getImage("D:\\Spring Projects\\maven.1478034060734\\Infotreco\\src\\imgs\\icon.png"));
 		setTitle("CLÍNICA ODONTOLÓGICA");
 		setExtendedState(MAXIMIZED_BOTH);
 
@@ -61,19 +61,19 @@ public class Principal extends JFrame {
 		setJMenuBar(menuBar);
 
 		JMenu mnCadastrar = new JMenu("Cadastrar");
-		mnCadastrar.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\cadastrar.png"));
+		mnCadastrar.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/cadastrar.png")));
 		menuBar.add(mnCadastrar);
 
 		JMenuItem mntmCadastrarConsulta = new JMenuItem("Consulta");
-		mntmCadastrarConsulta.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\consulta12.png"));
+		mntmCadastrarConsulta.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/consulta12.png")));
 		mnCadastrar.add(mntmCadastrarConsulta);
 
 		JMenuItem mntmCadastrarDentista = new JMenuItem("Dentista");
-		mntmCadastrarDentista.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\dentista12.png"));
+		mntmCadastrarDentista.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/dentista12.png")));
 		mnCadastrar.add(mntmCadastrarDentista);
 
 		JMenuItem mntmCadastrarPaciente = new JMenuItem("Paciente");
-		mntmCadastrarPaciente.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\paciente12.png"));
+		mntmCadastrarPaciente.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/paciente12.png")));
 		mnCadastrar.add(mntmCadastrarPaciente);
 		
 		JMenuItem mntmCadastrarUsuario = new JMenuItem("Usuário");
@@ -84,23 +84,23 @@ public class Principal extends JFrame {
 		    	ca.setVisible(true);
 			}
 		});
-		mntmCadastrarUsuario.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\user12.png"));
+		mntmCadastrarUsuario.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/user12.png")));
 		mnCadastrar.add(mntmCadastrarUsuario);
 
 		JMenu mnListar = new JMenu("Listar");
-		mnListar.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\List-12.png"));
+		mnListar.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/List-12.png")));
 		menuBar.add(mnListar);
 		
 		JMenuItem mntmConsultas = new JMenuItem("Consultas");
-		mntmConsultas.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\consulta12.png"));
+		mntmConsultas.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/consulta12.png")));
 		mnListar.add(mntmConsultas);
 		
 		JMenuItem mntmDentistas = new JMenuItem("Dentistas");
-		mntmDentistas.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\dentista12.png"));
+		mntmDentistas.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/dentista12.png")));
 		mnListar.add(mntmDentistas);
 		
 		JMenuItem mntmPacientes = new JMenuItem("Pacientes");
-		mntmPacientes.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\paciente12.png"));
+		mntmPacientes.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/paciente12.png")));
 		mnListar.add(mntmPacientes);
 		
 		JMenuItem mntmUsuarios = new JMenuItem("Usuários");
@@ -111,11 +111,11 @@ public class Principal extends JFrame {
 				lu.setVisible(true);
 			}
 		});
-		mntmUsuarios.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\user12.png"));
+		mntmUsuarios.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/user12.png")));
 		mnListar.add(mntmUsuarios);
 
 		JMenu mnSair = new JMenu("Sair");
-		mnSair.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\sair12.png"));
+		mnSair.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/sair12.png")));
 		menuBar.add(mnSair);
 
 		JMenuItem mntmSairDoSistema = mnSair.add(action);
@@ -131,7 +131,7 @@ public class Principal extends JFrame {
 				}
 			}
 		});
-		mntmSairDoSistema.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\sair12.png"));
+		mntmSairDoSistema.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/sair12.png")));
 		mntmSairDoSistema.setText("Sair do Sistema");
 		
 		
