@@ -59,7 +59,7 @@ public class CadastroUsuario extends JFrame {
 	 */
 	public CadastroUsuario() {
 		Usuario usuario = new Usuario();
-		DAO daoUsuario = new UsuarioDAO();
+		DAO daoUsuario = (DAO) new UsuarioDAO();
 
 		setTitle("Cadastro de Usuário");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -128,7 +128,7 @@ public class CadastroUsuario extends JFrame {
 		tfBairroUsuario.setColumns(10);
 		tfBairroUsuario.setBounds(548, 126, 134, 20);
 		Panel1.add(tfBairroUsuario);
-		
+
 		tfCEPUsuario = new JFormattedTextField();
 		try {
 			javax.swing.text.MaskFormatter tf_CEPUsuario = new javax.swing.text.MaskFormatter("##.###-###");
@@ -142,7 +142,7 @@ public class CadastroUsuario extends JFrame {
 		tfCidadeUsuario.setColumns(10);
 		tfCidadeUsuario.setBounds(370, 126, 134, 20);
 		Panel1.add(tfCidadeUsuario);
-		
+
 		tfCPFUsuario = new JTextField();
 		try {
 			javax.swing.text.MaskFormatter tf_CPFUsuario = new javax.swing.text.MaskFormatter("###.###.###-##");
@@ -151,7 +151,7 @@ public class CadastroUsuario extends JFrame {
 		}
 		tfCPFUsuario.setBounds(186, 182, 134, 22);
 		Panel1.add(tfCPFUsuario);
-		
+
 		tfDataNascimentoUsuario = new JFormattedTextField();
 		try {
 			javax.swing.text.MaskFormatter tf_dataNascimentoUsuario = new javax.swing.text.MaskFormatter("##/##/####");
@@ -186,7 +186,7 @@ public class CadastroUsuario extends JFrame {
 		cbSexoUsuario.setToolTipText("");
 		cbSexoUsuario.setBounds(370, 183, 134, 20);
 		Panel1.add(cbSexoUsuario);
-		
+
 		tfTelUsuario = new JFormattedTextField();
 		try {
 			javax.swing.text.MaskFormatter tf_telUsuario = new javax.swing.text.MaskFormatter("(##)####-####");
@@ -263,13 +263,16 @@ public class CadastroUsuario extends JFrame {
 							tfLoginUsuario.setText(null);
 							pfSenhaUsuario.setText(null);
 							pfConfirmaSenhaUsuario.setText(null);
-							
-							JOptionPane.showMessageDialog(null, "Usuário salvo com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+
+							JOptionPane.showMessageDialog(null, "Usuário salvo com sucesso!", "Sucesso",
+									JOptionPane.INFORMATION_MESSAGE);
 						} else {
-							JOptionPane.showMessageDialog(null, "Falha ao cadastrar o usuário!", "Falha", JOptionPane.ERROR_MESSAGE);
+							JOptionPane.showMessageDialog(null, "Falha ao cadastrar o usuário!", "Falha",
+									JOptionPane.ERROR_MESSAGE);
 						}
 					} else {
-						JOptionPane.showMessageDialog(null, "Falha ao cadastraro usuário! Senhas diferentes!", "Falha", JOptionPane.ERROR_MESSAGE);
+						JOptionPane.showMessageDialog(null, "Falha ao cadastraro usuário! Senhas diferentes!", "Falha",
+								JOptionPane.ERROR_MESSAGE);
 					}
 				} else {
 					JOptionPane.showMessageDialog(null, "Informe o campo Nome!", "Falha", JOptionPane.ERROR_MESSAGE);
@@ -287,7 +290,6 @@ public class CadastroUsuario extends JFrame {
 			}
 		});
 		btnSair.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\sair.png"));
-	
 
 		btnSair.setBounds(445, 332, 114, 37);
 		MainPanel.add(btnSair);

@@ -21,13 +21,10 @@ import java.sql.SQLException;
 import java.awt.event.ActionEvent;
 
 import com.infotreco.model.Usuario;
-import com.infotreco.repository.Conexao;
-import com.infotreco.repository.DAO;
 import com.infotreco.repository.UsuarioDAO;
 
 import com.infotreco.view.Login;
 import com.infotreco.view.Principal;
-
 
 import java.awt.Toolkit;
 import javax.swing.ImageIcon;
@@ -43,7 +40,6 @@ public class Login extends JFrame {
 	private JPanel contentPane;
 	private JTextField tfLoginUsuario;
 	private JPasswordField pwSenhaUsuario;
-
 
 	/**
 	 * Launch the application.
@@ -66,28 +62,21 @@ public class Login extends JFrame {
 	 * 
 	 * @throws SQLException
 	 */
-	/*@SuppressWarnings("deprecation")
-	public void acessarSistema() {
-		try {
-			Conexao conexao = new Conexao();
-			conexao.abrirConexao();
-			conexao.stmt = conexao.con.createStatement();
-
-			conexao.rs.first();
-					if (tfLoginUsuario.getText().equals(conexao.rs.getString("nomeUsuario"))
-						&& pwSenhaUsuario.getText().equals(conexao.rs.getString("senhaUsuario"))) {
-					JOptionPane.showMessageDialog(null, "Acesso permitido!");
-				} else {
-					JOptionPane.showMessageDialog(null, "Acesso negado!");
-				}
-		}catch(SQLException e)	{
-
-	}
 	/*
-	 * UsuarioDAO usuarioDAO = new UsuarioDAO(); (tfLoginUsuario.getText(),
+	 * @SuppressWarnings("deprecation") public void acessarSistema() { try {
+	 * Conexao conexao = new Conexao(); conexao.abrirConexao(); conexao.stmt =
+	 * conexao.con.createStatement();
+	 * 
+	 * conexao.rs.first(); if
+	 * (tfLoginUsuario.getText().equals(conexao.rs.getString("nomeUsuario")) &&
+	 * pwSenhaUsuario.getText().equals(conexao.rs.getString("senhaUsuario"))) {
+	 * JOptionPane.showMessageDialog(null, "Acesso permitido!"); } else {
+	 * JOptionPane.showMessageDialog(null, "Acesso negado!"); }
+	 * }catch(SQLException e) {
+	 * 
+	 * } /* UsuarioDAO usuarioDAO = new UsuarioDAO(); (tfLoginUsuario.getText(),
 	 * pwSenhaUsuario.getText());
 	 */
-	
 
 	public Login() {
 		setIconImage(
@@ -129,21 +118,55 @@ public class Login extends JFrame {
 		JButton btnEntrar = new JButton("Entrar");
 		btnEntrar.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\Entrar.png"));
 		btnEntrar.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				String senha = String.valueOf(pwSenhaUsuario.getPassword());
-				if(tfLoginUsuario.getText().equals("java7") && senha.equals("java7")){
-					JOptionPane.showMessageDialog(null, "Acesso permitido!");
-					dispose();
+
+
+			public void actionPerformed(ActionEvent arg0) {
+				UsuarioDAO usuarioDAO = new UsuarioDAO();
+				Usuario usuario = new Usuario();
+				usuario = usuarioDAO.Acesso(tfLoginUsuario.getText(), pwSenhaUsuario.getText());
+
+				/**
+				 * Para chamar uma variavel estatica não precisa instanciar a
+				 * classe, enfim se o acesso == true então estamos logados Caso
+				 * Contrário algo está incorreto
+				 */
+				if (UsuarioDAO.acesso) {
+					JOptionPane.showMessageDialog(null, "Usuario Logado: " + usuario.getNomeUsuario());
+					// Chama uma tela
 					Principal p = new Principal();
 					p.setVisible(true);
-				}else{
-					JOptionPane.showMessageDialog(null, "Login ou Senha incorretas");
+					dispose();
+
+				} else {
+					JOptionPane.showMessageDialog(null, "Login ou Senha Incorretos");
 				}
-				
+
+				/*
+				 * Acesso a = new Acesso(); a.Acesso(tfLoginUsuario.getText(),
+				 * pwSenhaUsuario.getText()); if(a.acesso == true){ Principal p
+				 * = new Principal(); p.show(); p.setExtendedState(new
+				 * Principal().MAXIMIZED_BOTH); dispose(); }
+				 * 
+				 * if(a.acesso == false){ tfLoginUsuario.setText("");
+				 * pwSenhaUsuario.setText(""); tfLoginUsuario.requestFocus(); }
+				 * 
+				 * a.acesso = false;
+				 */
+
+				/*
+				 * @Override public void actionPerformed(ActionEvent e) { String
+				 * senha = String.valueOf(pwSenhaUsuario.getPassword());
+				 * if(tfLoginUsuario.getText().equals("java7") &&
+				 * senha.equals("java7")){ JOptionPane.showMessageDialog(null,
+				 * "Acesso permitido!"); dispose(); Principal p = new
+				 * Principal(); p.setVisible(true); }else{
+				 * JOptionPane.showMessageDialog(null,
+				 * "Login ou Senha incorretas"); }
+				 */
+
 			}
 		});
+
 		btnEntrar.setFont(new Font("Tahoma", Font.PLAIN, 17));
 		btnEntrar.setBounds(29, 282, 111, 36);
 		panel.add(btnEntrar);

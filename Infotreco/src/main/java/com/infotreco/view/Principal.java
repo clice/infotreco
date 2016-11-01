@@ -1,16 +1,11 @@
 package com.infotreco.view;
 
-import java.awt.BorderLayout;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import org.hibernate.boot.model.relational.InitCommand;
-import org.omg.CORBA.Current;
-
-import javax.swing.JToolBar;
 import javax.swing.JLabel;
 import javax.swing.JMenuBar;
 import javax.swing.JMenu;
