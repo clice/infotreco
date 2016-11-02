@@ -5,7 +5,7 @@ import java.util.List;
 
 public class UsuarioModel extends AbstractTableModel {
 
-	private String[] colunas = { "id", "nomeUsuario" };
+	private String[] colunas = { "id", "nomeUsuario", "senhaUsuario" };
 	private List<Usuario> usuarios;
 
 	public UsuarioModel(List<Usuario> usuarios) {

@@ -49,7 +49,7 @@ public class Principal extends JFrame {
 	 * Create the frame.
 	 */
 	public Principal() {
-		setIconImage(Toolkit.getDefaultToolkit().getImage("D:\\Spring Projects\\maven.1478034060734\\Infotreco\\src\\imgs\\icon.png"));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(Principal.class.getResource("/com/infotreco/img/icon.png")));
 		setTitle("CLÍNICA ODONTOLÓGICA");
 		setExtendedState(MAXIMIZED_BOTH);
 
