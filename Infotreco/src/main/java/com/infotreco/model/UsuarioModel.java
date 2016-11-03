@@ -5,7 +5,7 @@ import com.infotreco.model.Usuario;
 import javax.swing.table.AbstractTableModel;
 
 public class UsuarioModel extends AbstractTableModel {
-
+	
 	private String[] colunas = { "Id", "Nome", "Senha" };
 	private List<Usuario> usuarios;
 

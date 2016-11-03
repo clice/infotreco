@@ -39,7 +39,7 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		}
 		return true;
 	}
-
+	
 	//////////////////// EXCLUIR INFORMAÇÕES DO BANCO////////////////////
 	public boolean remover(Generic generic) {
 		Session sessao = null;
