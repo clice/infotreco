@@ -24,7 +24,7 @@ import java.awt.Dimension;
 
 
 public class Principal extends JFrame {
-
+	
 	private JPanel contentPane;
 	private final Action action = new SwingAction();
 
