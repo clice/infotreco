@@ -31,7 +31,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 public class ListaUsuario extends JFrame {
-
+	
 	private JPanel contentPane;
 	private JTable tbUsuarios;
 	private JTextField tfBuscar;
