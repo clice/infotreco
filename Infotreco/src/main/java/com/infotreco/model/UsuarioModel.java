@@ -1,11 +1,12 @@
 package com.infotreco.model;
 
-import javax.swing.table.AbstractTableModel;
 import java.util.List;
+import com.infotreco.model.Usuario;
+import javax.swing.table.AbstractTableModel;
 
 public class UsuarioModel extends AbstractTableModel {
 
-	private String[] colunas = { "id", "nomeUsuario", "senhaUsuario" };
+	private String[] colunas = { "Id", "Nome", "Senha" };
 	private List<Usuario> usuarios;
 
 	public UsuarioModel(List<Usuario> usuarios) {
@@ -13,13 +14,13 @@ public class UsuarioModel extends AbstractTableModel {
 	}
 
 	@Override
-	public int getColumnCount() {
-		return colunas.length;
+	public int getRowCount() {
+		return usuarios.size();
 	}
 
 	@Override
-	public int getRowCount() {
-		return usuarios.size();
+	public int getColumnCount() {
+		return colunas.length;
 	}
 
 	@Override
@@ -32,15 +33,18 @@ public class UsuarioModel extends AbstractTableModel {
 
 		case 1:
 			return usuario.getNomeUsuario();
+
+		case 2:
+			return usuario.getSenhaUsuario();
 		}
 		return null;
 	}
 
-	public Object getValueAt(int linha) {
-		return usuarios.get(linha);
+	public Object getValueAt(int row) {
+		return usuarios.get(row);
 	}
 
-	
+	@Override
 	public String getColumnName(int coluna) {
 		switch (coluna) {
 		case 0:
@@ -48,6 +52,9 @@ public class UsuarioModel extends AbstractTableModel {
 
 		case 1:
 			return colunas[1];
+
+		case 2:
+			return colunas[2];
 		}
 		return null;
 	}

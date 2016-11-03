@@ -134,7 +134,6 @@ public class Principal extends JFrame {
 		mntmSairDoSistema.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/sair12.png")));
 		mntmSairDoSistema.setText("Sair do Sistema");
 		
-		
 		contentPane = new JPanel();
 		contentPane.setAlignmentY(Component.BOTTOM_ALIGNMENT);
 		contentPane.setAlignmentX(Component.RIGHT_ALIGNMENT);
@@ -150,7 +149,6 @@ public class Principal extends JFrame {
 		contentPane.add(lblNewLabel);
 		
 	}
-
 
 	private class SwingAction extends AbstractAction {
 		public SwingAction() {
