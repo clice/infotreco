@@ -89,7 +89,6 @@ public class ListaUsuario extends JFrame {
 				CadastroUsuario c = new CadastroUsuario();
 				c.setVisible(true);
 				c.setLocationRelativeTo(null);
-
 			}
 		});
 		btCadastrarUsuario

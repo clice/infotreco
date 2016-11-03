@@ -10,7 +10,7 @@ import org.hibernate.cfg.Configuration;
 import org.hibernate.criterion.Restrictions;
 
 public abstract class GenericDAO<Generic> implements DAO<Generic> {
-
+	
 	private Class classe;
 
 	public GenericDAO(Class classe) {
