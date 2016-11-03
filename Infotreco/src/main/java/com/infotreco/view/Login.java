@@ -103,7 +103,7 @@ public class Login extends JFrame {
 			public void actionPerformed(ActionEvent arg0) {
 				UsuarioDAO usuarioDAO = new UsuarioDAO();
 				Usuario usuario = new Usuario();
-				
+
 				usuario = usuarioDAO.Acesso(tfLoginUsuario.getText(), pwSenhaUsuario.getText());
 
 				if (UsuarioDAO.acesso) {

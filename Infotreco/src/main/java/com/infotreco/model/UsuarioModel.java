@@ -6,7 +6,7 @@ import javax.swing.table.AbstractTableModel;
 
 public class UsuarioModel extends AbstractTableModel {
 	
-	private String[] colunas = { "Id", "Nome", "Senha" };
+	public String[] colunas = { "Código", "Nome", "Telefone", "Endereço", "Data de Nascimento" };
 	private List<Usuario> usuarios;
 
 	public UsuarioModel(List<Usuario> usuarios) {
@@ -35,7 +35,13 @@ public class UsuarioModel extends AbstractTableModel {
 			return usuario.getNomeUsuario();
 
 		case 2:
-			return usuario.getSenhaUsuario();
+			return usuario.getTelUsuario();
+			
+		case 3:
+			return usuario.getEnderecoUsuario();
+			
+		case 4:
+			return usuario.getDataNascimentoUsuario();
 		}
 		return null;
 	}
@@ -55,6 +61,12 @@ public class UsuarioModel extends AbstractTableModel {
 
 		case 2:
 			return colunas[2];
+			
+		case 3:
+			return colunas[3];
+			
+		case 4:
+			return colunas[4];
 		}
 		return null;
 	}

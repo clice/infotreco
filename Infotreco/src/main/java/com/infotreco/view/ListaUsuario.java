@@ -4,6 +4,7 @@ import java.awt.EventQueue;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 import java.awt.Toolkit;
 
@@ -11,29 +12,42 @@ import com.infotreco.model.Usuario;
 import com.infotreco.model.UsuarioModel;
 import com.infotreco.repository.DAO;
 import com.infotreco.repository.UsuarioDAO;
+import com.infotreco.view.CadastroUsuario;
 
-import java.util.List;
+import javassist.bytecode.stackmap.BasicBlock.Catch;
+
 import javax.swing.JTable;
 import javax.swing.JButton;
+import javax.swing.AbstractButton;
 import javax.swing.ImageIcon;
 import java.awt.event.ActionListener;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
 import java.awt.Font;
 import java.awt.SystemColor;
-import javax.swing.border.LineBorder;
-import java.awt.Color;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
-import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 public class ListaUsuario extends JFrame {
-	
+
+	private JTable tbUsuarios = new JTable();
+	private JTextField nome = new JTextField();
+	private JTextField código = new JTextField();
+	private JTextField Telefone = new JTextField();
+	private JTable table;
+
 	private JPanel contentPane;
-	private JTable tbUsuarios;
 	private JTextField tfBuscar;
 
 	/**
@@ -61,7 +75,7 @@ public class ListaUsuario extends JFrame {
 		setIconImage(
 				Toolkit.getDefaultToolkit().getImage(ListaUsuario.class.getResource("/com/infotreco/img/user.png")));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 924, 570);
+		setBounds(100, 100, 1018, 577);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -69,22 +83,41 @@ public class ListaUsuario extends JFrame {
 
 		//////////////////// BOTÕES
 		JButton btAlterarUsuario = new JButton("Alterar Usuário");
+		btAlterarUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btAlterarUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				CadastroUsuario c = new CadastroUsuario();
-				c.setVisible(true);
-				c.setLocationRelativeTo(null);
-				preencherTabela();
-			}
-		});
+				int linhaSelecionada = tbUsuarios.getSelectedRow();
+				
+				if (linhaSelecionada < 0) {
+					JOptionPane.showMessageDialog(rootPane, "Selecione um registro!");
+				} else {
+					CadastroUsuario c = new CadastroUsuario();
+					c.setVisible(true);
+					c.setLocationRelativeTo(null);
+					c.setTitle("Alteração de Dados do Usuario");
+				
+
+		           /* c.usuario.setIdUsuario((Long) tbUsuarios.getValueAt(tbUsuarios.getSelectedRow(), 0));*/
+		           /* c.usuario.setNomeUsuario((String) tbUsuarios.getValueAt(tbUsuarios.getSelectedRow(), 1));*/
+				}
+				
+				 
+
+				try {
+					
+				} catch (Exception e) {
+				}
+			}});
 		btAlterarUsuario.setHorizontalAlignment(SwingConstants.LEFT);
 		btAlterarUsuario.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/alteraUsuario.png")));
-		btAlterarUsuario.setBounds(594, 479, 147, 33);
+		btAlterarUsuario.setBounds(688, 495, 147, 33);
 		contentPane.add(btAlterarUsuario);
 
 		JButton btCadastrarUsuario = new JButton("Cadastrar Usuário");
+		btCadastrarUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btCadastrarUsuario.setHorizontalAlignment(SwingConstants.LEFT);
 		btCadastrarUsuario.addActionListener(new ActionListener() {
+
 			public void actionPerformed(ActionEvent e) {
 				CadastroUsuario c = new CadastroUsuario();
 				c.setVisible(true);
@@ -93,7 +126,7 @@ public class ListaUsuario extends JFrame {
 		});
 		btCadastrarUsuario
 				.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/cadastrarnovo.png")));
-		btCadastrarUsuario.setBounds(437, 479, 147, 33);
+		btCadastrarUsuario.setBounds(531, 495, 147, 33);
 		contentPane.add(btCadastrarUsuario);
 
 		JButton btBuscar = new JButton("Buscar");
@@ -102,6 +135,7 @@ public class ListaUsuario extends JFrame {
 		contentPane.add(btBuscar);
 
 		JButton btExcluirUsuario = new JButton("Excluir Usuário");
+		btExcluirUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btExcluirUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				int linhaSelecionada = tbUsuarios.getSelectedRow();
@@ -128,39 +162,43 @@ public class ListaUsuario extends JFrame {
 		btExcluirUsuario.setHorizontalAlignment(SwingConstants.LEFT);
 		btExcluirUsuario
 				.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/excluirUsuario.png")));
-		btExcluirUsuario.setBounds(280, 479, 147, 33);
+		btExcluirUsuario.setBounds(374, 495, 147, 33);
 		contentPane.add(btExcluirUsuario);
 
 		JButton btSair = new JButton("Sair");
+		btSair.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btSair.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();
 			}
 		});
 		btSair.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/sair.png")));
-		btSair.setBounds(751, 479, 147, 33);
+		btSair.setBounds(845, 495, 147, 33);
 		contentPane.add(btSair);
 
 		//////////////////// LABEL
 		JLabel lbListaDeUsuarios = new JLabel("LISTA DE USUÁRIOS");
 		lbListaDeUsuarios.setForeground(SystemColor.textHighlight);
 		lbListaDeUsuarios.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lbListaDeUsuarios.setBounds(723, 13, 175, 20);
+		lbListaDeUsuarios.setBounds(817, 11, 175, 20);
 		contentPane.add(lbListaDeUsuarios);
 
 		//////////////////// PAINEL
 		JPanel panel = new JPanel();
 		panel.setForeground(SystemColor.textHighlight);
 		panel.setBackground(SystemColor.textHighlight);
-		panel.setBounds(0, 82, 908, 10);
+		panel.setBounds(0, 82, 1002, 10);
 		contentPane.add(panel);
 
 		//////////////////// TABELA
-		tbUsuarios = new JTable();
-		tbUsuarios.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		tbUsuarios.setBorder(new LineBorder(new Color(0, 0, 0), 2, true));
-		tbUsuarios.setBounds(10, 93, 888, 375);
+		table = new JTable();
+		tbUsuarios.setBounds(1, 33, 967, 57);
 		contentPane.add(tbUsuarios);
+		tbUsuarios.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+		JScrollPane scrollPane = new JScrollPane(tbUsuarios);
+		scrollPane.setBounds(10, 103, 982, 343);
+		contentPane.add(scrollPane);
 
 		tfBuscar = new JTextField();
 		tfBuscar.setBounds(125, 33, 333, 33);
@@ -170,11 +208,21 @@ public class ListaUsuario extends JFrame {
 		preencherTabela();
 	}
 
+	//////////////////// CONFIGURANDO A TABELA////////////////////
+	private void configTabela() {
+		DefaultTableModel modelo = new DefaultTableModel();
+
+		modelo.addColumn("");
+		modelo.addColumn("");
+		modelo.addColumn("");
+
+		this.tbUsuarios.setModel(modelo);
+	}
+
 	//////////////////// CHAMANDO MÉTODO PARA PREENCHER A TABELA
 	private void preencherTabela() {
 		DAO<Usuario> daoU = new UsuarioDAO();
 		UsuarioModel uModel = new UsuarioModel(daoU.listar());
 		tbUsuarios.setModel(uModel);
 	}
-
 }

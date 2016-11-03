@@ -10,7 +10,7 @@ import org.hibernate.cfg.Configuration;
 import org.hibernate.criterion.Restrictions;
 
 public abstract class GenericDAO<Generic> implements DAO<Generic> {
-	
+
 	private Class classe;
 
 	public GenericDAO(Class classe) {
@@ -39,7 +39,7 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		}
 		return true;
 	}
-	
+
 	//////////////////// EXCLUIR INFORMAÇÕES DO BANCO////////////////////
 	public boolean remover(Generic generic) {
 		Session sessao = null;
@@ -78,7 +78,7 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 	public List<Generic> selecionar(String campo, Object valor) {
 		List<Generic> lista = null;
 		Session sessao = null;
-		
+
 		try {
 			sessao = getSession().openSession();
 			lista = sessao.createCriteria(classe).add(Restrictions.eq(campo, valor)).list();
@@ -90,5 +90,4 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		}
 		return lista;
 	}
-
 }
