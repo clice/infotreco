@@ -10,16 +10,11 @@ import com.infotreco.model.Usuario;
 
 public class UsuarioDAO extends GenericDAO<Usuario> {
 
-	private Object tabela;
-	private Object consulta;
-
 	public UsuarioDAO() {
 		super(Usuario.class);
 	}
 
 	public static boolean acesso;
-
-	//////////////// BUSCAR INFORMAÇÕES //////////////
 	
 
 	public Usuario Acesso(String login, String senha) {
@@ -43,8 +38,7 @@ public class UsuarioDAO extends GenericDAO<Usuario> {
 				user.setNomeUsuario(tabela.getString("nomeUsuario"));
 				user.setLoginUsuario(tabela.getString("loginUsuario"));
 				user.setSenhaUsuario(tabela.getString("senhaUsuario"));
-				user.setCPFUsuario(tabela.getString("cpfUsuario"));
-
+				
 				acesso = true;
 			} else {
 				acesso = false;

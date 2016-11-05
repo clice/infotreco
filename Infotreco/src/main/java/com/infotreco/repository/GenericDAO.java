@@ -90,4 +90,40 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		}
 		return lista;
 	}
+	
+	/////////// ALTERAR AS INFORMAÇÕES /////////////////
+	public boolean alterar(Generic generic) {
+		Session sessao = null;
+
+		try {
+			sessao = getSession().openSession();
+			sessao.beginTransaction();
+
+			sessao.update(generic);
+			sessao.getTransaction().commit();
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			return false;
+		} finally {
+			sessao.close();
+		}
+		return true;
+	}
+	
+/////////// BUSCAR AS INFORMAÇÕES /////////////////
+public void buscaInfo(Generic generic) {
+	Session sessao = null;
+
+	try {
+		sessao = getSession().openSession();
+		sessao.beginTransaction();
+
+		sessao.createSQLQuery("SELECT * FROM USUARIO");
+		sessao.getTransaction().commit();
+	} catch (Exception e) {
+		System.out.println(e.getMessage());
+	} finally {
+		sessao.close();
+	}
+}
 }

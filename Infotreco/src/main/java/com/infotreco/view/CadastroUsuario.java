@@ -26,6 +26,8 @@ import java.awt.Toolkit;
 
 public class CadastroUsuario extends JFrame {
 
+	Usuario usuario = new Usuario();
+
 	private JPanel contentPane;
 	private JTextField tfBairroUsuario;
 	private JTextField tfCEPUsuario;
@@ -58,13 +60,15 @@ public class CadastroUsuario extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public CadastroUsuario() {
-		setIconImage(Toolkit.getDefaultToolkit().getImage(CadastroUsuario.class.getResource("/com/infotreco/img/cadastrar.png")));
+	public CadastroUsuario() {		
+		setIconImage(Toolkit.getDefaultToolkit()
+				.getImage(CadastroUsuario.class.getResource("/com/infotreco/img/cadastrar.png")));
 		Usuario usuario = new Usuario();
 		DAO daoUsuario = (DAO) new UsuarioDAO();
 
 		setTitle("Cadastro de Usuário");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setLocationRelativeTo(null);
 		setBounds(100, 100, 739, 438);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -184,7 +188,8 @@ public class CadastroUsuario extends JFrame {
 		Panel1.add(tfNomeUsuario);
 
 		JComboBox cbSexoUsuario = new JComboBox();
-		cbSexoUsuario.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Feminino", "Masculino" }));
+		cbSexoUsuario
+				.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Feminino", "Masculino", "Outros" }));
 		cbSexoUsuario.setToolTipText("");
 		cbSexoUsuario.setBounds(370, 183, 134, 20);
 		Panel1.add(cbSexoUsuario);
@@ -235,6 +240,8 @@ public class CadastroUsuario extends JFrame {
 		btnSalvar.setIcon(new ImageIcon(CadastroUsuario.class.getResource("/com/infotreco/img/sair.png")));
 		btnSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
+				UsuarioDAO usuarioDAO = new UsuarioDAO();
+
 				if (!tfNomeUsuario.getText().isEmpty()) {
 					usuario.setNomeUsuario(tfNomeUsuario.getText());
 					usuario.setCPFUsuario(tfCPFUsuario.getText().toString());
@@ -249,6 +256,13 @@ public class CadastroUsuario extends JFrame {
 					usuario.setLoginUsuario(tfLoginUsuario.getText());
 					usuario.setSenhaUsuario(pfSenhaUsuario.getText());
 					usuario.setConfirmaSenha(pfConfirmaSenhaUsuario.getText());
+
+					if (usuario.getIdUsuario() == null) {
+						JOptionPane.showMessageDialog(rootPane, "Salvo com sucesso");
+
+					} else {
+						JOptionPane.showMessageDialog(rootPane, "Alterado com sucesso");
+					}
 
 					if (pfSenhaUsuario.getText().equals(pfConfirmaSenhaUsuario.getText())) {
 						if (daoUsuario.salvar(usuario)) {
@@ -295,5 +309,11 @@ public class CadastroUsuario extends JFrame {
 
 		btnSair.setBounds(445, 332, 114, 37);
 		MainPanel.add(btnSair);
+		
+		preencherDados();
+	}
+	
+	public void preencherDados () {
+		tfLoginUsuario.setText(usuario.getLoginUsuario());
 	}
 }

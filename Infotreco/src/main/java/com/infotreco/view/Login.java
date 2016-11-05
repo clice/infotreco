@@ -7,8 +7,6 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import org.hibernate.Hibernate;
-
 import javax.swing.JTextField;
 import javax.swing.JPasswordField;
 import javax.swing.JLabel;
@@ -28,10 +26,6 @@ import com.infotreco.view.Principal;
 
 import java.awt.Toolkit;
 import javax.swing.ImageIcon;
-
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
 
 public class Login extends JFrame {
 
@@ -100,6 +94,7 @@ public class Login extends JFrame {
 		btnEntrar.setIcon(new ImageIcon(Login.class.getResource("/com/infotreco/img/Entrar.png")));
 		btnEntrar.addActionListener(new ActionListener() {
 
+			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent arg0) {
 				UsuarioDAO usuarioDAO = new UsuarioDAO();
 				Usuario usuario = new Usuario();
@@ -111,7 +106,6 @@ public class Login extends JFrame {
 					Principal p = new Principal();
 					p.setVisible(true);
 					dispose();
-
 				} else {
 					JOptionPane.showMessageDialog(null, "Login ou Senha Incorretos");
 				}

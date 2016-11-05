@@ -12,20 +12,13 @@ import com.infotreco.model.Usuario;
 import com.infotreco.model.UsuarioModel;
 import com.infotreco.repository.DAO;
 import com.infotreco.repository.UsuarioDAO;
+import com.infotreco.repository.GenericDAO;
 import com.infotreco.view.CadastroUsuario;
-
-import javassist.bytecode.stackmap.BasicBlock.Catch;
 
 import javax.swing.JTable;
 import javax.swing.JButton;
-import javax.swing.AbstractButton;
 import javax.swing.ImageIcon;
 import java.awt.event.ActionListener;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
 import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -59,7 +52,6 @@ public class ListaUsuario extends JFrame {
 				try {
 					ListaUsuario frame = new ListaUsuario();
 					frame.setVisible(true);
-					frame.setLocationRelativeTo(null);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -67,9 +59,6 @@ public class ListaUsuario extends JFrame {
 		});
 	}
 
-	/**
-	 * Create the frame.
-	 */
 	public ListaUsuario() {
 		setTitle("Lista de Usuários");
 		setIconImage(
@@ -81,33 +70,38 @@ public class ListaUsuario extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-		//////////////////// BOTÕES
+		//////////////////// BOTÕES0
 		JButton btAlterarUsuario = new JButton("Alterar Usuário");
 		btAlterarUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btAlterarUsuario.addActionListener(new ActionListener() {
+			@Autowired
 			public void actionPerformed(ActionEvent arg0) {
 				int linhaSelecionada = tbUsuarios.getSelectedRow();
-				
+
 				if (linhaSelecionada < 0) {
 					JOptionPane.showMessageDialog(rootPane, "Selecione um registro!");
 				} else {
 					CadastroUsuario c = new CadastroUsuario();
-					c.setVisible(true);
-					c.setLocationRelativeTo(null);
-					c.setTitle("Alteração de Dados do Usuario");
-				
-
-		           /* c.usuario.setIdUsuario((Long) tbUsuarios.getValueAt(tbUsuarios.getSelectedRow(), 0));*/
-		           /* c.usuario.setNomeUsuario((String) tbUsuarios.getValueAt(tbUsuarios.getSelectedRow(), 1));*/
-				}
-				
-				 
-
-				try {
+					UsuarioDAO user = new UsuarioDAO();
+					//Usuario usuario = new Usuario();
 					
-				} catch (Exception e) {
+					//JOptionPane.showMessageDialog(rootPane, "Usuário: " + usuario.getIdUsuario());
+
+					c.usuario.setLoginUsuario((String) tbUsuarios.getValueAt(tbUsuarios.getSelectedRow(), 9));
+					
+					/* if (usuario.getIdUsuario() == 2) {
+
+						c.usuario.setLoginUsuario(usuario.getLoginUsuario());
+						c.tfLoginUsuario.setText(usuario.getLoginUsuario());*/
+
+						c.setVisible(true);
+						c.setLocationRelativeTo(null);
+						c.setTitle("Alteração de Dados do Usuario");
+						//user.buscaInfo(usuario);
+					//}
 				}
-			}});
+			}
+		});
 		btAlterarUsuario.setHorizontalAlignment(SwingConstants.LEFT);
 		btAlterarUsuario.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/alteraUsuario.png")));
 		btAlterarUsuario.setBounds(688, 495, 147, 33);
