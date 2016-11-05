@@ -2,6 +2,7 @@ package com.infotreco.repository;
 
 import java.util.List;
 
+
 import javax.swing.JOptionPane;
 
 import org.hibernate.Session;
@@ -12,6 +13,7 @@ import org.hibernate.criterion.Restrictions;
 public abstract class GenericDAO<Generic> implements DAO<Generic> {
 
 	private Class classe;
+	private List usuario;
 
 	public GenericDAO(Class classe) {
 		this.classe = classe;
@@ -90,7 +92,7 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		}
 		return lista;
 	}
-	
+
 	/////////// ALTERAR AS INFORMAÇÕES /////////////////
 	public boolean alterar(Generic generic) {
 		Session sessao = null;
@@ -109,21 +111,43 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		}
 		return true;
 	}
-	
-/////////// BUSCAR AS INFORMAÇÕES /////////////////
-public void buscaInfo(Generic generic) {
-	Session sessao = null;
 
-	try {
-		sessao = getSession().openSession();
-		sessao.beginTransaction();
+	/////////// BUSCAR AS INFORMAÇÕES /////////////////
+	public void buscaInfo(Generic generic) {
+		Session sessao = null;
 
-		sessao.createSQLQuery("SELECT * FROM USUARIO");
-		sessao.getTransaction().commit();
-	} catch (Exception e) {
-		System.out.println(e.getMessage());
-	} finally {
-		sessao.close();
+		try {
+			sessao = getSession().openSession();
+			sessao.beginTransaction();
+
+			sessao.createSQLQuery("SELECT * FROM USUARIO");
+			sessao.getTransaction().commit();
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		} finally {
+			sessao.close();
+		}
 	}
-}
+
+	/////////////// BUSCA
+	public List<Generic> BuscaNomeUsuario(String nome) {
+		Session sessao = null;
+
+		try {
+			sessao = getSession().openSession();
+			sessao.beginTransaction();
+
+			String tfBuscar = null;
+			
+			sessao.createSQLQuery(
+					"SELECT u FROM Usuario u WHERE u.nomeUsuario LIKE '%" + tfBuscar + "%' ORDER BY u.nomeUsuario");
+			sessao.getTransaction().commit();
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		} finally {
+			sessao.close();
+		}
+		return usuario;
+	}
+
 }

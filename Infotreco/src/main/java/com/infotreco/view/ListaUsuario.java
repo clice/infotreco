@@ -12,13 +12,13 @@ import com.infotreco.model.Usuario;
 import com.infotreco.model.UsuarioModel;
 import com.infotreco.repository.DAO;
 import com.infotreco.repository.UsuarioDAO;
-import com.infotreco.repository.GenericDAO;
 import com.infotreco.view.CadastroUsuario;
 
 import javax.swing.JTable;
 import javax.swing.JButton;
 import javax.swing.ImageIcon;
 import java.awt.event.ActionListener;
+import java.util.List;
 import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -38,6 +38,7 @@ public class ListaUsuario extends JFrame {
 	private JTextField nome = new JTextField();
 	private JTextField código = new JTextField();
 	private JTextField Telefone = new JTextField();
+	private JTextField CPF = new JTextField();
 	private JTable table;
 
 	private JPanel contentPane;
@@ -69,8 +70,9 @@ public class ListaUsuario extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
+	
 
-		//////////////////// BOTÕES0
+		//////////////////// BOTÕES ///////////////
 		JButton btAlterarUsuario = new JButton("Alterar Usuário");
 		btAlterarUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btAlterarUsuario.addActionListener(new ActionListener() {
@@ -82,23 +84,28 @@ public class ListaUsuario extends JFrame {
 					JOptionPane.showMessageDialog(rootPane, "Selecione um registro!");
 				} else {
 					CadastroUsuario c = new CadastroUsuario();
-					UsuarioDAO user = new UsuarioDAO();
-					//Usuario usuario = new Usuario();
-					
-					//JOptionPane.showMessageDialog(rootPane, "Usuário: " + usuario.getIdUsuario());
+					c.setVisible(true);
+					c.setLocationRelativeTo(null);
+					c.setTitle("Alteração de Dados do Usuario");
+
+					Usuario usuario = new Usuario();
+
+					JOptionPane.showMessageDialog(rootPane, "Id: " + usuario.getIdUsuario());
+
+					// JOptionPane.showMessageDialog(rootPane, "Usuário: " +
+					// usuario.getIdUsuario());
 
 					c.usuario.setLoginUsuario((String) tbUsuarios.getValueAt(tbUsuarios.getSelectedRow(), 9));
-					
-					/* if (usuario.getIdUsuario() == 2) {
 
-						c.usuario.setLoginUsuario(usuario.getLoginUsuario());
-						c.tfLoginUsuario.setText(usuario.getLoginUsuario());*/
+					/*
+					 * if (usuario.getIdUsuario() == 2) {
+					 * 
+					 * c.usuario.setLoginUsuario(usuario.getLoginUsuario());
+					 * c.tfLoginUsuario.setText(usuario.getLoginUsuario());
+					 */
 
-						c.setVisible(true);
-						c.setLocationRelativeTo(null);
-						c.setTitle("Alteração de Dados do Usuario");
-						//user.buscaInfo(usuario);
-					//}
+					// user.buscaInfo(usuario);
+					// }
 				}
 			}
 		});
@@ -124,6 +131,11 @@ public class ListaUsuario extends JFrame {
 		contentPane.add(btCadastrarUsuario);
 
 		JButton btBuscar = new JButton("Buscar");
+		btBuscar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				buscarPaciente();
+			}
+		});
 		btBuscar.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/buscar.png")));
 		btBuscar.setBounds(10, 33, 105, 33);
 		contentPane.add(btBuscar);
@@ -203,20 +215,35 @@ public class ListaUsuario extends JFrame {
 	}
 
 	//////////////////// CONFIGURANDO A TABELA////////////////////
-	private void configTabela() {
-		DefaultTableModel modelo = new DefaultTableModel();
-
-		modelo.addColumn("");
-		modelo.addColumn("");
-		modelo.addColumn("");
-
-		this.tbUsuarios.setModel(modelo);
-	}
+	/*
+	 * private void configTabela() { DefaultTableModel modelo = new
+	 * DefaultTableModel();
+	 * 
+	 * modelo.addColumn(""); modelo.addColumn(""); modelo.addColumn("");
+	 * modelo.addColumn(""); modelo.addColumn("");
+	 * 
+	 * this.tbUsuarios.setModel(modelo); }
+	 */
 
 	//////////////////// CHAMANDO MÉTODO PARA PREENCHER A TABELA
 	private void preencherTabela() {
 		DAO<Usuario> daoU = new UsuarioDAO();
 		UsuarioModel uModel = new UsuarioModel(daoU.listar());
 		tbUsuarios.setModel(uModel);
+	}
+
+	//////////////////// METODO PARA BUSCAR USUARIO////////////////////
+	private void buscarPaciente() {
+		UsuarioDAO usuarioDAO = new UsuarioDAO();
+
+		List<Usuario> usuarios;
+		// BUSCAR PELO NOME
+		if (!tfBuscar.getText().isEmpty()) {
+			usuarios = usuarioDAO.BuscaNomeUsuario(tfBuscar.getText());
+		} else {
+			usuarios = usuarioDAO.listar();
+		}
+
+		preencherTabela();
 	}
 }
