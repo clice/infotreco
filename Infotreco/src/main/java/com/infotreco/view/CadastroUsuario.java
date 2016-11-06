@@ -19,6 +19,7 @@ import java.awt.event.ActionEvent;
 import com.infotreco.model.Usuario;
 import com.infotreco.repository.DAO;
 import com.infotreco.repository.UsuarioDAO;
+
 import javax.swing.JPasswordField;
 import javax.swing.JFormattedTextField;
 import javax.swing.ImageIcon;
@@ -26,7 +27,8 @@ import java.awt.Toolkit;
 
 public class CadastroUsuario extends JFrame {
 
-	Usuario usuario = new Usuario();
+	private Usuario usuario;
+	public String estado = "cadastrar";
 
 	private JPanel contentPane;
 	private JTextField tfBairroUsuario;
@@ -38,6 +40,8 @@ public class CadastroUsuario extends JFrame {
 	private JTextField tfNomeUsuario;
 	private JTextField tfLoginUsuario;
 	private JTextField tfTelUsuario;
+	private JComboBox<String> cbEstadoUsuario;
+	private JComboBox<String> cbSexoUsuario;
 	private JPasswordField pfSenhaUsuario;
 	private JPasswordField pfConfirmaSenhaUsuario;
 
@@ -60,7 +64,7 @@ public class CadastroUsuario extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public CadastroUsuario() {		
+	public CadastroUsuario() {
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(CadastroUsuario.class.getResource("/com/infotreco/img/cadastrar.png")));
 		Usuario usuario = new Usuario();
@@ -172,7 +176,7 @@ public class CadastroUsuario extends JFrame {
 		tfEnderecoUsuario.setBounds(10, 72, 494, 20);
 		Panel1.add(tfEnderecoUsuario);
 
-		JComboBox cbEstadoUsuario = new JComboBox();
+		cbEstadoUsuario = new JComboBox();
 		cbEstadoUsuario.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Acre (AC)", "Alagoas (AL)",
 				"Amapá (AP)", "Amazonas (AM)", "Bahia (BA)", "Ceará (CE)", "Distrito Federal (DF)",
 				"Espírito Santo (ES)", "Goiás (GO)", "Maranhão (MA)", "Mato Grosso (MT)", "Mato Grosso do Sul (MS)",
@@ -187,7 +191,7 @@ public class CadastroUsuario extends JFrame {
 		tfNomeUsuario.setBounds(10, 23, 672, 20);
 		Panel1.add(tfNomeUsuario);
 
-		JComboBox cbSexoUsuario = new JComboBox();
+		cbSexoUsuario = new JComboBox();
 		cbSexoUsuario
 				.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Feminino", "Masculino", "Outros" }));
 		cbSexoUsuario.setToolTipText("");
@@ -240,8 +244,6 @@ public class CadastroUsuario extends JFrame {
 		btnSalvar.setIcon(new ImageIcon(CadastroUsuario.class.getResource("/com/infotreco/img/sair.png")));
 		btnSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				UsuarioDAO usuarioDAO = new UsuarioDAO();
-
 				if (!tfNomeUsuario.getText().isEmpty()) {
 					usuario.setNomeUsuario(tfNomeUsuario.getText());
 					usuario.setCPFUsuario(tfCPFUsuario.getText().toString());
@@ -258,37 +260,45 @@ public class CadastroUsuario extends JFrame {
 					usuario.setConfirmaSenha(pfConfirmaSenhaUsuario.getText());
 
 					if (usuario.getIdUsuario() == null) {
-						JOptionPane.showMessageDialog(rootPane, "Salvo com sucesso");
+						if (pfSenhaUsuario.getText().equals(pfConfirmaSenhaUsuario.getText())) {
+							if (daoUsuario.salvar(usuario)) {
+								tfNomeUsuario.setText(null);
+								tfCPFUsuario.setText(null);
+								tfDataNascimentoUsuario.setText(null);
+								tfEnderecoUsuario.setText(null);
+								cbEstadoUsuario.setSelectedItem(0);
+								tfTelUsuario.setText(null);
+								tfCidadeUsuario.setText(null);
+								tfBairroUsuario.setText(null);
+								tfCEPUsuario.setText(null);
+								cbSexoUsuario.setSelectedItem(0);
+								tfLoginUsuario.setText(null);
+								pfSenhaUsuario.setText(null);
+								pfConfirmaSenhaUsuario.setText(null);
 
-					} else {
-						JOptionPane.showMessageDialog(rootPane, "Alterado com sucesso");
-					}
-
-					if (pfSenhaUsuario.getText().equals(pfConfirmaSenhaUsuario.getText())) {
-						if (daoUsuario.salvar(usuario)) {
-							tfNomeUsuario.setText(null);
-							tfCPFUsuario.setText(null);
-							tfDataNascimentoUsuario.setText(null);
-							tfEnderecoUsuario.setText(null);
-							cbEstadoUsuario.setSelectedItem(0);
-							tfTelUsuario.setText(null);
-							tfCidadeUsuario.setText(null);
-							tfBairroUsuario.setText(null);
-							tfCEPUsuario.setText(null);
-							cbSexoUsuario.setSelectedItem(0);
-							tfLoginUsuario.setText(null);
-							pfSenhaUsuario.setText(null);
-							pfConfirmaSenhaUsuario.setText(null);
-
-							JOptionPane.showMessageDialog(null, "Usuário salvo com sucesso!", "Sucesso",
-									JOptionPane.INFORMATION_MESSAGE);
+								JOptionPane.showMessageDialog(null, "Usuário salvo com sucesso!", "Sucesso",
+										JOptionPane.INFORMATION_MESSAGE);
+							} else {
+								JOptionPane.showMessageDialog(null, "Falha ao cadastrar o usuário!", "Falha",
+										JOptionPane.ERROR_MESSAGE);
+							}
 						} else {
-							JOptionPane.showMessageDialog(null, "Falha ao cadastrar o usuário!", "Falha",
-									JOptionPane.ERROR_MESSAGE);
+							JOptionPane.showMessageDialog(null, "Falha ao cadastraro usuário! Senhas diferentes!",
+									"Falha", JOptionPane.ERROR_MESSAGE);
 						}
 					} else {
-						JOptionPane.showMessageDialog(null, "Falha ao cadastraro usuário! Senhas diferentes!", "Falha",
-								JOptionPane.ERROR_MESSAGE);
+						if (pfSenhaUsuario.getText().equals(pfConfirmaSenhaUsuario.getText())) {
+							if (daoUsuario.alterar(usuario)) {
+								JOptionPane.showMessageDialog(null, "Dados alterados com sucesso!", "Sucesso",
+										JOptionPane.INFORMATION_MESSAGE);
+							} else {
+								JOptionPane.showMessageDialog(null, "Falha ao alterar os dados do usuário!", "Falha",
+										JOptionPane.ERROR_MESSAGE);
+							}
+						} else {
+							JOptionPane.showMessageDialog(null, "Falha ao cadastrar nova senha! Senhas diferentes!",
+									"Falha", JOptionPane.ERROR_MESSAGE);
+						}
 					}
 				} else {
 					JOptionPane.showMessageDialog(null, "Informe o campo Nome!", "Falha", JOptionPane.ERROR_MESSAGE);
@@ -309,11 +319,26 @@ public class CadastroUsuario extends JFrame {
 
 		btnSair.setBounds(445, 332, 114, 37);
 		MainPanel.add(btnSair);
-		
-		preencherDados();
+
+		if (estado.equals("alterar")) {
+			preencherDados(usuario);
+		}
 	}
-	
-	public void preencherDados () {
+
+	public void preencherDados(Usuario usuario) {
+		this.usuario = usuario;
+		
+		tfBairroUsuario.setText(usuario.getBairroUsuario());
+		tfCEPUsuario.setText(usuario.getCEPUsuario());
+		tfCidadeUsuario.setText(usuario.getCidadeUsuario());
+		tfCPFUsuario.setText(usuario.getCPFUsuario());
+		tfDataNascimentoUsuario.setText(usuario.getDataNascimentoUsuario());
+		tfEnderecoUsuario.setText(usuario.getEnderecoUsuario());
 		tfLoginUsuario.setText(usuario.getLoginUsuario());
+		tfNomeUsuario.setText(usuario.getNomeUsuario());
+		tfTelUsuario.setText(usuario.getTelUsuario());
+		cbEstadoUsuario.setSelectedItem(usuario.getEstadoUsuario());
+		cbSexoUsuario.setSelectedItem(usuario.getSexoUsuario());
+		pfSenhaUsuario.setText(usuario.getSenhaUsuario());
 	}
 }

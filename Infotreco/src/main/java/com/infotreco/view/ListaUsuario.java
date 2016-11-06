@@ -33,14 +33,10 @@ import javax.swing.table.DefaultTableModel;
 import org.springframework.beans.factory.annotation.Autowired;
 
 public class ListaUsuario extends JFrame {
+	
+	UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-	private JTable tbUsuarios = new JTable();
-	private JTextField nome = new JTextField();
-	private JTextField código = new JTextField();
-	private JTextField Telefone = new JTextField();
-	private JTextField CPF = new JTextField();
-	private JTable table;
-
+	private JTable tbUsuarios;
 	private JPanel contentPane;
 	private JTextField tfBuscar;
 
@@ -70,42 +66,28 @@ public class ListaUsuario extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-	
 
-		//////////////////// BOTÕES ///////////////
+		//////////////////// BOTÕES ////////////////////
+		//////////////////// Alterar ////////////////////
 		JButton btAlterarUsuario = new JButton("Alterar Usuário");
 		btAlterarUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btAlterarUsuario.addActionListener(new ActionListener() {
 			@Autowired
 			public void actionPerformed(ActionEvent arg0) {
 				int linhaSelecionada = tbUsuarios.getSelectedRow();
-
+				
 				if (linhaSelecionada < 0) {
 					JOptionPane.showMessageDialog(rootPane, "Selecione um registro!");
 				} else {
+					Object objeto = tbUsuarios.getValueAt(linhaSelecionada, 0);
+					Usuario u = usuarioDAO.selecionar("idUsuario", objeto).get(0);
+					
 					CadastroUsuario c = new CadastroUsuario();
+					c.setTitle("Alteração de Dados do Usuario");
+					c.estado = "alterar";
 					c.setVisible(true);
 					c.setLocationRelativeTo(null);
-					c.setTitle("Alteração de Dados do Usuario");
-
-					Usuario usuario = new Usuario();
-
-					JOptionPane.showMessageDialog(rootPane, "Id: " + usuario.getIdUsuario());
-
-					// JOptionPane.showMessageDialog(rootPane, "Usuário: " +
-					// usuario.getIdUsuario());
-
-					c.usuario.setLoginUsuario((String) tbUsuarios.getValueAt(tbUsuarios.getSelectedRow(), 9));
-
-					/*
-					 * if (usuario.getIdUsuario() == 2) {
-					 * 
-					 * c.usuario.setLoginUsuario(usuario.getLoginUsuario());
-					 * c.tfLoginUsuario.setText(usuario.getLoginUsuario());
-					 */
-
-					// user.buscaInfo(usuario);
-					// }
+					preencherTabela();
 				}
 			}
 		});
@@ -114,11 +96,11 @@ public class ListaUsuario extends JFrame {
 		btAlterarUsuario.setBounds(688, 495, 147, 33);
 		contentPane.add(btAlterarUsuario);
 
+		//////////////////// Cadastrar ////////////////////
 		JButton btCadastrarUsuario = new JButton("Cadastrar Usuário");
 		btCadastrarUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btCadastrarUsuario.setHorizontalAlignment(SwingConstants.LEFT);
 		btCadastrarUsuario.addActionListener(new ActionListener() {
-
 			public void actionPerformed(ActionEvent e) {
 				CadastroUsuario c = new CadastroUsuario();
 				c.setVisible(true);
@@ -130,16 +112,25 @@ public class ListaUsuario extends JFrame {
 		btCadastrarUsuario.setBounds(531, 495, 147, 33);
 		contentPane.add(btCadastrarUsuario);
 
+		//////////////////// Buscar ////////////////////
 		JButton btBuscar = new JButton("Buscar");
 		btBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				buscarPaciente();
+				if (tfBuscar.getText().equals("")) {
+					preencherTabela();
+					JOptionPane.showMessageDialog(rootPane, "Digite algo no campo!");
+				} else {
+					UsuarioDAO usuarioDAO = new UsuarioDAO();
+					UsuarioModel uModel = new UsuarioModel(usuarioDAO.selecionar("nomeUsuario", tfBuscar.getText()));
+					tbUsuarios.setModel(uModel);
+				}
 			}
 		});
 		btBuscar.setIcon(new ImageIcon(ListaUsuario.class.getResource("/com/infotreco/img/buscar.png")));
 		btBuscar.setBounds(10, 33, 105, 33);
 		contentPane.add(btBuscar);
 
+		//////////////////// Excluir ////////////////////
 		JButton btExcluirUsuario = new JButton("Excluir Usuário");
 		btExcluirUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btExcluirUsuario.addActionListener(new ActionListener() {
@@ -157,7 +148,7 @@ public class ListaUsuario extends JFrame {
 								JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
 							usuarioDAO.remover(u);
 							JOptionPane.showMessageDialog(rootPane, "Usuário excluído com sucesso!");
-							preencherTabela();
+							//preencherTabela();
 						}
 					}
 				} catch (Exception e) {
@@ -171,6 +162,7 @@ public class ListaUsuario extends JFrame {
 		btExcluirUsuario.setBounds(374, 495, 147, 33);
 		contentPane.add(btExcluirUsuario);
 
+		//////////////////// Sair ////////////////////
 		JButton btSair = new JButton("Sair");
 		btSair.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btSair.addActionListener(new ActionListener() {
@@ -189,6 +181,12 @@ public class ListaUsuario extends JFrame {
 		lbListaDeUsuarios.setBounds(817, 11, 175, 20);
 		contentPane.add(lbListaDeUsuarios);
 
+		//////////////////// TEXT FIELDS
+		tfBuscar = new JTextField();
+		tfBuscar.setBounds(125, 33, 333, 33);
+		contentPane.add(tfBuscar);
+		tfBuscar.setColumns(10);
+
 		//////////////////// PAINEL
 		JPanel panel = new JPanel();
 		panel.setForeground(SystemColor.textHighlight);
@@ -197,8 +195,8 @@ public class ListaUsuario extends JFrame {
 		contentPane.add(panel);
 
 		//////////////////// TABELA
-		table = new JTable();
-		tbUsuarios.setBounds(1, 33, 967, 57);
+		tbUsuarios = new JTable();
+		tbUsuarios.setBounds(1, 30, 980, 260);
 		contentPane.add(tbUsuarios);
 		tbUsuarios.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
@@ -206,44 +204,13 @@ public class ListaUsuario extends JFrame {
 		scrollPane.setBounds(10, 103, 982, 343);
 		contentPane.add(scrollPane);
 
-		tfBuscar = new JTextField();
-		tfBuscar.setBounds(125, 33, 333, 33);
-		contentPane.add(tfBuscar);
-		tfBuscar.setColumns(10);
-
 		preencherTabela();
 	}
-
-	//////////////////// CONFIGURANDO A TABELA////////////////////
-	/*
-	 * private void configTabela() { DefaultTableModel modelo = new
-	 * DefaultTableModel();
-	 * 
-	 * modelo.addColumn(""); modelo.addColumn(""); modelo.addColumn("");
-	 * modelo.addColumn(""); modelo.addColumn("");
-	 * 
-	 * this.tbUsuarios.setModel(modelo); }
-	 */
 
 	//////////////////// CHAMANDO MÉTODO PARA PREENCHER A TABELA
 	private void preencherTabela() {
 		DAO<Usuario> daoU = new UsuarioDAO();
 		UsuarioModel uModel = new UsuarioModel(daoU.listar());
 		tbUsuarios.setModel(uModel);
-	}
-
-	//////////////////// METODO PARA BUSCAR USUARIO////////////////////
-	private void buscarPaciente() {
-		UsuarioDAO usuarioDAO = new UsuarioDAO();
-
-		List<Usuario> usuarios;
-		// BUSCAR PELO NOME
-		if (!tfBuscar.getText().isEmpty()) {
-			usuarios = usuarioDAO.BuscaNomeUsuario(tfBuscar.getText());
-		} else {
-			usuarios = usuarioDAO.listar();
-		}
-
-		preencherTabela();
 	}
 }

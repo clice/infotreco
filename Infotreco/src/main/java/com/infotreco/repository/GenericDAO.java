@@ -42,6 +42,25 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		return true;
 	}
 
+	/////////// ALTERAR AS INFORMAÇÕES /////////////////
+	public boolean alterar(Generic generic) {
+		Session sessao = null;
+
+		try {
+			sessao = getSession().openSession();
+			sessao.beginTransaction();
+
+			sessao.update(generic);
+			sessao.getTransaction().commit();
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			return false;
+		} finally {
+			sessao.close();
+		}
+		return true;
+	}
+
 	//////////////////// EXCLUIR INFORMAÇÕES DO BANCO////////////////////
 	public boolean remover(Generic generic) {
 		Session sessao = null;
@@ -93,27 +112,8 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		return lista;
 	}
 
-	/////////// ALTERAR AS INFORMAÇÕES /////////////////
-	public boolean alterar(Generic generic) {
-		Session sessao = null;
-
-		try {
-			sessao = getSession().openSession();
-			sessao.beginTransaction();
-
-			sessao.update(generic);
-			sessao.getTransaction().commit();
-		} catch (Exception e) {
-			System.out.println(e.getMessage());
-			return false;
-		} finally {
-			sessao.close();
-		}
-		return true;
-	}
-
 	/////////// BUSCAR AS INFORMAÇÕES /////////////////
-	public void buscaInfo(Generic generic) {
+	/*public void buscaInfo(Generic generic) {
 		Session sessao = null;
 
 		try {
@@ -127,10 +127,10 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		} finally {
 			sessao.close();
 		}
-	}
+	}*/
 
 	/////////////// BUSCA
-	public List<Generic> BuscaNomeUsuario(String nome) {
+	/*public List<Generic> BuscaNomeUsuario(String nome) {
 		Session sessao = null;
 
 		try {
@@ -148,6 +148,6 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 			sessao.close();
 		}
 		return usuario;
-	}
+	}*/
 
 }
