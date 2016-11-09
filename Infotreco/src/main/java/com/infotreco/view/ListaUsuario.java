@@ -68,26 +68,33 @@ public class ListaUsuario extends JFrame {
 		contentPane.setLayout(null);
 
 		//////////////////// BOTÕES ////////////////////
-		//////////////////// Alterar ////////////////////
+		//////////////////// ALTERAR ////////////////////
 		JButton btAlterarUsuario = new JButton("Alterar Usuário");
 		btAlterarUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btAlterarUsuario.addActionListener(new ActionListener() {
-			@Autowired
 			public void actionPerformed(ActionEvent arg0) {
 				int linhaSelecionada = tbUsuarios.getSelectedRow();
 				
 				if (linhaSelecionada < 0) {
 					JOptionPane.showMessageDialog(rootPane, "Selecione um registro!");
 				} else {
-					Object objeto = tbUsuarios.getValueAt(linhaSelecionada, 0);
+					UsuarioModel uModel= (UsuarioModel) tbUsuarios.getModel();
+					Usuario usuario = (Usuario) uModel.getValueAt(linhaSelecionada);
+					
+					CadastroUsuario c = new CadastroUsuario(usuario);
+					c.setVisible(true);
+					
+					UsuarioDAO usuarioDAO = new UsuarioDAO();
+					preencherTabela();
+					
+					/*Object objeto = tbUsuarios.getValueAt(linhaSelecionada, 0);
 					Usuario u = usuarioDAO.selecionar("idUsuario", objeto).get(0);
 					
-					CadastroUsuario c = new CadastroUsuario();
-					c.setTitle("Alteração de Dados do Usuario");
-					c.estado = "alterar";
+					CadastroUsuario c = new CadastroUsuario(u);
 					c.setVisible(true);
 					c.setLocationRelativeTo(null);
-					preencherTabela();
+					
+					preencherTabela();*/
 				}
 			}
 		});
@@ -96,7 +103,7 @@ public class ListaUsuario extends JFrame {
 		btAlterarUsuario.setBounds(688, 495, 147, 33);
 		contentPane.add(btAlterarUsuario);
 
-		//////////////////// Cadastrar ////////////////////
+		//////////////////// CADASTRAR ////////////////////
 		JButton btCadastrarUsuario = new JButton("Cadastrar Usuário");
 		btCadastrarUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btCadastrarUsuario.setHorizontalAlignment(SwingConstants.LEFT);
@@ -112,7 +119,7 @@ public class ListaUsuario extends JFrame {
 		btCadastrarUsuario.setBounds(531, 495, 147, 33);
 		contentPane.add(btCadastrarUsuario);
 
-		//////////////////// Buscar ////////////////////
+		//////////////////// BUSCAR ////////////////////
 		JButton btBuscar = new JButton("Buscar");
 		btBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -130,7 +137,7 @@ public class ListaUsuario extends JFrame {
 		btBuscar.setBounds(10, 33, 105, 33);
 		contentPane.add(btBuscar);
 
-		//////////////////// Excluir ////////////////////
+		//////////////////// EXCLUIR ////////////////////
 		JButton btExcluirUsuario = new JButton("Excluir Usuário");
 		btExcluirUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btExcluirUsuario.addActionListener(new ActionListener() {
@@ -162,7 +169,7 @@ public class ListaUsuario extends JFrame {
 		btExcluirUsuario.setBounds(374, 495, 147, 33);
 		contentPane.add(btExcluirUsuario);
 
-		//////////////////// Sair ////////////////////
+		//////////////////// SAIR ////////////////////
 		JButton btSair = new JButton("Sair");
 		btSair.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btSair.addActionListener(new ActionListener() {

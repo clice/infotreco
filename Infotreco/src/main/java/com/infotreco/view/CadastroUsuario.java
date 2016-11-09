@@ -11,6 +11,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.JComboBox;
+import javax.swing.JDialog;
 import javax.swing.JButton;
 import javax.swing.DefaultComboBoxModel;
 import java.awt.event.ActionListener;
@@ -25,10 +26,9 @@ import javax.swing.JFormattedTextField;
 import javax.swing.ImageIcon;
 import java.awt.Toolkit;
 
-public class CadastroUsuario extends JFrame {
+public class CadastroUsuario extends JDialog {
 
 	private Usuario usuario;
-	public String estado = "cadastrar";
 
 	private JPanel contentPane;
 	private JTextField tfBairroUsuario;
@@ -64,13 +64,13 @@ public class CadastroUsuario extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public CadastroUsuario() {
+	public void initComponents() {
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(CadastroUsuario.class.getResource("/com/infotreco/img/cadastrar.png")));
+		
 		Usuario usuario = new Usuario();
 		DAO daoUsuario = (DAO) new UsuarioDAO();
-
-		setTitle("Cadastro de Usuário");
+		
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLocationRelativeTo(null);
 		setBounds(100, 100, 739, 438);
@@ -319,15 +319,23 @@ public class CadastroUsuario extends JFrame {
 
 		btnSair.setBounds(445, 332, 114, 37);
 		MainPanel.add(btnSair);
-
-		if (estado.equals("alterar")) {
-			preencherDados(usuario);
-		}
+		
+		setModal(true);
 	}
 
-	public void preencherDados(Usuario usuario) {
-		this.usuario = usuario;
+	public CadastroUsuario() {
+		initComponents();
+		setTitle("Cadastro de Usuário");
 		
+		this.usuario = new Usuario();
+	}
+
+	public CadastroUsuario(Usuario usuario) {
+		initComponents();
+		setTitle("Alterar Dados do Usuário");
+
+		this.usuario = usuario;
+
 		tfBairroUsuario.setText(usuario.getBairroUsuario());
 		tfCEPUsuario.setText(usuario.getCEPUsuario());
 		tfCidadeUsuario.setText(usuario.getCidadeUsuario());
@@ -340,5 +348,6 @@ public class CadastroUsuario extends JFrame {
 		cbEstadoUsuario.setSelectedItem(usuario.getEstadoUsuario());
 		cbSexoUsuario.setSelectedItem(usuario.getSexoUsuario());
 		pfSenhaUsuario.setText(usuario.getSenhaUsuario());
+		pfConfirmaSenhaUsuario.setText(usuario.getConfirmaSenha());
 	}
 }
