@@ -75,7 +75,7 @@ public class CadastroPaciente extends JDialog {
 		contentPane.add(panel);
 		panel.setLayout(null);
 
-		//////////////////// LABELS
+		//////////////////// LABELS ///////////
 		JLabel lblBairro = new JLabel("Bairro: *");
 		lblBairro.setBounds(529, 120, 46, 14);
 		panel.add(lblBairro);
