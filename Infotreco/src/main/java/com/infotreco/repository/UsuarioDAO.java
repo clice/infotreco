@@ -48,6 +48,14 @@ public class UsuarioDAO extends GenericDAO<Usuario> {
 			e.getMessage();
 		}
 		return user;
-
 	}
+	
+	public boolean salvar(Usuario u) {
+		if(u.getIdUsuario() == null) {
+			return super.salvar(u);
+		} else {
+			return super.alterar(u);
+		}
+	}
+
 }

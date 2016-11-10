@@ -67,10 +67,7 @@ public class CadastroUsuario extends JDialog {
 	public void initComponents() {
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(CadastroUsuario.class.getResource("/com/infotreco/img/cadastrar.png")));
-		
-		Usuario usuario = new Usuario();
-		DAO daoUsuario = (DAO) new UsuarioDAO();
-		
+
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLocationRelativeTo(null);
 		setBounds(100, 100, 739, 438);
@@ -259,9 +256,11 @@ public class CadastroUsuario extends JDialog {
 					usuario.setSenhaUsuario(pfSenhaUsuario.getText());
 					usuario.setConfirmaSenha(pfConfirmaSenhaUsuario.getText());
 
+					UsuarioDAO usuarioDAO = new UsuarioDAO();
+
 					if (usuario.getIdUsuario() == null) {
 						if (pfSenhaUsuario.getText().equals(pfConfirmaSenhaUsuario.getText())) {
-							if (daoUsuario.salvar(usuario)) {
+							if (usuarioDAO.salvar(usuario)) {
 								tfNomeUsuario.setText(null);
 								tfCPFUsuario.setText(null);
 								tfDataNascimentoUsuario.setText(null);
@@ -283,12 +282,12 @@ public class CadastroUsuario extends JDialog {
 										JOptionPane.ERROR_MESSAGE);
 							}
 						} else {
-							JOptionPane.showMessageDialog(null, "Falha ao cadastraro usuário! Senhas diferentes!",
+							JOptionPane.showMessageDialog(null, "Falha ao cadastrar o usuário! Senhas diferentes!",
 									"Falha", JOptionPane.ERROR_MESSAGE);
 						}
 					} else {
 						if (pfSenhaUsuario.getText().equals(pfConfirmaSenhaUsuario.getText())) {
-							if (daoUsuario.alterar(usuario)) {
+							if (usuarioDAO.salvar(usuario)) {
 								JOptionPane.showMessageDialog(null, "Dados alterados com sucesso!", "Sucesso",
 										JOptionPane.INFORMATION_MESSAGE);
 							} else {
@@ -296,7 +295,7 @@ public class CadastroUsuario extends JDialog {
 										JOptionPane.ERROR_MESSAGE);
 							}
 						} else {
-							JOptionPane.showMessageDialog(null, "Falha ao cadastrar nova senha! Senhas diferentes!",
+							JOptionPane.showMessageDialog(null, "Falha ao alterar os dados do usuário! Senhas diferentes!",
 									"Falha", JOptionPane.ERROR_MESSAGE);
 						}
 					}
@@ -319,14 +318,14 @@ public class CadastroUsuario extends JDialog {
 
 		btnSair.setBounds(445, 332, 114, 37);
 		MainPanel.add(btnSair);
-		
+
 		setModal(true);
 	}
 
 	public CadastroUsuario() {
 		initComponents();
 		setTitle("Cadastro de Usuário");
-		
+
 		this.usuario = new Usuario();
 	}
 

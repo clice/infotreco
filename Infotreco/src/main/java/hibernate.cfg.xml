@@ -14,6 +14,9 @@
         <property name="use_sql_coments">true</property>
         <property name="hibernate.hbm2ddl.auto">update</property>
         <mapping class="com.infotreco.model.Usuario"/>
+        <mapping class="com.infotreco.model.Paciente"/>
+        <mapping class="com.infotreco.model.Dentista"/>
+        <mapping class="com.infotreco.model.Consulta"/>
            
     </session-factory>
 </hibernate-configuration>

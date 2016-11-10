@@ -84,17 +84,7 @@ public class ListaUsuario extends JFrame {
 					CadastroUsuario c = new CadastroUsuario(usuario);
 					c.setVisible(true);
 					
-					UsuarioDAO usuarioDAO = new UsuarioDAO();
 					preencherTabela();
-					
-					/*Object objeto = tbUsuarios.getValueAt(linhaSelecionada, 0);
-					Usuario u = usuarioDAO.selecionar("idUsuario", objeto).get(0);
-					
-					CadastroUsuario c = new CadastroUsuario(u);
-					c.setVisible(true);
-					c.setLocationRelativeTo(null);
-					
-					preencherTabela();*/
 				}
 			}
 		});

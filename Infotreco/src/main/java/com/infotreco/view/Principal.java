@@ -73,15 +73,22 @@ public class Principal extends JFrame {
 		mnCadastrar.add(mntmCadastrarDentista);
 
 		JMenuItem mntmCadastrarPaciente = new JMenuItem("Paciente");
+		mntmCadastrarPaciente.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				CadastroPaciente cadastroPaciente = new CadastroPaciente();
+				cadastroPaciente.setLocationRelativeTo(cadastroPaciente);
+				cadastroPaciente.setVisible(true);
+			}
+		});
 		mntmCadastrarPaciente.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/paciente12.png")));
 		mnCadastrar.add(mntmCadastrarPaciente);
 		
 		JMenuItem mntmCadastrarUsuario = new JMenuItem("Usuário");
 		mntmCadastrarUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				CadastroUsuario ca = new CadastroUsuario();
-				ca.setLocationRelativeTo(null);
-		    	ca.setVisible(true);
+				CadastroUsuario cadastroUsuario = new CadastroUsuario();
+				cadastroUsuario.setLocationRelativeTo(null);
+		    	cadastroUsuario.setVisible(true);
 			}
 		});
 		mntmCadastrarUsuario.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/user12.png")));
