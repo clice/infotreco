@@ -68,7 +68,7 @@ public class CadastroPaciente extends JDialog {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-		//////////////////// PAINEL
+		//////////////////// PAINEL //////////
 		JPanel panel = new JPanel();
 		panel.setBounds(10, 11, 793, 229);
 		panel.setBackground(SystemColor.controlHighlight);
