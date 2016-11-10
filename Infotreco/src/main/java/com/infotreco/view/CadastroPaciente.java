@@ -189,7 +189,7 @@ public class CadastroPaciente extends JDialog {
 		tfTelefonePaciente.setBounds(10, 190, 135, 20);
 		panel.add(tfTelefonePaciente);
 
-		//////////////////// BOTÕES
+		//////////////////// BOTÕES ////////////
 		JButton btSair = new JButton("Sair");
 		btSair.setIcon(new ImageIcon(CadastroPaciente.class.getResource("/com/infotreco/img/sair.png")));
 		btSair.addActionListener(new ActionListener() {
