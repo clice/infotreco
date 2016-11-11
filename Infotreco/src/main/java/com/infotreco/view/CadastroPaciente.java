@@ -48,6 +48,7 @@ public class CadastroPaciente extends JDialog {
 				try {
 					CadastroPaciente frame = new CadastroPaciente();
 					frame.setVisible(true);
+					frame.setResizable(false);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -61,7 +62,7 @@ public class CadastroPaciente extends JDialog {
 	public void initComponents() {
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(CadastroPaciente.class.getResource("/com/infotreco/img/paciente12.png")));
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 829, 352);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));

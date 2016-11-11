@@ -54,6 +54,7 @@ public class CadastroUsuario extends JDialog {
 				try {
 					CadastroUsuario frame = new CadastroUsuario();
 					frame.setVisible(true);
+					frame.setResizable(false);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -238,7 +239,7 @@ public class CadastroUsuario extends JDialog {
 
 		//////////////////// BOTÕES////////////////////
 		JButton btnSalvar = new JButton("Salvar");
-		btnSalvar.setIcon(new ImageIcon(CadastroUsuario.class.getResource("/com/infotreco/img/sair.png")));
+		btnSalvar.setIcon(new ImageIcon(CadastroUsuario.class.getResource("/com/infotreco/img/salvar.png")));
 		btnSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				if (!tfNomeUsuario.getText().isEmpty()) {

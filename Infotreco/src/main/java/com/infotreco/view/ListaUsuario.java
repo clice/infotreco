@@ -49,6 +49,7 @@ public class ListaUsuario extends JFrame {
 				try {
 					ListaUsuario frame = new ListaUsuario();
 					frame.setVisible(true);
+					frame.setResizable(false);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -68,6 +69,7 @@ public class ListaUsuario extends JFrame {
 		contentPane.setLayout(null);
 
 		//////////////////// BOTÕES ////////////////////
+		
 		//////////////////// ALTERAR ////////////////////
 		JButton btAlterarUsuario = new JButton("Alterar Usuário");
 		btAlterarUsuario.setFont(new Font("Tahoma", Font.PLAIN, 11));
