@@ -18,7 +18,6 @@ import javax.swing.JTable;
 import javax.swing.JButton;
 import javax.swing.ImageIcon;
 import java.awt.event.ActionListener;
-import java.util.List;
 import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -28,9 +27,6 @@ import java.awt.SystemColor;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
-import javax.swing.table.DefaultTableModel;
-
-import org.springframework.beans.factory.annotation.Autowired;
 
 public class ListaUsuario extends JFrame {
 	

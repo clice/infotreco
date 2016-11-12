@@ -1,9 +1,11 @@
 package com.infotreco.model;
 
-import javax.persistence.Column;
-import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
 
+@Entity
 public class Dentista {
 
 	//////////////////// ATRIBUTOS////////////////////
