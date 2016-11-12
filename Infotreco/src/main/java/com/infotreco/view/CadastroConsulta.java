@@ -6,6 +6,7 @@ import java.awt.SystemColor;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import javax.swing.border.EmptyBorder;
 import javax.swing.text.DefaultFormatterFactory;
 import javax.swing.text.NumberFormatter;
@@ -13,7 +14,14 @@ import javax.swing.text.NumberFormatter;
 import com.infotreco.model.Consulta;
 import com.infotreco.model.Dentista;
 import com.infotreco.model.Paciente;
+import com.infotreco.model.Usuario;
+import com.infotreco.model.UsuarioModel;
 import com.infotreco.repository.ConsultaDAO;
+import com.infotreco.repository.DAO;
+import com.infotreco.repository.DentistaDAO;
+import com.infotreco.repository.PacienteDAO;
+import com.infotreco.repository.UsuarioDAO;
+import com.infotreco.view.ListaUsuario;
 
 import java.awt.Toolkit;
 import javax.swing.JLabel;
@@ -26,9 +34,14 @@ import javax.swing.JButton;
 import javax.swing.ImageIcon;
 import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
+import java.util.List;
 import java.awt.event.ActionEvent;
 
 public class CadastroConsulta extends JFrame {
+
+	private JTable tbUsuarios;
+
+	UsuarioDAO usuarioDAO = new UsuarioDAO();
 
 	private Consulta consulta;
 	private Dentista dentista;
@@ -40,6 +53,7 @@ public class CadastroConsulta extends JFrame {
 	private JComboBox<String> cbProcedimentoConsulta;
 	private JComboBox<String> cbStatusPagamentoConsulta;
 	private JComboBox<String> cbFormaPagamentoConsulta;
+	private JComboBox<String> cbParcelaConsulta;
 	private JTextField tfHorarioConsulta;
 	private JTextField tfDataConsulta;
 	private JFormattedTextField jftValorConsulta;
@@ -154,25 +168,55 @@ public class CadastroConsulta extends JFrame {
 		cbDentistaConsulta = new JComboBox();
 		cbDentistaConsulta.setBounds(312, 71, 425, 22);
 		panel.add(cbDentistaConsulta);
-		// cbDentistaConsulta.addItem(paciente.getNomePaciente());
+		try {
+			DentistaDAO dentistaDAO = new DentistaDAO();
+			List<Dentista> dentista = dentistaDAO.listar();
+			
+			cbDentistaConsulta.addItem("Selecione o Dentista");
+			for (Dentista dentistas : dentista) {
+				cbDentistaConsulta.addItem(dentistas.getNomeDentista());
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+			JOptionPane.showMessageDialog(this, "Erro");
+		}
 
 		cbPacienteConsulta = new JComboBox();
 		cbPacienteConsulta.setBounds(10, 25, 727, 22);
 		panel.add(cbPacienteConsulta);
-		// cbPacienteConsulta.addItem(preencherCampos());
+		try {
+			PacienteDAO pacienteDAO = new PacienteDAO();
+			List<Paciente> paciente = pacienteDAO.listar();
+
+			cbPacienteConsulta.addItem("Selecione o Paciente");
+			for (Paciente pacientes : paciente) {
+				cbPacienteConsulta.addItem(pacientes.getNomePaciente());
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+			JOptionPane.showMessageDialog(this, "Erro");
+		}
 
 		cbProcedimentoConsulta = new JComboBox();
 		cbProcedimentoConsulta.setBounds(312, 136, 425, 22);
+		cbProcedimentoConsulta.addItem("Selecione o Procedimento");
 		panel.add(cbProcedimentoConsulta);
 
 		cbStatusPagamentoConsulta = new JComboBox();
-		cbStatusPagamentoConsulta.setModel(new DefaultComboBoxModel(new String[] { "Pago", "À Receber" }));
+		cbStatusPagamentoConsulta.setModel(new DefaultComboBoxModel(new String[] {"Selecione", "Pago", "À Receber"}));
 		cbStatusPagamentoConsulta.setBounds(561, 192, 176, 22);
 		panel.add(cbStatusPagamentoConsulta);
 
 		cbFormaPagamentoConsulta = new JComboBox();
-		cbFormaPagamentoConsulta.setModel(new DefaultComboBoxModel(
-				new String[] { "Cartão de Crédito", "Cartão de Débito", "À Vista", "À prazo" }));
+		cbFormaPagamentoConsulta.setModel(new DefaultComboBoxModel(new String[] {"Selecione", "Cartão de Crédito", "Cartão de Débito", "À Vista", "À Prazo"}));
+		try {
+			if (cbFormaPagamentoConsulta.getSelectedItem() == "Cartão de Crédito") {
+				cbParcelaConsulta.setEnabled(true);
+			} else {
+				cbParcelaConsulta.setEnabled(false);
+			}
+		} catch (Exception e) {
+		}
 		cbFormaPagamentoConsulta.setBounds(10, 192, 140, 22);
 		panel.add(cbFormaPagamentoConsulta);
 
@@ -186,6 +230,11 @@ public class CadastroConsulta extends JFrame {
 		jftValorConsulta.setBounds(10, 138, 98, 20);
 		panel.add(jftValorConsulta);
 
+		cbParcelaConsulta = new JComboBox();
+		cbParcelaConsulta.setModel(new DefaultComboBoxModel(new String[] { "1x", "2x", "4x", "6x", "12x" }));
+		cbParcelaConsulta.setBounds(176, 193, 54, 20);
+		panel.add(cbParcelaConsulta);
+
 		//////////////////// BOTÕES////////////////////
 		JButton btSalvar = new JButton("Salvar");
 		btSalvar.setIcon(new ImageIcon(CadastroConsulta.class.getResource("/com/infotreco/img/salvar.png")));
@@ -193,33 +242,36 @@ public class CadastroConsulta extends JFrame {
 			public void actionPerformed(ActionEvent arg0) {
 				if (cbPacienteConsulta.getSelectedItem().equals("Selecione o Paciente")
 						|| tfDataConsulta.getText().equals("") || tfHorarioConsulta.getText().equals("")
-						|| cbDentistaConsulta.getSelectedItem().equals("Selecione o Dentista")
-						|| cbProcedimentoConsulta.getSelectedItem().equals("Selecione o Procedimento")
 						|| jftValorConsulta.getText().equals("")) {
 					JOptionPane.showMessageDialog(rootPane, "Preencha os campos obrigatórios");
 				} else {
-					try {
-						ConsultaDAO cd = new ConsultaDAO();
+					ConsultaDAO consultaDAO = new ConsultaDAO();
 
-						consulta.setDataConsulta(tfDataConsulta.getText());
-						consulta.setValorConsulta(jftValorConsulta.getText());
-						consulta.setProcedimentoConsulta((String) cbProcedimentoConsulta.getSelectedItem());
-						consulta.setHorarioConsulta(tfHorarioConsulta.getText());
-						// consulta.setNomePaciente((String)
-						// cbPacienteConsulta.getSelectedItem());
-						// consulta.setNomeDentista((String)
-						// cbDentistaConsulta.getSelectedItem());
+					consulta.setDataConsulta(tfDataConsulta.getText());
+					consulta.setFormaPagamento((String) cbFormaPagamentoConsulta.getSelectedItem());
+					consulta.setHorarioConsulta(tfHorarioConsulta.getText());
+					consulta.setNomeDentista((String) cbDentistaConsulta.getSelectedItem());
+					consulta.setNomePaciente((String) cbPacienteConsulta.getSelectedItem());
+					consulta.setProcedimentoConsulta((String) cbProcedimentoConsulta.getSelectedItem());
+					consulta.setStatusPagamento((String) cbStatusPagamentoConsulta.getSelectedItem());
+					consulta.setValorConsulta(jftValorConsulta.getText());
 
-						if (consulta.getIdConsulta() == null) {
-							cd.salvar(consulta);
-							JOptionPane.showMessageDialog(rootPane, "Consulta marcada com sucesso");
+					if (consulta.getIdConsulta() == null) {
+						if (consultaDAO.salvar(consulta)) {
+							JOptionPane.showMessageDialog(null, "Consulta marcada com sucesso!", "Sucesso",
+									JOptionPane.INFORMATION_MESSAGE);
 						} else {
-							cd.salvar(consulta);
-							JOptionPane.showMessageDialog(rootPane, "Consulta alterada com sucesso");
+							JOptionPane.showMessageDialog(null, "Falha ao marcar a consulta!", "Falha",
+									JOptionPane.ERROR_MESSAGE);
 						}
-					} catch (Exception e) {
-
-						JOptionPane.showMessageDialog(rootPane, "Erro ao salvar consulta");
+					} else {
+						if (consultaDAO.salvar(consulta)) {
+							JOptionPane.showMessageDialog(null, "Consulta alterada com sucesso!", "Sucesso",
+									JOptionPane.INFORMATION_MESSAGE);
+						} else {
+							JOptionPane.showMessageDialog(null, "Falha ao alterar os dados da consulta!", "Falha",
+									JOptionPane.ERROR_MESSAGE);
+						}
 					}
 				}
 			}
@@ -236,12 +288,6 @@ public class CadastroConsulta extends JFrame {
 		btSair.setIcon(new ImageIcon(CadastroConsulta.class.getResource("/com/infotreco/img/sair.png")));
 		btSair.setBounds(454, 245, 114, 37);
 		contentPane.add(btSair);
-	}
-
-	public String preencherCampos() {
-		cbPacienteConsulta.setSelectedItem(paciente.getNomePaciente());
-		cbDentistaConsulta.setSelectedItem(dentista.getNomeDentista());
-		return null;
 	}
 
 	public CadastroConsulta() {
@@ -265,4 +311,11 @@ public class CadastroConsulta extends JFrame {
 		cbPacienteConsulta.setSelectedItem(paciente.getNomePaciente());
 
 	}
+
+	/*
+	 * public void preenchePacientes(){ PacienteDAO pDAo = new PacienteDAO();
+	 * cbPacienteConsulta.removeAll(); for (Paciente paciente : pDAo.listar()) {
+	 * cbPacienteConsulta.addItem(paciente); } }
+	 */
+
 }

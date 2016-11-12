@@ -22,7 +22,6 @@ public class Dentista {
 	}
 
 	//////////////////// METODOS////////////////////
-
 	public Long getIdDentista() {
 		return idDentista;
 	}
