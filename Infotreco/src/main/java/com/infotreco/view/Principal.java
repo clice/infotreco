@@ -30,7 +30,7 @@ public class Principal extends JFrame {
 
 	
 	/**
-	 * Launch the application.
+	 * INICIA A APLICAÇÃO.
 	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
@@ -65,6 +65,13 @@ public class Principal extends JFrame {
 		menuBar.add(mnCadastrar);
 
 		JMenuItem mntmCadastrarConsulta = new JMenuItem("Consulta");
+		mntmCadastrarConsulta.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+			CadastroConsulta cadastroConsulta = new CadastroConsulta();
+			cadastroConsulta.setLocationRelativeTo(null);
+			cadastroConsulta.setVisible(true);
+			}
+		});
 		mntmCadastrarConsulta.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/consulta12.png")));
 		mnCadastrar.add(mntmCadastrarConsulta);
 
@@ -76,7 +83,7 @@ public class Principal extends JFrame {
 		mntmCadastrarPaciente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				CadastroPaciente cadastroPaciente = new CadastroPaciente();
-				cadastroPaciente.setLocationRelativeTo(cadastroPaciente);
+				cadastroPaciente.setLocationRelativeTo(null);
 				cadastroPaciente.setVisible(true);
 			}
 		});
@@ -120,6 +127,22 @@ public class Principal extends JFrame {
 		});
 		mntmUsuarios.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/user12.png")));
 		mnListar.add(mntmUsuarios);
+		
+	/*	JMenu mnFinanceiro = new JMenu("Financeiro");
+		mnFinanceiro.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/financeiro12.png")));
+		menuBar.add(mnFinanceiro);
+		
+		JMenuItem menuItem = new JMenuItem("Consultas");
+		mnFinanceiro.add(menuItem);
+		
+		JMenuItem menuItem_1 = new JMenuItem("Dentistas");
+		mnFinanceiro.add(menuItem_1);
+		
+		JMenuItem menuItem_2 = new JMenuItem("Pacientes");
+		mnFinanceiro.add(menuItem_2);
+		
+		JMenuItem menuItem_3 = new JMenuItem("Usuários");
+		mnFinanceiro.add(menuItem_3);*/
 
 		JMenu mnSair = new JMenu("Sair");
 		mnSair.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/sair12.png")));
@@ -151,7 +174,7 @@ public class Principal extends JFrame {
 		contentPane.setLayout(null);
 		
 		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setIcon(new ImageIcon("D:\\Java\\New\\Infotreco\\Infotreco\\src\\imgs\\logo.png"));
+		lblNewLabel.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/logo.png")));
 		lblNewLabel.setBounds(10, 11, 1354, 671);
 		contentPane.add(lblNewLabel);
 		

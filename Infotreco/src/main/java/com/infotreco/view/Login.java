@@ -129,9 +129,9 @@ public class Login extends JFrame {
 		btnSair.setBounds(178, 282, 111, 36);
 		panel.add(btnSair);
 
-		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setIcon(new ImageIcon(Login.class.getResource("/com/infotreco/img/userFormLogin.png")));
-		lblNewLabel.setBounds(134, 37, 50, 57);
-		panel.add(lblNewLabel);
+		JLabel lbLogo = new JLabel("");
+		lbLogo.setIcon(new ImageIcon(Login.class.getResource("/com/infotreco/img/userFormLogin.png")));
+		lbLogo.setBounds(134, 37, 50, 57);
+		panel.add(lbLogo);
 	}
 }

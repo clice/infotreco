@@ -50,6 +50,8 @@ public class ListaPaciente extends JFrame {
 				try {
 					ListaPaciente frame = new ListaPaciente();
 					frame.setVisible(true);
+					frame.setResizable(false);
+					frame.setLocationRelativeTo(null);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}

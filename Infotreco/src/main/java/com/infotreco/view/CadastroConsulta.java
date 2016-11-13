@@ -54,6 +54,7 @@ public class CadastroConsulta extends JFrame {
 	private JComboBox<String> cbStatusPagamentoConsulta;
 	private JComboBox<String> cbFormaPagamentoConsulta;
 	private JComboBox<String> cbParcelaConsulta;
+	private JComboBox<String> cbDataConsulta;
 	private JTextField tfHorarioConsulta;
 	private JTextField tfDataConsulta;
 	private JFormattedTextField jftValorConsulta;
@@ -208,15 +209,18 @@ public class CadastroConsulta extends JFrame {
 		panel.add(cbStatusPagamentoConsulta);
 
 		cbFormaPagamentoConsulta = new JComboBox();
+		cbFormaPagamentoConsulta.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				    JComboBox cbFormaPagamentoConsulta = (JComboBox)arg0.getSource();  
+				    String item = (String)cbFormaPagamentoConsulta.getSelectedItem();  
+				    if (item.equals("Cartão de Crédito")){  
+				    	cbParcelaConsulta.setEnabled(true); 
+				    }else{  
+				    	cbParcelaConsulta.setEnabled(false); 
+				    }  
+				} 
+			});
 		cbFormaPagamentoConsulta.setModel(new DefaultComboBoxModel(new String[] {"Selecione", "Cartão de Crédito", "Cartão de Débito", "À Vista", "À Prazo"}));
-		try {
-			if (cbFormaPagamentoConsulta.getSelectedItem() == "Cartão de Crédito") {
-				cbParcelaConsulta.setEnabled(true);
-			} else {
-				cbParcelaConsulta.setEnabled(false);
-			}
-		} catch (Exception e) {
-		}
 		cbFormaPagamentoConsulta.setBounds(10, 192, 140, 22);
 		panel.add(cbFormaPagamentoConsulta);
 
@@ -231,9 +235,15 @@ public class CadastroConsulta extends JFrame {
 		panel.add(jftValorConsulta);
 
 		cbParcelaConsulta = new JComboBox();
+		cbParcelaConsulta.setEnabled(false);
 		cbParcelaConsulta.setModel(new DefaultComboBoxModel(new String[] { "1x", "2x", "4x", "6x", "12x" }));
 		cbParcelaConsulta.setBounds(176, 193, 54, 20);
 		panel.add(cbParcelaConsulta);
+		
+		cbDataConsulta = new JComboBox();
+		cbDataConsulta.setBounds(139, 138, 54, 20);
+		cbDataConsulta.setModel(new DefaultComboBoxModel(new String[] { "7:00", "7:30", "8:00", "8:30", "9:00", "9:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30",}));
+		panel.add(cbDataConsulta);
 
 		//////////////////// BOTÕES////////////////////
 		JButton btSalvar = new JButton("Salvar");
@@ -248,12 +258,12 @@ public class CadastroConsulta extends JFrame {
 					ConsultaDAO consultaDAO = new ConsultaDAO();
 
 					consulta.setDataConsulta(tfDataConsulta.getText());
-					consulta.setFormaPagamento((String) cbFormaPagamentoConsulta.getSelectedItem());
+					consulta.setFormaPagamentoConsulta((String) cbFormaPagamentoConsulta.getSelectedItem());
 					consulta.setHorarioConsulta(tfHorarioConsulta.getText());
 					consulta.setNomeDentista((String) cbDentistaConsulta.getSelectedItem());
 					consulta.setNomePaciente((String) cbPacienteConsulta.getSelectedItem());
 					consulta.setProcedimentoConsulta((String) cbProcedimentoConsulta.getSelectedItem());
-					consulta.setStatusPagamento((String) cbStatusPagamentoConsulta.getSelectedItem());
+					consulta.setStatusPagamentoConsulta((String) cbStatusPagamentoConsulta.getSelectedItem());
 					consulta.setValorConsulta(jftValorConsulta.getText());
 
 					if (consulta.getIdConsulta() == null) {
@@ -308,14 +318,7 @@ public class CadastroConsulta extends JFrame {
 		jftValorConsulta.setText(consulta.getValorConsulta());
 
 		// cbDentistaConsulta.setSelectedItem(dentista.getNomeDentista());
-		cbPacienteConsulta.setSelectedItem(paciente.getNomePaciente());
+		//cbPacienteConsulta.setSelectedItem(paciente.getNomePaciente());
 
 	}
-
-	/*
-	 * public void preenchePacientes(){ PacienteDAO pDAo = new PacienteDAO();
-	 * cbPacienteConsulta.removeAll(); for (Paciente paciente : pDAo.listar()) {
-	 * cbPacienteConsulta.addItem(paciente); } }
-	 */
-
 }

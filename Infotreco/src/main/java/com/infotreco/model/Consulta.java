@@ -32,10 +32,13 @@ public class Consulta {
 	private String nomeDentista;
 	
 	@Column(length = 50)
-	private String formaPagamento;
+	private String formaPagamentoConsulta;
 	
 	@Column(length = 20)
-	private String statusPagamento;
+	private String statusPagamentoConsulta;
+	
+	@Column(length = 20)
+	private String parcelaPagamentoConsulta;
 	
 
 	//////////////////// CONSTRUTOR////////////////////
@@ -99,21 +102,29 @@ public class Consulta {
 	public void setNomeDentista(String nomeDentista) {
 		this.nomeDentista = nomeDentista;
 	}
-	
-	public String getFormaPagamento() {
-		return formaPagamento;
+
+	public String getFormaPagamentoConsulta() {
+		return formaPagamentoConsulta;
 	}
-	
-	public void setFormaPagamento(String formaPagamento) {
-		this.formaPagamento = formaPagamento;
+
+	public void setFormaPagamentoConsulta(String formaPagamentoConsulta) {
+		this.formaPagamentoConsulta = formaPagamentoConsulta;
 	}
-	
-	public String getStatusPagamento () {
-		return statusPagamento;
+
+	public String getStatusPagamentoConsulta() {
+		return statusPagamentoConsulta;
 	}
-	
-	public void setStatusPagamento(String statusPagamento) {
-		this.statusPagamento = statusPagamento;
+
+	public void setStatusPagamentoConsulta(String statusPagamentoConsulta) {
+		this.statusPagamentoConsulta = statusPagamentoConsulta;
+	}
+
+	public String getParcelaPagamentoConsulta() {
+		return parcelaPagamentoConsulta;
+	}
+
+	public void setParcelaPagamentoConsulta(String parcelaPagamentoConsulta) {
+		this.parcelaPagamentoConsulta = parcelaPagamentoConsulta;
 	}
 	
 }
