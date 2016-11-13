@@ -106,6 +106,13 @@ public class Principal extends JFrame {
 		menuBar.add(mnListar);
 		
 		JMenuItem mntmConsultas = new JMenuItem("Consultas");
+		mntmConsultas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				ListaConsulta listaConsulta = new ListaConsulta();
+				listaConsulta.setLocationRelativeTo(null);
+				listaConsulta.setVisible(true);
+			}
+		});
 		mntmConsultas.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/consulta12.png")));
 		mnListar.add(mntmConsultas);
 		
@@ -114,15 +121,22 @@ public class Principal extends JFrame {
 		mnListar.add(mntmDentistas);
 		
 		JMenuItem mntmPacientes = new JMenuItem("Pacientes");
+		mntmPacientes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				ListaPaciente listaPacientes = new ListaPaciente();
+				listaPacientes.setLocationRelativeTo(null);
+				listaPacientes.setVisible(true);
+			}
+		});
 		mntmPacientes.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/paciente12.png")));
 		mnListar.add(mntmPacientes);
 		
 		JMenuItem mntmUsuarios = new JMenuItem("Usuários");
 		mntmUsuarios.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				ListaUsuario lu = new ListaUsuario();
-				lu.setLocationRelativeTo(null);
-				lu.setVisible(true);
+				ListaUsuario listaUsuarios = new ListaUsuario();
+				listaUsuarios.setLocationRelativeTo(null);
+				listaUsuarios.setVisible(true);
 			}
 		});
 		mntmUsuarios.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/user12.png")));

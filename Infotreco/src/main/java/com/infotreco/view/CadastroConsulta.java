@@ -316,9 +316,8 @@ public class CadastroConsulta extends JFrame {
 		tfDataConsulta.setText(consulta.getDataConsulta());
 		tfHorarioConsulta.setText(consulta.getHorarioConsulta());
 		jftValorConsulta.setText(consulta.getValorConsulta());
-
-		// cbDentistaConsulta.setSelectedItem(dentista.getNomeDentista());
-		//cbPacienteConsulta.setSelectedItem(paciente.getNomePaciente());
+		cbDentistaConsulta.setSelectedItem(consulta.getNomeDentista());
+		cbPacienteConsulta.setSelectedItem(consulta.getNomePaciente());
 
 	}
 }
