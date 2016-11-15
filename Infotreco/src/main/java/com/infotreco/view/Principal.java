@@ -30,7 +30,7 @@ public class Principal extends JFrame {
 
 	
 	/**
-	 * INICIA A APLICAÇÃO.
+	 * INICIA A APLICAÇÃO. /////
 	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
