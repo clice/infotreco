@@ -7,6 +7,7 @@ import javax.swing.table.AbstractTableModel;
 public class UsuarioModel extends AbstractTableModel {
 	
 	public String[] colunas = { "Código", "Nome", "Telefone", "Endereço", "Data de Nascimento", "CPF" };
+	
 	private List<Usuario> usuarios;
 
 	public UsuarioModel(List<Usuario> usuarios) {

@@ -49,6 +49,7 @@ public class CadastroPaciente extends JDialog {
 					CadastroPaciente frame = new CadastroPaciente();
 					frame.setVisible(true);
 					frame.setResizable(false);
+					frame.setLocationRelativeTo(null);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -86,7 +87,7 @@ public class CadastroPaciente extends JDialog {
 		panel.add(lblCep);
 
 		JLabel lblCidade = new JLabel("Cidade: *");
-		lblCidade.setBounds(330, 120, 46, 14);
+		lblCidade.setBounds(330, 120, 64, 14);
 		panel.add(lblCidade);
 
 		JLabel lblCpf = new JLabel("CPF: *");
@@ -94,11 +95,11 @@ public class CadastroPaciente extends JDialog {
 		panel.add(lblCpf);
 
 		JLabel lblDataDeNascimentoPaciente = new JLabel("Data de Nascimento: *");
-		lblDataDeNascimentoPaciente.setBounds(659, 64, 124, 14);
+		lblDataDeNascimentoPaciente.setBounds(648, 64, 135, 14);
 		panel.add(lblDataDeNascimentoPaciente);
 
 		JLabel lblEndereo = new JLabel("Endereço: *");
-		lblEndereo.setBounds(10, 64, 64, 14);
+		lblEndereo.setBounds(10, 64, 79, 14);
 		panel.add(lblEndereo);
 
 		JLabel lblEstado = new JLabel("Estado: *");
@@ -172,7 +173,7 @@ public class CadastroPaciente extends JDialog {
 			tfDataDeNascimento = new javax.swing.JFormattedTextField(tf_dataNascimentoPaciente);
 		} catch (Exception e) {
 		}
-		tfDataDeNascimento.setBounds(659, 89, 124, 20);
+		tfDataDeNascimento.setBounds(648, 89, 135, 20);
 		panel.add(tfDataDeNascimento);
 
 		cbSexoPaciente = new JComboBox();
@@ -198,7 +199,7 @@ public class CadastroPaciente extends JDialog {
 				dispose();
 			}
 		});
-		btSair.setBounds(388, 262, 145, 33);
+		btSair.setBounds(436, 270, 145, 33);
 		contentPane.add(btSair);
 
 		JButton btSalvar = new JButton("Salvar");
@@ -255,7 +256,7 @@ public class CadastroPaciente extends JDialog {
 
 		});
 		btSalvar.setIcon(new ImageIcon(CadastroPaciente.class.getResource("/com/infotreco/img/salvar.png")));
-		btSalvar.setBounds(147, 262, 145, 33);
+		btSalvar.setBounds(195, 270, 145, 33);
 		contentPane.add(btSalvar);
 	}
 
@@ -263,11 +264,24 @@ public class CadastroPaciente extends JDialog {
 		initComponents();
 		setTitle("Cadastro de Paciente");
 		
-		//this.paciente = new Paciente();
+		this.paciente = new Paciente();
 	}
 
 	public CadastroPaciente(Paciente paciente) {
 		initComponents();
 		setTitle("Alterar Dados do Paciente");
+		
+		this.paciente = paciente;
+		
+		tfBairroPaciente.setText(paciente.getBairroPaciente());
+		tfCepPaciente.setText(paciente.getCEPPaciente());
+		tfCidadePaciente.setText(paciente.getCidadePaciente());
+		tfCpfPaciente.setText(paciente.getCPFPaciente());
+		tfDataDeNascimento.setText(paciente.getDataNascimentoPaciente());
+		tfEnderecoPaciente.setText(paciente.getEnderecoPaciente());
+		tfNomePaciente.setText(paciente.getNomePaciente());
+		tfTelefonePaciente.setText(paciente.getTelPaciente());
+		cbEstadoPaciente.setSelectedItem(paciente.getEstadoPaciente());
+		cbSexoPaciente.setSelectedItem(paciente.getSexoPaciente());
 	}
 }

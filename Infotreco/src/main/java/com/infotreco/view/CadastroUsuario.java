@@ -55,6 +55,7 @@ public class CadastroUsuario extends JDialog {
 					CadastroUsuario frame = new CadastroUsuario();
 					frame.setVisible(true);
 					frame.setResizable(false);
+					frame.setLocationRelativeTo(null);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}

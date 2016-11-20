@@ -81,8 +81,7 @@ public class CadastroConsulta extends JFrame {
 	 * Create the frame.
 	 */
 	public void initComponents() {
-		setIconImage(Toolkit.getDefaultToolkit()
-				.getImage(CadastroConsulta.class.getResource("/com/infotreco/img/consulta12.png")));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(CadastroConsulta.class.getResource("/com/infotreco/img/consulta.png")));
 		setTitle("Cadastro de Consultas");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 777, 326);
@@ -204,6 +203,7 @@ public class CadastroConsulta extends JFrame {
 		panel.add(cbProcedimentoConsulta);
 
 		cbStatusPagamentoConsulta = new JComboBox();
+		cbStatusPagamentoConsulta.setEnabled(false);
 		cbStatusPagamentoConsulta.setModel(new DefaultComboBoxModel(new String[] {"Selecione", "Pago", "À Receber"}));
 		cbStatusPagamentoConsulta.setBounds(561, 192, 176, 22);
 		panel.add(cbStatusPagamentoConsulta);
@@ -241,6 +241,7 @@ public class CadastroConsulta extends JFrame {
 		panel.add(cbParcelaConsulta);
 		
 		cbDataConsulta = new JComboBox();
+		cbDataConsulta.setEnabled(false);
 		cbDataConsulta.setBounds(139, 138, 54, 20);
 		cbDataConsulta.setModel(new DefaultComboBoxModel(new String[] { "7:00", "7:30", "8:00", "8:30", "9:00", "9:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30",}));
 		panel.add(cbDataConsulta);
@@ -251,8 +252,8 @@ public class CadastroConsulta extends JFrame {
 		btSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				if (cbPacienteConsulta.getSelectedItem().equals("Selecione o Paciente")
-						|| tfDataConsulta.getText().equals("") || tfHorarioConsulta.getText().equals("")
-						|| jftValorConsulta.getText().equals("")) {
+						|| tfDataConsulta.getText().equals("Selecione a data") || tfHorarioConsulta.getText().equals("Selecione o horário")
+						|| jftValorConsulta.getText().equals("Selecione o valor")) {
 					JOptionPane.showMessageDialog(rootPane, "Preencha os campos obrigatórios");
 				} else {
 					ConsultaDAO consultaDAO = new ConsultaDAO();

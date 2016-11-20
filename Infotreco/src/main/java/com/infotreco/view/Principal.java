@@ -22,15 +22,13 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.Dimension;
 
-
 public class Principal extends JFrame {
-	
+
 	private JPanel contentPane;
 	private final Action action = new SwingAction();
 
-	
 	/**
-	 * INICIA A APLICAÇÃO. /////
+	 * INICIA A APLICAÇÃO.
 	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
@@ -55,7 +53,6 @@ public class Principal extends JFrame {
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(300, 300, 450, 300);
-		
 
 		JMenuBar menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
@@ -67,15 +64,22 @@ public class Principal extends JFrame {
 		JMenuItem mntmCadastrarConsulta = new JMenuItem("Consulta");
 		mntmCadastrarConsulta.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-			CadastroConsulta cadastroConsulta = new CadastroConsulta();
-			cadastroConsulta.setLocationRelativeTo(null);
-			cadastroConsulta.setVisible(true);
+				CadastroConsulta cadastroConsulta = new CadastroConsulta();
+				cadastroConsulta.setLocationRelativeTo(null);
+				cadastroConsulta.setVisible(true);
 			}
 		});
 		mntmCadastrarConsulta.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/consulta12.png")));
 		mnCadastrar.add(mntmCadastrarConsulta);
 
 		JMenuItem mntmCadastrarDentista = new JMenuItem("Dentista");
+		mntmCadastrarDentista.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				CadastroDentista cadastroDentista = new CadastroDentista();
+				cadastroDentista.setLocationRelativeTo(null);
+				cadastroDentista.setVisible(true);
+			}
+		});
 		mntmCadastrarDentista.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/dentista12.png")));
 		mnCadastrar.add(mntmCadastrarDentista);
 
@@ -89,13 +93,13 @@ public class Principal extends JFrame {
 		});
 		mntmCadastrarPaciente.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/paciente12.png")));
 		mnCadastrar.add(mntmCadastrarPaciente);
-		
+
 		JMenuItem mntmCadastrarUsuario = new JMenuItem("Usuário");
 		mntmCadastrarUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				CadastroUsuario cadastroUsuario = new CadastroUsuario();
 				cadastroUsuario.setLocationRelativeTo(null);
-		    	cadastroUsuario.setVisible(true);
+				cadastroUsuario.setVisible(true);
 			}
 		});
 		mntmCadastrarUsuario.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/user12.png")));
@@ -104,7 +108,7 @@ public class Principal extends JFrame {
 		JMenu mnListar = new JMenu("Listar");
 		mnListar.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/List-12.png")));
 		menuBar.add(mnListar);
-		
+
 		JMenuItem mntmConsultas = new JMenuItem("Consultas");
 		mntmConsultas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -115,11 +119,18 @@ public class Principal extends JFrame {
 		});
 		mntmConsultas.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/consulta12.png")));
 		mnListar.add(mntmConsultas);
-		
+
 		JMenuItem mntmDentistas = new JMenuItem("Dentistas");
+		mntmDentistas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ListaDentista listaDentista = new ListaDentista();
+				listaDentista.setLocationRelativeTo(null);
+				listaDentista.setVisible(true);
+			}
+		});
 		mntmDentistas.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/dentista12.png")));
 		mnListar.add(mntmDentistas);
-		
+
 		JMenuItem mntmPacientes = new JMenuItem("Pacientes");
 		mntmPacientes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -130,7 +141,7 @@ public class Principal extends JFrame {
 		});
 		mntmPacientes.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/paciente12.png")));
 		mnListar.add(mntmPacientes);
-		
+
 		JMenuItem mntmUsuarios = new JMenuItem("Usuários");
 		mntmUsuarios.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -141,22 +152,21 @@ public class Principal extends JFrame {
 		});
 		mntmUsuarios.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/user12.png")));
 		mnListar.add(mntmUsuarios);
-		
-	/*	JMenu mnFinanceiro = new JMenu("Financeiro");
+
+		JMenu mnFinanceiro = new JMenu("Financeiro");
 		mnFinanceiro.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/financeiro12.png")));
 		menuBar.add(mnFinanceiro);
 		
-		JMenuItem menuItem = new JMenuItem("Consultas");
-		mnFinanceiro.add(menuItem);
-		
-		JMenuItem menuItem_1 = new JMenuItem("Dentistas");
-		mnFinanceiro.add(menuItem_1);
-		
-		JMenuItem menuItem_2 = new JMenuItem("Pacientes");
-		mnFinanceiro.add(menuItem_2);
-		
-		JMenuItem menuItem_3 = new JMenuItem("Usuários");
-		mnFinanceiro.add(menuItem_3);*/
+		JMenuItem mntmSaldo = new JMenuItem("Saldo");
+		mntmCadastrarConsulta.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				SaldoFinanceiro saldoFinanceiro = new SaldoFinanceiro();
+				saldoFinanceiro.setLocationRelativeTo(null);
+				saldoFinanceiro.setVisible(true);
+			}
+		});
+		mntmSaldo.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/financeiro12.png")));
+		mnFinanceiro.add(mntmSaldo);
 
 		JMenu mnSair = new JMenu("Sair");
 		mnSair.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/sair12.png")));
@@ -164,20 +174,20 @@ public class Principal extends JFrame {
 
 		JMenuItem mntmSairDoSistema = mnSair.add(action);
 		mntmSairDoSistema.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e){
-		    	this.fechar();
-		    }
+			public void actionPerformed(ActionEvent e) {
+				this.fechar();
+			}
 
 			private void fechar() {
 				if (javax.swing.JOptionPane.showConfirmDialog(null, "Deseja fechar o sistema?", "ATENÇÃO ",
 						javax.swing.JOptionPane.YES_NO_OPTION) == 0) {
-					 System.exit(0);
+					System.exit(0);
 				}
 			}
 		});
 		mntmSairDoSistema.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/sair12.png")));
 		mntmSairDoSistema.setText("Sair do Sistema");
-		
+
 		contentPane = new JPanel();
 		contentPane.setAlignmentY(Component.BOTTOM_ALIGNMENT);
 		contentPane.setAlignmentX(Component.RIGHT_ALIGNMENT);
@@ -186,12 +196,12 @@ public class Principal extends JFrame {
 		setContentPane(contentPane);
 		setBounds(300, 300, 450, 300);
 		contentPane.setLayout(null);
-		
+
 		JLabel lblNewLabel = new JLabel("");
 		lblNewLabel.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/logo.png")));
 		lblNewLabel.setBounds(10, 11, 1354, 671);
 		contentPane.add(lblNewLabel);
-		
+
 	}
 
 	private class SwingAction extends AbstractAction {
@@ -203,7 +213,6 @@ public class Principal extends JFrame {
 		public void actionPerformed(ActionEvent e) {
 		}
 	}
-	
 
 	private static void addPopup(Component component, final JPopupMenu popup) {
 		component.addMouseListener(new MouseAdapter() {

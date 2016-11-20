@@ -1,22 +1,16 @@
 package com.infotreco.view;
 
-import java.awt.BorderLayout;
 import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
-
 import java.awt.Toolkit;
 
 import com.infotreco.model.Paciente;
 import com.infotreco.model.PacienteModel;
-import com.infotreco.model.Usuario;
-import com.infotreco.model.UsuarioModel;
 import com.infotreco.repository.DAO;
 import com.infotreco.repository.PacienteDAO;
-import com.infotreco.repository.UsuarioDAO;
 import com.infotreco.view.CadastroPaciente;
 
 import javax.swing.JTable;
