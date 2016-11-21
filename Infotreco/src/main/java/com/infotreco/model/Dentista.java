@@ -15,7 +15,7 @@ public class Dentista {
 
 	@Column(nullable = false, length = 200)
 	private String nomeDentista;
-	
+
 	@Column(length = 20)
 	private String cpfDentista;
 
@@ -25,36 +25,36 @@ public class Dentista {
 	@Column(length = 200)
 	private String enderecoDentista;
 
-	@Column(length = 30)
+	@Column(length = 50)
 	private String estadoDentista;
 
 	@Column(length = 15)
 	private String telDentista;
 
-	@Column(length = 30)
+	@Column(length = 50)
 	private String cidadeDentista;
 
-	@Column(length = 30)
+	@Column(length = 50)
 	private String bairroDentista;
 
 	@Column(length = 10)
 	private String cepDentista;
 
-	@Column(length = 10)
+	@Column(length = 20)
 	private String sexoDentista;
 
 	@Column(length = 50)
 	private String emailDentista;
 
-	@Column(length = 20)
+	@Column(length = 30)
 	private String estadoCivilDentista;
-	
+
 	@Column(length = 100)
 	private String categoriaDentista;
-	
+
 	@Column(length = 30)
 	private String estadoCRODentista;
-	
+
 	@Column(length = 30)
 	private String croDentista;
 
@@ -80,11 +80,11 @@ public class Dentista {
 		this.nomeDentista = nomeDentista;
 	}
 
-	public String getCpfDentista() {
+	public String getCPFDentista() {
 		return cpfDentista;
 	}
 
-	public void setCpfDentista(String cpfDentista) {
+	public void setCPFDentista(String cpfDentista) {
 		this.cpfDentista = cpfDentista;
 	}
 
@@ -136,62 +136,60 @@ public class Dentista {
 		this.bairroDentista = bairroDentista;
 	}
 
-	public String getCepDentista() {
+	public String getCEPDentista() {
 		return cepDentista;
 	}
-
-	public void setCepDentista(String cepDentista) {
+	
+	public void setCEPDentista(String cepDentista) {
 		this.cepDentista = cepDentista;
 	}
-
+	
 	public String getSexoDentista() {
 		return sexoDentista;
 	}
-
+	
 	public void setSexoDentista(String sexoDentista) {
 		this.sexoDentista = sexoDentista;
 	}
-
+	
 	public String getEmailDentista() {
 		return emailDentista;
 	}
-
+	
 	public void setEmailDentista(String emailDentista) {
 		this.emailDentista = emailDentista;
 	}
-
+	
 	public String getEstadoCivilDentista() {
 		return estadoCivilDentista;
 	}
-
+	
 	public void setEstadoCivilDentista(String estadoCivilDentista) {
 		this.estadoCivilDentista = estadoCivilDentista;
 	}
-
+	
 	public String getCategoriaDentista() {
 		return categoriaDentista;
 	}
-
+	
 	public void setCategoriaDentista(String categoriaDentista) {
 		this.categoriaDentista = categoriaDentista;
 	}
-
+	
 	public String getEstadoCRODentista() {
 		return estadoCRODentista;
 	}
-
+	
 	public void setEstadoCRODentista(String estadoCRODentista) {
 		this.estadoCRODentista = estadoCRODentista;
 	}
-
-	public String getCroDentista() {
+	
+	public String getCRODentista() {
 		return croDentista;
 	}
-
-	public void setCroDentista(String croDentista) {
+	
+	public void setCRODentista(String croDentista) {
 		this.croDentista = croDentista;
 	}
-	
-	
 
 }
