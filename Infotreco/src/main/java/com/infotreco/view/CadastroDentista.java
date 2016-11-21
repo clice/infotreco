@@ -1,31 +1,31 @@
 package com.infotreco.view;
 
-import java.awt.BorderLayout;
 import java.awt.EventQueue;
+import java.awt.SystemColor;
 
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import com.infotreco.model.Dentista;
 import com.infotreco.repository.DentistaDAO;
 
+import javax.swing.JTextField;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.ImageIcon;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.SystemColor;
 
-public class CadastroDentista extends JFrame {
+public class CadastroDentista extends JDialog {
 
 	private Dentista dentista;
 
@@ -41,7 +41,7 @@ public class CadastroDentista extends JFrame {
 	private JTextField tfEmailDentista;
 	private JTextField tfCRODentista;
 	private JComboBox<String> cbCategoriaDentista;
- 	private JComboBox<String> cbEstadoDentista;
+	private JComboBox<String> cbEstadoDentista;
 	private JComboBox<String> cbEstadoCRODentista;
 	private JComboBox<String> cbEstadoCivilDentista;
 	private JComboBox<String> cbSexoDentista;
@@ -55,6 +55,8 @@ public class CadastroDentista extends JFrame {
 				try {
 					CadastroDentista frame = new CadastroDentista();
 					frame.setVisible(true);
+					frame.setResizable(false);
+					frame.setLocationRelativeTo(null);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -66,7 +68,9 @@ public class CadastroDentista extends JFrame {
 	 * Create the frame.
 	 */
 	public void initComponents() {
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setIconImage(Toolkit.getDefaultToolkit()
+				.getImage(CadastroDentista.class.getResource("/com/infotreco/img/cadastrarnovo.png")));
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 753, 392);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -80,6 +84,7 @@ public class CadastroDentista extends JFrame {
 		contentPane.add(dadosPessoais);
 		dadosPessoais.setLayout(null);
 
+		//////////////////// LABELS
 		JLabel lbCategoriaDentista = new JLabel("Categoria: *");
 		lbCategoriaDentista.setBounds(284, 118, 79, 14);
 		dadosPessoais.add(lbCategoriaDentista);
@@ -87,8 +92,6 @@ public class CadastroDentista extends JFrame {
 		JLabel lblCpf = new JLabel("CPF: *");
 		lblCpf.setBounds(10, 71, 46, 14);
 		dadosPessoais.add(lblCpf);
-
-		//////////////////// LABELS
 		JLabel lbCRODentista = new JLabel("CRO: *");
 		lbCRODentista.setBounds(10, 118, 46, 14);
 		dadosPessoais.add(lbCRODentista);
@@ -130,14 +133,15 @@ public class CadastroDentista extends JFrame {
 			tfCpfDentista = new javax.swing.JFormattedTextField(tf_CpfDentista);
 		} catch (Exception e) {
 		}
-		
+		tfCpfDentista.setBounds(10, 87, 109, 20);
+		dadosPessoais.add(tfCpfDentista);
+
 		cbCategoriaDentista = new JComboBox();
-		cbCategoriaDentista.setModel(new DefaultComboBoxModel(new String[] {"Selecione", "Auxiliar de Prótese Dentária", "Auxiliar de Saúde Bucal", "Cirurgião-Dentista", "Técnico em Prótese Dentária", "Técnico em Saúde Bucal"}));
+		cbCategoriaDentista.setModel(new DefaultComboBoxModel(
+				new String[] { "Selecione", "Auxiliar de Prótese Dentária", "Auxiliar de Saúde Bucal",
+						"Cirurgião-Dentista", "Técnico em Prótese Dentária", "Técnico em Saúde Bucal" }));
 		cbCategoriaDentista.setBounds(284, 135, 164, 22);
 		dadosPessoais.add(cbCategoriaDentista);
-		tfCpfDentista.setBounds(10, 87, 109, 20);
-		tfCpfDentista.setColumns(10);
-		dadosPessoais.add(tfCpfDentista);
 
 		tfCRODentista = new JTextField();
 		tfCRODentista.setBounds(10, 136, 109, 20);
@@ -152,7 +156,7 @@ public class CadastroDentista extends JFrame {
 		}
 		tfDataNascimentoDentista.setBounds(577, 41, 142, 20);
 		dadosPessoais.add(tfDataNascimentoDentista);
-		
+
 		tfEmailDentista = new JTextField();
 		tfEmailDentista.setColumns(10);
 		tfEmailDentista.setBounds(418, 87, 301, 20);
@@ -239,7 +243,6 @@ public class CadastroDentista extends JFrame {
 			tfCepDentista = new javax.swing.JFormattedTextField(tf_CepDentista);
 		} catch (Exception e) {
 		}
-		tfCepDentista.setColumns(10);
 		tfCepDentista.setBounds(298, 70, 97, 20);
 		endereco.add(tfCepDentista);
 
@@ -250,7 +253,6 @@ public class CadastroDentista extends JFrame {
 		} catch (Exception e) {
 
 		}
-		tfTelefoneDentista.setColumns(10);
 		tfTelefoneDentista.setBounds(575, 70, 144, 20);
 		endereco.add(tfTelefoneDentista);
 
@@ -277,13 +279,14 @@ public class CadastroDentista extends JFrame {
 					dentista.setDataNascimentoDentista(tfDataNascimentoDentista.getText());
 					dentista.setEmailDentista(tfEmailDentista.getText());
 					dentista.setEnderecoDentista(tfEnderecoDentista.getText());
+					dentista.setNomeDentista(tfNomeDentista.getText());
+					dentista.setTelDentista(tfTelefoneDentista.getText());
+
+					dentista.setCategoriaDentista((String) cbCategoriaDentista.getSelectedItem());
 					dentista.setEstadoCivilDentista((String) cbEstadoCivilDentista.getSelectedItem());
 					dentista.setEstadoCRODentista((String) cbEstadoCRODentista.getSelectedItem());
 					dentista.setEstadoDentista((String) cbEstadoDentista.getSelectedItem());
-					dentista.setNomeDentista(tfNomeDentista.getText());
-					dentista.setCategoriaDentista((String) cbCategoriaDentista.getSelectedItem());
 					dentista.setSexoDentista((String) cbSexoDentista.getSelectedItem());
-					dentista.setTelDentista(tfTelefoneDentista.getText());
 
 					DentistaDAO dentistaDAO = new DentistaDAO();
 
@@ -299,11 +302,11 @@ public class CadastroDentista extends JFrame {
 							tfEnderecoDentista.setText(null);
 							tfNomeDentista.setText(null);
 							tfTelefoneDentista.setText(null);
-							cbCategoriaDentista.setSelectedItem(0);
-							cbEstadoCivilDentista.setSelectedItem(0);
-							cbEstadoCRODentista.setSelectedItem(0);
-							cbEstadoDentista.setSelectedItem(0);
-							cbSexoDentista.setSelectedItem(0);
+							cbCategoriaDentista.setSelectedIndex(0);;
+							cbEstadoCivilDentista.setSelectedIndex(0);
+							cbEstadoCRODentista.setSelectedIndex(0);
+							cbEstadoDentista.setSelectedIndex(0);
+							cbSexoDentista.setSelectedIndex(0);
 
 							JOptionPane.showMessageDialog(null, "Dentista salvo com sucesso!", "Sucesso",
 									JOptionPane.INFORMATION_MESSAGE);
@@ -343,8 +346,6 @@ public class CadastroDentista extends JFrame {
 
 	public CadastroDentista() {
 		initComponents();
-		setIconImage(Toolkit.getDefaultToolkit()
-				.getImage(CadastroDentista.class.getResource("/com/infotreco/img/cadastrarnovo.png")));
 		setTitle("Cadastro de Dentista");
 
 		this.dentista = new Dentista();
@@ -352,8 +353,6 @@ public class CadastroDentista extends JFrame {
 
 	public CadastroDentista(Dentista dentista) {
 		initComponents();
-		setIconImage(Toolkit.getDefaultToolkit()
-				.getImage(CadastroDentista.class.getResource("/com/infotreco/img/cadastrarnovo.png")));
 		setTitle("Alterar Cadastro de Dentista");
 
 		this.dentista = dentista;
