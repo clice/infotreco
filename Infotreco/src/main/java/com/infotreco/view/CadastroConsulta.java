@@ -300,6 +300,8 @@ public class CadastroConsulta extends JFrame {
 		contentPane.add(btSair);
 	}
 
+	
+	///////////////////// CADASTRO DOS DADOS ///////////////////
 	public CadastroConsulta() {
 		initComponents();
 		setTitle("Cadastro de Consultas");
@@ -307,11 +309,20 @@ public class CadastroConsulta extends JFrame {
 		this.consulta = new Consulta();
 	}
 
+	
+	//////////////////// ALTERAÇÃO DOS DADOS /////////////////
 	public CadastroConsulta(Consulta consulta) {
 		initComponents();
 		setTitle("Alterar Dados da Consulta");
 
 		this.consulta = consulta;
+		
+		tfDataConsulta.setText(consulta.getDataConsulta());
+		tfHorarioConsulta.setText(consulta.getHorarioConsulta());
+		jftValorConsulta.setText(consulta.getValorConsulta());
+		cbDentistaConsulta.setSelectedItem(consulta.getNomeDentista());
+		cbPacienteConsulta.setSelectedItem(consulta.getNomePaciente());
+		cbProcedimentoConsulta.setSelectedItem(consulta.getProcedimentoConsulta());
 
 		
 	}
