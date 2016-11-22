@@ -9,6 +9,7 @@ import javax.swing.border.EmptyBorder;
 
 import com.infotreco.model.Consulta;
 import com.infotreco.model.ConsultaModel;
+import com.infotreco.model.SaldoModel;
 import com.infotreco.repository.ConsultaDAO;
 import com.infotreco.repository.DAO;
 
@@ -115,7 +116,7 @@ public class SaldoFinanceiro extends JFrame {
 		int linhas = tbConsultas.getRowCount();
 		
 		for(int i = 0; i < linhas; i++){
-		    valor = String.valueOf(tbConsultas.getValueAt(i, 6));
+		    valor = String.valueOf(tbConsultas.getValueAt(i, 2));
 		    total = total + Double.parseDouble(valor);
 		}
 		tfValorTotal.setText("R$ " + total);
@@ -124,7 +125,7 @@ public class SaldoFinanceiro extends JFrame {
 	/////////////// CHAMANDO MÉTODO PARA PREENCHER A TABELA ///////////////////
 	private void preencherTabela() {
 		DAO<Consulta> daoC = new ConsultaDAO();
-		ConsultaModel cModel = new ConsultaModel(daoC.listar());
-		tbConsultas.setModel(cModel);
+		SaldoModel sModel = new SaldoModel(daoC.listar());
+		tbConsultas.setModel(sModel);
 	}
 }

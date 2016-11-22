@@ -199,11 +199,10 @@ public class CadastroConsulta extends JFrame {
 
 		cbProcedimentoConsulta = new JComboBox();
 		cbProcedimentoConsulta.setBounds(312, 136, 425, 22);
-		cbProcedimentoConsulta.addItem("Selecione o Procedimento");
+		cbProcedimentoConsulta.setModel(new DefaultComboBoxModel(new String[] {"Selecione o Procedimento", "Limpeza"}));
 		panel.add(cbProcedimentoConsulta);
 
 		cbStatusPagamentoConsulta = new JComboBox();
-		cbStatusPagamentoConsulta.setEnabled(false);
 		cbStatusPagamentoConsulta.setModel(new DefaultComboBoxModel(new String[] {"Selecione", "Pago", "À Receber"}));
 		cbStatusPagamentoConsulta.setBounds(561, 192, 176, 22);
 		panel.add(cbStatusPagamentoConsulta);
@@ -259,7 +258,7 @@ public class CadastroConsulta extends JFrame {
 					ConsultaDAO consultaDAO = new ConsultaDAO();
 
 					consulta.setDataConsulta(tfDataConsulta.getText());
-					consulta.setFormaPagamentoConsulta((String) cbFormaPagamentoConsulta.getSelectedItem());
+					//consulta.setFormaPagamentoConsulta((String) cbFormaPagamentoConsulta.getSelectedItem());
 					consulta.setHorarioConsulta(tfHorarioConsulta.getText());
 					consulta.setNomeDentista((String) cbDentistaConsulta.getSelectedItem());
 					consulta.setNomePaciente((String) cbPacienteConsulta.getSelectedItem());
@@ -319,6 +318,6 @@ public class CadastroConsulta extends JFrame {
 		jftValorConsulta.setText(consulta.getValorConsulta());
 		cbDentistaConsulta.setSelectedItem(consulta.getNomeDentista());
 		cbPacienteConsulta.setSelectedItem(consulta.getNomePaciente());
-
+		cbProcedimentoConsulta.setSelectedItem(consulta.getProcedimentoConsulta());
 	}
 }

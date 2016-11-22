@@ -100,6 +100,8 @@ public class ListaConsulta extends JFrame {
 
 					CadastroConsulta c = new CadastroConsulta(consulta);
 					c.setVisible(true);
+					c.setResizable(false);
+					c.setLocationRelativeTo(null);
 
 					preencherTabela();
 				}

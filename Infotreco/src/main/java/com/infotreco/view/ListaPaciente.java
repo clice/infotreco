@@ -26,6 +26,8 @@ import java.awt.SystemColor;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class ListaPaciente extends JFrame {
 
@@ -197,6 +199,14 @@ public class ListaPaciente extends JFrame {
 
 		//////////////////// TABELA		
 		tbPacientes = new JTable();
+		tbPacientes.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent arg0) {
+				PerfilPaciente pp = new PerfilPaciente();
+				pp.setVisible(true);
+				pp.setLocationRelativeTo(null);
+			}
+		});
 		tbPacientes.setBounds(1, 30, 980, 260);
 		contentPane.add(tbPacientes);
 		tbPacientes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);

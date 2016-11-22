@@ -140,7 +140,7 @@ public class CadastroDentista extends JDialog {
 		cbCategoriaDentista.setModel(new DefaultComboBoxModel(
 				new String[] { "Selecione", "Auxiliar de Prótese Dentária", "Auxiliar de Saúde Bucal",
 						"Cirurgião-Dentista", "Técnico em Prótese Dentária", "Técnico em Saúde Bucal" }));
-		cbCategoriaDentista.setBounds(284, 135, 164, 22);
+		cbCategoriaDentista.setBounds(284, 135, 202, 22);
 		dadosPessoais.add(cbCategoriaDentista);
 
 		tfCRODentista = new JTextField();

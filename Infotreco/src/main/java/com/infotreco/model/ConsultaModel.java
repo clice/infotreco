@@ -79,6 +79,9 @@ public class ConsultaModel extends AbstractTableModel {
 
 		case 5:
 			return colunas[5];
+			
+		case 6:
+			return colunas[6];
 		}
 
 		return null;
