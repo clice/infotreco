@@ -245,7 +245,7 @@ public class CadastroConsulta extends JFrame {
 		cbDataConsulta.setModel(new DefaultComboBoxModel(new String[] { "7:00", "7:30", "8:00", "8:30", "9:00", "9:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30",}));
 		panel.add(cbDataConsulta);
 
-		//////////////////// BOTÕES////////////////////
+		////////////////// BOTÕES////////////////////
 		JButton btSalvar = new JButton("Salvar");
 		btSalvar.setIcon(new ImageIcon(CadastroConsulta.class.getResource("/com/infotreco/img/salvar.png")));
 		btSalvar.addActionListener(new ActionListener() {
