@@ -106,6 +106,7 @@ public class ListaPaciente extends JFrame {
 				CadastroPaciente cP = new CadastroPaciente();
 				cP.setVisible(true);
 				cP.setLocationRelativeTo(null);
+				cP.setResizable(false);
 			}
 		});
 		btCadastrarPaciente
@@ -205,6 +206,7 @@ public class ListaPaciente extends JFrame {
 				PerfilPaciente pp = new PerfilPaciente();
 				pp.setVisible(true);
 				pp.setLocationRelativeTo(null);
+				pp.setResizable(false);
 			}
 		});
 		tbPacientes.setBounds(1, 30, 980, 260);
