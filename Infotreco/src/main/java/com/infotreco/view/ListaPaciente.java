@@ -63,7 +63,7 @@ public class ListaPaciente extends JFrame {
 		setIconImage(
 				Toolkit.getDefaultToolkit().getImage(ListaPaciente.class.getResource("/com/infotreco/img/user.png")));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 1018, 577);
+		setBounds(100, 100, 1012, 536);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		contentPane.setLayout(null);
@@ -94,7 +94,7 @@ public class ListaPaciente extends JFrame {
 		btAlterarPaciente.setHorizontalAlignment(SwingConstants.LEFT);
 		btAlterarPaciente
 				.setIcon(new ImageIcon(ListaPaciente.class.getResource("/com/infotreco/img/alterar.png")));
-		btAlterarPaciente.setBounds(688, 495, 147, 33);
+		btAlterarPaciente.setBounds(688, 457, 147, 33);
 		contentPane.add(btAlterarPaciente);
 
 		//////////////////// CADASTRAR ///////////////////		
@@ -110,7 +110,7 @@ public class ListaPaciente extends JFrame {
 		});
 		btCadastrarPaciente
 				.setIcon(new ImageIcon(ListaPaciente.class.getResource("/com/infotreco/img/cadastrarnovo.png")));
-		btCadastrarPaciente.setBounds(515, 495, 163, 33);
+		btCadastrarPaciente.setBounds(515, 457, 163, 33);
 		contentPane.add(btCadastrarPaciente);
 
 		//////////////////// BUSCAR ////////////////////		
@@ -162,7 +162,7 @@ public class ListaPaciente extends JFrame {
 		btExcluirPaciente.setHorizontalAlignment(SwingConstants.LEFT);
 		btExcluirPaciente
 				.setIcon(new ImageIcon(ListaPaciente.class.getResource("/com/infotreco/img/excluir.png")));
-		btExcluirPaciente.setBounds(356, 495, 147, 33);
+		btExcluirPaciente.setBounds(356, 457, 147, 33);
 		contentPane.add(btExcluirPaciente);
 
 		//////////////////// SAIR ////////////////////		
@@ -174,7 +174,7 @@ public class ListaPaciente extends JFrame {
 			}
 		});
 		btSair.setIcon(new ImageIcon(ListaPaciente.class.getResource("/com/infotreco/img/sair.png")));
-		btSair.setBounds(845, 495, 147, 33);
+		btSair.setBounds(845, 457, 147, 33);
 		contentPane.add(btSair);
 
 		//////////////////// LABEL		

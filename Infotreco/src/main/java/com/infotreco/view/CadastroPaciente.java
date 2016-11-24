@@ -64,7 +64,7 @@ public class CadastroPaciente extends JDialog {
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(CadastroPaciente.class.getResource("/com/infotreco/img/paciente12.png")));
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 829, 352);
+		setBounds(100, 100, 823, 332);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -79,7 +79,7 @@ public class CadastroPaciente extends JDialog {
 
 		//////////////////// LABELS ///////////
 		JLabel lblBairro = new JLabel("Bairro: *");
-		lblBairro.setBounds(529, 120, 46, 14);
+		lblBairro.setBounds(504, 120, 46, 14);
 		panel.add(lblBairro);
 
 		JLabel lblCep = new JLabel("CEP: *");
@@ -120,7 +120,7 @@ public class CadastroPaciente extends JDialog {
 
 		//////////////////// TEXT FIELDS, COMBO BOXES, ETC
 		tfBairroPaciente = new JTextField();
-		tfBairroPaciente.setBounds(529, 134, 160, 20);
+		tfBairroPaciente.setBounds(504, 134, 160, 20);
 		panel.add(tfBairroPaciente);
 		tfBairroPaciente.setColumns(10);
 
@@ -199,7 +199,7 @@ public class CadastroPaciente extends JDialog {
 				dispose();
 			}
 		});
-		btSair.setBounds(436, 270, 145, 33);
+		btSair.setBounds(459, 251, 145, 33);
 		contentPane.add(btSair);
 
 		JButton btSalvar = new JButton("Salvar");
@@ -257,7 +257,7 @@ public class CadastroPaciente extends JDialog {
 
 		});
 		btSalvar.setIcon(new ImageIcon(CadastroPaciente.class.getResource("/com/infotreco/img/salvar.png")));
-		btSalvar.setBounds(195, 270, 145, 33);
+		btSalvar.setBounds(224, 251, 145, 33);
 		contentPane.add(btSalvar);
 	}
 

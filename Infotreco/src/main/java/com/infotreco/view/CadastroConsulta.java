@@ -59,7 +59,7 @@ public class CadastroConsulta extends JFrame {
 	private JDateChooser dtDataConsulta;
 	private JTextField tfHorarioConsulta;
 	private JTextField tfDataConsulta;
-	private JFormattedTextField jftValorConsulta;
+	private JFormattedTextField tfValorConsulta;
 
 	/**
 	 * INICIA A APLICAÇÃO.
@@ -87,7 +87,7 @@ public class CadastroConsulta extends JFrame {
 				.getImage(CadastroConsulta.class.getResource("/com/infotreco/img/consulta.png")));
 		setTitle("Cadastro de Consultas");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 777, 339);
+		setBounds(100, 100, 777, 330);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -160,12 +160,8 @@ public class CadastroConsulta extends JFrame {
 		tfHorarioConsulta = new JTextField();
 		try {
 			javax.swing.text.MaskFormatter tf_HorarioConsulta = new javax.swing.text.MaskFormatter("##:##");
-			tfHorarioConsulta = new javax.swing.JFormattedTextField(tf_HorarioConsulta);
 		} catch (Exception e) {
 		}
-		tfHorarioConsulta.setColumns(10);
-		tfHorarioConsulta.setBounds(10, 72, 86, 20);
-		panel.add(tfHorarioConsulta);
 
 		cbPacienteConsulta = new JComboBox();
 		cbPacienteConsulta.setBounds(10, 25, 727, 22);
@@ -212,15 +208,15 @@ public class CadastroConsulta extends JFrame {
 		cbFormaPagamentoConsulta.setBounds(10, 192, 140, 22);
 		panel.add(cbFormaPagamentoConsulta);
 
-		jftValorConsulta = new JFormattedTextField();
+		tfValorConsulta = new JFormattedTextField();
 		DecimalFormat decimal = new DecimalFormat("#,###,###.00");
 		NumberFormatter numFormatter = new NumberFormatter(decimal);
 		numFormatter.setFormat(decimal);
 		numFormatter.setAllowsInvalid(false);
 		DefaultFormatterFactory dfFactory = new DefaultFormatterFactory(numFormatter);
-		jftValorConsulta.setFormatterFactory(dfFactory);
-		jftValorConsulta.setBounds(10, 138, 98, 20);
-		panel.add(jftValorConsulta);
+		tfValorConsulta.setFormatterFactory(dfFactory);
+		tfValorConsulta.setBounds(10, 138, 98, 20);
+		panel.add(tfValorConsulta);
 
 		cbParcelaConsulta = new JComboBox();
 		cbParcelaConsulta.setEnabled(false);
@@ -229,7 +225,7 @@ public class CadastroConsulta extends JFrame {
 		panel.add(cbParcelaConsulta);
 
 		cbHorarioConsulta = new JComboBox();
-		cbHorarioConsulta.setBounds(139, 138, 54, 20);
+		cbHorarioConsulta.setBounds(10, 72, 54, 20);
 		cbHorarioConsulta.setModel(new DefaultComboBoxModel(
 				new String[] { "7:00", "7:30", "8:00", "8:30", "9:00", "9:30", "10:00", "10:30", "11:00", "11:30",
 						"12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", }));
@@ -245,7 +241,7 @@ public class CadastroConsulta extends JFrame {
 		btSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				if (cbPacienteConsulta.getSelectedItem().equals("Selecione o Paciente")
-						|| jftValorConsulta.getText().equals("Selecione o valor")) {
+						|| tfValorConsulta.getText().equals("Selecione o valor")) {
 					JOptionPane.showMessageDialog(rootPane, "Preencha os campos obrigatórios");
 				} else {
 					ConsultaDAO consultaDAO = new ConsultaDAO();
@@ -262,13 +258,13 @@ public class CadastroConsulta extends JFrame {
 					consulta.setNomePaciente((String) cbPacienteConsulta.getSelectedItem());
 					consulta.setProcedimentoConsulta((String) cbProcedimentoConsulta.getSelectedItem());
 					consulta.setStatusPagamentoConsulta((String) cbStatusPagamentoConsulta.getSelectedItem());
-					consulta.setValorConsulta(jftValorConsulta.getText());
+					consulta.setValorConsulta(tfValorConsulta.getText());
 
 					if (consulta.getIdConsulta() == null) {
 						if (consultaDAO.salvar(consulta)) {
 							consulta.setIdConsulta(null);
 							dtDataConsulta.setDate(null);
-							jftValorConsulta.setText(null);
+							tfValorConsulta.setText(null);
 							cbDentistaConsulta.setSelectedIndex(0);
 							cbPacienteConsulta.setSelectedIndex(0);
 							cbProcedimentoConsulta.setSelectedIndex(0);
@@ -324,7 +320,7 @@ public class CadastroConsulta extends JFrame {
 		dtDataConsulta.setDate(consulta.getDataConsulta());
 		// tfDataConsulta.setText(consulta.getDataConsulta());
 		// tfHorarioConsulta.setText(consulta.getHorarioConsulta());
-		jftValorConsulta.setText(consulta.getValorConsulta());
+		tfValorConsulta.setText(consulta.getValorConsulta());
 		cbDentistaConsulta.setSelectedItem(consulta.getNomeDentista());
 		cbPacienteConsulta.setSelectedItem(consulta.getNomePaciente());
 		cbProcedimentoConsulta.setSelectedItem(consulta.getProcedimentoConsulta());

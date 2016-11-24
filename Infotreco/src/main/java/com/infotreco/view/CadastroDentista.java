@@ -71,7 +71,7 @@ public class CadastroDentista extends JDialog {
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(CadastroDentista.class.getResource("/com/infotreco/img/cadastrarnovo.png")));
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 753, 392);
+		setBounds(100, 100, 753, 385);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		contentPane.setLayout(null);
@@ -86,7 +86,7 @@ public class CadastroDentista extends JDialog {
 
 		//////////////////// LABELS
 		JLabel lbCategoriaDentista = new JLabel("Categoria: *");
-		lbCategoriaDentista.setBounds(284, 118, 79, 14);
+		lbCategoriaDentista.setBounds(305, 118, 79, 14);
 		dadosPessoais.add(lbCategoriaDentista);
 
 		JLabel lblCpf = new JLabel("CPF: *");
@@ -140,7 +140,7 @@ public class CadastroDentista extends JDialog {
 		cbCategoriaDentista.setModel(new DefaultComboBoxModel(
 				new String[] { "Selecione", "Auxiliar de Prótese Dentária", "Auxiliar de Saúde Bucal",
 						"Cirurgião-Dentista", "Técnico em Prótese Dentária", "Técnico em Saúde Bucal" }));
-		cbCategoriaDentista.setBounds(284, 135, 202, 22);
+		cbCategoriaDentista.setBounds(305, 135, 196, 22);
 		dadosPessoais.add(cbCategoriaDentista);
 
 		tfCRODentista = new JTextField();
@@ -169,7 +169,7 @@ public class CadastroDentista extends JDialog {
 				"Minas Gerais (MG)", "Pará (PA)", "Paraíba (PB)", "Paraná (PR)", "Pernambuco (PE)", "Piauí (PI)",
 				"Rio de Janeiro (RJ)", "Rio Grande do Norte (RN)", "Rio Grande do Sul (RS)", "Rondônia (RO)",
 				"Roraima (RR)", "Santa Catarina (SC)", "São Paulo (SP)", "Sergipe (SE)", "Tocantins (TO)" }));
-		cbEstadoCRODentista.setBounds(129, 136, 142, 20);
+		cbEstadoCRODentista.setBounds(129, 136, 164, 20);
 		dadosPessoais.add(cbEstadoCRODentista);
 
 		cbEstadoCivilDentista = new JComboBox();
