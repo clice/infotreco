@@ -221,6 +221,7 @@ public class CadastroPaciente extends JDialog {
 
 					if (paciente.getIdPaciente() == null) {
 						if (pacienteDAO.salvar(paciente)) {
+							paciente.setIdPaciente(null);
 							tfNomePaciente.setText(null);
 							tfBairroPaciente.setText(null);
 							tfCepPaciente.setText(null);

@@ -1,5 +1,6 @@
 package com.infotreco.repository;
 
+import java.util.Date;
 import java.util.List;
 
 public interface DAO<Generic> {
@@ -13,5 +14,9 @@ public interface DAO<Generic> {
 	public List<Generic> listar();
 	
 	public List<Generic> selecionar(String campo, Object valor);
+	
+	public String transformarDataParaString(Date data);
+	
+	public Date tranformarStringParaHora(String hora);
 
 }

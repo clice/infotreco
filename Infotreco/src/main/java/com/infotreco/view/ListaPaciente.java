@@ -103,10 +103,9 @@ public class ListaPaciente extends JFrame {
 		btCadastrarPaciente.setHorizontalAlignment(SwingConstants.LEFT);
 		btCadastrarPaciente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				CadastroPaciente cP = new CadastroPaciente();
-				cP.setVisible(true);
-				cP.setLocationRelativeTo(null);
-				cP.setResizable(false);
+				CadastroPaciente c = new CadastroPaciente();
+				c.setVisible(true);
+				c.setLocationRelativeTo(null);
 			}
 		});
 		btCadastrarPaciente
@@ -139,7 +138,7 @@ public class ListaPaciente extends JFrame {
 		btExcluirPaciente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				int linhaSelecionada = tbPacientes.getSelectedRow();
-				
+
 				try {
 					if (linhaSelecionada < 0) {
 						JOptionPane.showMessageDialog(rootPane, "Selecione um registro!");
@@ -206,7 +205,6 @@ public class ListaPaciente extends JFrame {
 				PerfilPaciente pp = new PerfilPaciente();
 				pp.setVisible(true);
 				pp.setLocationRelativeTo(null);
-				pp.setResizable(false);
 			}
 		});
 		tbPacientes.setBounds(1, 30, 980, 260);

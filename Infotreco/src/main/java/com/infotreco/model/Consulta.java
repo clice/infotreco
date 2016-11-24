@@ -1,8 +1,12 @@
 package com.infotreco.model;
 
+import java.util.Date;
+
 import javax.persistence.Id;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 import javax.persistence.GeneratedValue;
 
 @Entity
@@ -13,14 +17,16 @@ public class Consulta {
 	@GeneratedValue
 	private Long idConsulta;
 
-	@Column(length = 10)
-	private String dataConsulta;
+	@Column(length = 20)
+	@Temporal(TemporalType.DATE)
+	private Date dataConsulta;
 
 	@Column(length = 10)
 	private String valorConsulta;
 	
-	@Column(length = 10)
-	private String horarioConsulta;
+	@Column(length = 20)
+	@Temporal(TemporalType.TIME)
+	private Date horarioConsulta;
 	
 	@Column(length = 200)
 	private String procedimentoConsulta;
@@ -55,11 +61,11 @@ public class Consulta {
 		this.idConsulta = idConsulta;
 	}
 
-	public String getDataConsulta() {
+	public Date getDataConsulta() {
 		return dataConsulta;
 	}
 
-	public void setDataConsulta(String dataNascimentoPaciente) {
+	public void setDataConsulta(Date dataNascimentoPaciente) {
 		this.dataConsulta = dataNascimentoPaciente;
 	}
 	
@@ -79,11 +85,11 @@ public class Consulta {
 		this.procedimentoConsulta = procedimentoConsulta;
 	}
 
-	public String getHorarioConsulta() {
+	public Date getHorarioConsulta() {
 		return horarioConsulta;
 	}
 
-	public void setHorarioConsulta(String horarioConsulta) {
+	public void setHorarioConsulta(Date horarioConsulta) {
 		this.horarioConsulta = horarioConsulta;
 	}
 	

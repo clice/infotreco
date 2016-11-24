@@ -1,7 +1,9 @@
 package com.infotreco.repository;
 
+import java.util.Date;
 import java.util.List;
-
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 
 import javax.swing.JOptionPane;
 
@@ -112,42 +114,59 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		return lista;
 	}
 
-	/////////// BUSCAR AS INFORMAÇÕES /////////////////
-	/*public void buscaInfo(Generic generic) {
-		Session sessao = null;
+	//////////////////// TRANSFORMAR DATA////////////////////
+	public String transformarDataParaString(Date data) {
+		SimpleDateFormat formatoData = new SimpleDateFormat("dd/MM/yyyy");
+		String dataString = formatoData.format(data);
+		
+		//Date novaData = new Date();
+		
+		//Date todayWithZeroTime = formatoData.parse(formatoData.format(novaData));
 
+		return dataString;
+	}
+
+	//////////////////// TRANSFORMAR HORA////////////////////
+	public Date tranformarStringParaHora(String hora) {
+		SimpleDateFormat formatoHora = new SimpleDateFormat("HH:mm");
+		Date horaDate = new Date();
+		
 		try {
-			sessao = getSession().openSession();
-			sessao.beginTransaction();
-
-			sessao.createSQLQuery("SELECT * FROM USUARIO");
-			sessao.getTransaction().commit();
-		} catch (Exception e) {
-			System.out.println(e.getMessage());
-		} finally {
-			sessao.close();
+			horaDate = formatoHora.parse(hora);
+		} catch (ParseException e) {
+			e.printStackTrace();
 		}
-	}*/
+		
+		return horaDate;
+		
+		
+		//String horaString = formatoHora.format(hora);
+		
+		//return horaString;
+		
+		/*
+		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        try
+        {
+            Date date = simpleDateFormat.parse(s);
 
-	/////////////// BUSCA
-	/*public List<Generic> BuscaNomeUsuario(String nome) {
-		Session sessao = null;
-
+            System.out.println("date : "+simpleDateFormat.format(date));
+        }
+        catch (ParseException ex)
+        {
+            System.out.println("Exception "+ex);
+        }
+		
+		
+		Date horaDate = null;
+		
 		try {
-			sessao = getSession().openSession();
-			sessao.beginTransaction();
-
-			String tfBuscar = null;
-			
-			sessao.createSQLQuery(
-					"SELECT u FROM Usuario u WHERE u.nomeUsuario LIKE '%" + tfBuscar + "%' ORDER BY u.nomeUsuario");
-			sessao.getTransaction().commit();
-		} catch (Exception e) {
-			System.out.println(e.getMessage());
-		} finally {
-			sessao.close();
+			horaDate = formatoHora.parse(hora);
+		} catch (ParseException e) {
+			e.printStackTrace();
 		}
-		return usuario;
-	}*/
+		
+		return horaDate;*/
+	}
 
 }

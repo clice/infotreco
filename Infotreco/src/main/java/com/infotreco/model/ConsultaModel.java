@@ -2,6 +2,8 @@ package com.infotreco.model;
 
 import java.util.List;
 import com.infotreco.model.Consulta;
+import com.infotreco.repository.ConsultaDAO;
+
 import javax.swing.table.AbstractTableModel;
 
 public class ConsultaModel extends AbstractTableModel {
@@ -27,19 +29,22 @@ public class ConsultaModel extends AbstractTableModel {
 	@Override
 	public Object getValueAt(int linha, int coluna) {
 		Consulta consulta = consultas.get(linha);
+		
+		ConsultaDAO consultaDAO = new ConsultaDAO();
 
 		switch (coluna) {
 		case 0:
 			return consulta.getIdConsulta();
 
 		case 1:
+			
 			return consulta.getNomePaciente();
 
 		case 2:
 			return consulta.getHorarioConsulta();
 
 		case 3:
-			return consulta.getDataConsulta();
+			return consultaDAO.transformarDataParaString(consulta.getDataConsulta());
 
 		case 4:
 			return consulta.getNomeDentista();
