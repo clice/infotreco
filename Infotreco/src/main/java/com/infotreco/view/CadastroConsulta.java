@@ -199,21 +199,21 @@ public class CadastroConsulta extends JFrame {
 
 		cbProcedimentoConsulta = new JComboBox();
 		cbProcedimentoConsulta.setBounds(312, 136, 425, 22);
-		cbProcedimentoConsulta
-				.setModel(new DefaultComboBoxModel(new String[] { "Selecione o Procedimento", "Limpeza" }));
+		cbProcedimentoConsulta.setModel(new DefaultComboBoxModel(new String[] { "Selecione o Procedimento", "Limpeza",
+				"Restauração", "Canal", "Revisão", "Extração de Dente",
+				"Clareamento Dental", "Aparelho Ortodôntico Fixo  Arcada Superior",
+				"Aparelho Ortodôntico Fixo  Arcada Inferior",
+				"Aparelho Ortodôntico Fixo Parcial - Arcada Inferior",
+				"Aparelho Ortodôntico Fixo Parcial - Arcada Superior", "Aparelho Ortodôntico Funcional",
+				"Consulta de Emergência", "Consulta de Urgência",
+				"Consulta Inicial (Exame Clínico e Plano de Tratamento)" }));
 		panel.add(cbProcedimentoConsulta);
 
 		dtDataConsulta = new JDateChooser();
 		dtDataConsulta.setBounds(118, 72, 112, 22);
 		panel.add(dtDataConsulta);
-		
+
 		tfValorConsulta = new JDecimalFormattedField(JDecimalFormattedField.REAL);
-		/*DecimalFormat decimalFormat = new DecimalFormat("R$ #,##0.00;R$ -#,##0.00");
-		NumberFormatter numberFormatter = new NumberFormatter(decimalFormat);
-		numberFormatter.setFormat(decimalFormat);
-		numberFormatter.setAllowsInvalid(false);
-		DefaultFormatterFactory defaultFormatterFactory = new DefaultFormatterFactory(numberFormatter);
-		tfValorConsulta.setFormatterFactory(defaultFormatterFactory);*/
 		tfValorConsulta.setBounds(10, 138, 98, 20);
 		panel.add(tfValorConsulta);
 
@@ -238,10 +238,10 @@ public class CadastroConsulta extends JFrame {
 							consultaDAO.tranformarStringParaHora((String) cbHorarioConsulta.getSelectedItem()));
 
 					if (consulta.getIdConsulta() == null) {
-						if (consultaDAO.salvar(consulta)) {							
+						if (consultaDAO.salvar(consulta)) {
 							consulta.setIdConsulta(null);
 							dtDataConsulta.setDate(null);
-							tfValorConsulta.thisFocusLost(null);
+							tfValorConsulta.thisFocusGained(null);
 							cbDentistaConsulta.setSelectedIndex(0);
 							cbPacienteConsulta.setSelectedIndex(0);
 							cbParcelaConsulta.setSelectedIndex(0);
@@ -303,5 +303,5 @@ public class CadastroConsulta extends JFrame {
 		cbProcedimentoConsulta.setSelectedItem(consulta.getProcedimentoConsulta());
 		cbFormaPagamentoConsulta.setSelectedItem(consulta.getFormaPagamentoConsulta());
 	}
-	
+
 }

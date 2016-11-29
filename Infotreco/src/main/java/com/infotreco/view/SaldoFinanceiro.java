@@ -10,7 +10,6 @@ import javax.swing.border.EmptyBorder;
 import com.infotreco.model.Consulta;
 import com.infotreco.model.ConsultaModel;
 import com.infotreco.model.SaldoTotalModel;
-import com.infotreco.model.GerarPDF;
 import com.infotreco.model.SaldoReceberModel;
 import com.infotreco.repository.ConsultaDAO;
 import com.infotreco.repository.DAO;
@@ -102,17 +101,6 @@ public class SaldoFinanceiro extends JFrame {
 		btSair.setIcon(new ImageIcon(SaldoFinanceiro.class.getResource("/com/infotreco/img/sair.png")));
 		btSair.setBounds(675, 346, 104, 34);
 		contentPane.add(btSair);
-
-		JButton btGerarPDF = new JButton("Gerar PDF");
-		btGerarPDF.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				GerarPDF geraPDF = new GerarPDF();
-				geraPDF.GeraPDF();
-			}
-		});
-		btGerarPDF.setIcon(new ImageIcon(SaldoFinanceiro.class.getResource("/com/infotreco/img/pdf-logo12.png")));
-		btGerarPDF.setBounds(540, 346, 125, 34);
-		contentPane.add(btGerarPDF);
 
 		tfValorTotal = new JTextField();
 		tfValorTotal.setBounds(80, 315, 109, 20);

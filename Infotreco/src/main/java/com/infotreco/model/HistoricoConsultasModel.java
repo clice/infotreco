@@ -1,0 +1,81 @@
+package com.infotreco.model;
+
+import java.util.List;
+import com.infotreco.model.Consulta;
+import com.infotreco.repository.ConsultaDAO;
+
+import javax.swing.table.AbstractTableModel;
+
+public class HistoricoConsultasModel extends AbstractTableModel {
+
+	public String[] colunas = { "Código", "Horário", "Data", "Dentista", "Valor" };
+
+	public List<Consulta> consultas;
+
+	public HistoricoConsultasModel(List<Consulta> consultas) {
+		this.consultas = consultas;
+	}
+
+	@Override
+	public int getColumnCount() {
+		return colunas.length;
+	}
+
+	@Override
+	public int getRowCount() {
+		return consultas.size();
+	}
+
+	@Override
+	public Object getValueAt(int linha, int coluna) {
+		Consulta consulta = consultas.get(linha);
+		
+		ConsultaDAO consultaDAO = new ConsultaDAO();
+
+		switch (coluna) {
+		case 0:
+			return consulta.getIdConsulta();
+
+		case 1:
+			return consulta.getHorarioConsulta();
+
+		case 2:
+			return consultaDAO.transformarDataParaString(consulta.getDataConsulta());
+
+		case 4:
+			return consulta.getNomeDentista();
+			
+		case 5:
+			return consultaDAO.formatarDoubleParaDinheiro(consulta.getValorConsulta());
+		}
+
+		return null;
+	}
+
+	public Object getValueAt(int linha) {
+		return consultas.get(linha);
+	}
+
+	@Override
+	public String getColumnName(int coluna) {
+		switch (coluna) {
+		case 0:
+			return colunas[0];
+
+		case 1:
+			return colunas[1];
+
+		case 2:
+			return colunas[2];
+
+		case 3:
+			return colunas[3];
+
+		case 4:
+			return colunas[4];
+		}
+
+		return null;
+	}
+
+}

@@ -1,6 +1,5 @@
 package com.infotreco.view;
 
-import java.awt.BorderLayout;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
@@ -9,6 +8,7 @@ import javax.swing.border.EmptyBorder;
 import java.awt.Toolkit;
 import javax.swing.JLabel;
 import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
 import javax.swing.ImageIcon;
 import javax.swing.SwingConstants;
 import javax.swing.JButton;
@@ -17,23 +17,22 @@ import java.awt.event.ActionEvent;
 import javax.swing.border.LineBorder;
 
 import com.infotreco.model.Consulta;
-import com.infotreco.model.ConsultaModel;
+import com.infotreco.model.HistoricoConsultasModel;
+import com.infotreco.model.Paciente;
+import com.infotreco.model.PacienteModel;
 import com.infotreco.repository.ConsultaDAO;
 import com.infotreco.repository.DAO;
+import com.infotreco.repository.PacienteDAO;
 
-import java.awt.Color;
-import javax.swing.JTextField;
 import java.awt.Font;
+import javax.swing.table.DefaultTableModel;
 
 public class PerfilPaciente extends JFrame {
 
-	private JPanel contentPane;
-	private JTable tbHistoricoConsulta;
-	private JTextField tfNomePaciente;
-	private JTextField tfDatanascimentoPaciente;
-	private JTextField textField_2;
-	
+	private Paciente paciente;
 
+	private JPanel contentPane;
+	private JTable tbHistoricoConsultas;
 
 	/**
 	 * Launch the application.
@@ -56,22 +55,38 @@ public class PerfilPaciente extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public PerfilPaciente() {
+	public void initComponents() {
 		setTitle("Perfil do Paciente");
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(PerfilPaciente.class.getResource("/com/infotreco/img/userFormLogin.png")));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 663, 507);
+		setBounds(100, 100, 663, 518);
+
+		//////////////////// PAINEL////////////////////
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
+		
+				//////////////////// TABLE////////////////////		
+				tbHistoricoConsultas = new JTable();
+				tbHistoricoConsultas.setBounds(12, 397, 621, -171);
+				contentPane.add(tbHistoricoConsultas);
+				tbHistoricoConsultas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-		tbHistoricoConsulta = new JTable();
-		tbHistoricoConsulta.setBorder(new LineBorder(new Color(0, 0, 0)));
-		tbHistoricoConsulta.setBounds(10, 217, 627, 188);
-		contentPane.add(tbHistoricoConsulta);
+		//////////////////// LABELS////////////////////
+		JLabel lbHistoricoConsultas = new JLabel("Histórico de consultas:");
+		lbHistoricoConsultas.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lbHistoricoConsultas.setBounds(10, 193, 182, 19);
+		contentPane.add(lbHistoricoConsultas);
 
+		JLabel lbPerfilPaciente = new JLabel("");
+		lbPerfilPaciente.setVerticalAlignment(SwingConstants.TOP);
+		lbPerfilPaciente.setIcon(new ImageIcon(PerfilPaciente.class.getResource("/com/infotreco/img/perfil.png")));
+		lbPerfilPaciente.setBounds(10, 11, 135, 155);
+		contentPane.add(lbPerfilPaciente);
+
+		//////////////////// BOTÕES////////////////////
 		JButton btSair = new JButton("Sair");
 		btSair.setIcon(new ImageIcon(PerfilPaciente.class.getResource("/com/infotreco/img/sair.png")));
 		btSair.addActionListener(new ActionListener() {
@@ -82,37 +97,54 @@ public class PerfilPaciente extends JFrame {
 		btSair.setBounds(517, 424, 121, 37);
 		contentPane.add(btSair);
 
-		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setVerticalAlignment(SwingConstants.TOP);
-		lblNewLabel.setIcon(new ImageIcon(PerfilPaciente.class.getResource("/com/infotreco/img/perfil.png")));
-		lblNewLabel.setBounds(10, 11, 135, 155);
-		contentPane.add(lblNewLabel);
+		preencherTabela();
+	}
 
-		tfNomePaciente = new JTextField();
-		tfNomePaciente.setBounds(155, 11, 483, 28);
-		contentPane.add(tfNomePaciente);
-		tfNomePaciente.setColumns(10);
+	public PerfilPaciente() {
+		initComponents();
+	}
 
-		JLabel lblNewLabel_1 = new JLabel("Histórico de consultas:");
-		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 15));
-		lblNewLabel_1.setBounds(10, 193, 182, 19);
-		contentPane.add(lblNewLabel_1);
+	public PerfilPaciente(Paciente paciente) {
+		initComponents();
 
-		tfDatanascimentoPaciente = new JTextField();
-		tfDatanascimentoPaciente.setBounds(155, 50, 135, 28);
-		contentPane.add(tfDatanascimentoPaciente);
-		tfDatanascimentoPaciente.setColumns(10);
+		PacienteDAO pacienteDAO = new PacienteDAO();
 
-		textField_2 = new JTextField();
-		textField_2.setColumns(10);
-		textField_2.setBounds(300, 50, 135, 28);
-		contentPane.add(textField_2);
+		//////////////////// LABELS////////////////////
+		JLabel lblBairro = new JLabel("Bairro: " + paciente.getBairroPaciente());
+		lblBairro.setBounds(398, 115, 205, 16);
+		contentPane.add(lblBairro);
+
+		JLabel lblCidade = new JLabel("Cidade: " + paciente.getCidadePaciente());
+		lblCidade.setBounds(175, 115, 211, 16);
+		contentPane.add(lblCidade);
+
+		JLabel lblDataDeNascimento = new JLabel(
+				"Data de Nascimento: " + pacienteDAO.transformarDataParaString(paciente.getDataNascimentoPaciente()));
+		lblDataDeNascimento.setBounds(175, 150, 231, 16);
+		contentPane.add(lblDataDeNascimento);
+
+		JLabel lbEnderecoPaciente = new JLabel("Endereço: " + paciente.getEnderecoPaciente());
+		lbEnderecoPaciente.setBounds(175, 57, 443, 16);
+		contentPane.add(lbEnderecoPaciente);
+
+		JLabel lblEstado = new JLabel("Estado: " + paciente.getEstadoPaciente());
+		lblEstado.setBounds(175, 86, 245, 16);
+		contentPane.add(lblEstado);
+
+		JLabel lbNomePaciente = new JLabel("Nome: " + paciente.getNomePaciente());
+		lbNomePaciente.setBounds(175, 28, 443, 16);
+		contentPane.add(lbNomePaciente);
 	}
 
 	//////////////////// CHAMANDO MÉTODO PARA PREENCHER A TABELA
 	private void preencherTabela() {
 		DAO<Consulta> daoC = new ConsultaDAO();
-		ConsultaModel cModel = new ConsultaModel(daoC.listar());
-		tbHistoricoConsulta.setModel(cModel);
+		HistoricoConsultasModel hModel = new HistoricoConsultasModel(daoC.listar());
+		tbHistoricoConsultas.setModel(hModel);
+		
+		/*PacienteModel pModel = new PacienteModel(
+							pacienteDAO.selecionar("nomePaciente", tfBuscar.getText()));
+					tbPacientes.setModel(pModel);*/
 	}
+
 }

@@ -2,6 +2,7 @@ package com.infotreco.repository;
 
 import java.util.Date;
 import java.util.List;
+import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
@@ -118,7 +119,6 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 	public String transformarDataParaString(Date data) {
 		SimpleDateFormat formatoData = new SimpleDateFormat("dd/MM/yyyy");
 		String dataString = formatoData.format(data);
-
 		return dataString;
 	}
 
@@ -136,21 +136,10 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 		return horaDate;
 	}
 
-	//////////////////// TRANSFORMAR VALOR ////////////////////
-	//// CONSEGUI DE UMA FORMA, MAS SALVAVA NO BANCO COMO 0
-	
-	public int transformarStringParaInt(String valorInicial) {
-		
-		/*String valorString = null;
-	
-		int valorConvertido = Integer.parseInt(valorString);
-		
-		return valorConvertido;*/
-		int valorConvertido = 0;
-		
-		String valorString = Integer.toString(valorConvertido);
-		
-		return valorConvertido;
+	//////////////////// TRANSFORMAR HORA ////////////////////
+	public String formatarDoubleParaDinheiro(double valor) {
+		String valorString = String.format("R$ %.2f", valor);
+		return valorString;
 	}
 
 }

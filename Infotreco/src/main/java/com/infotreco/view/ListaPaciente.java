@@ -7,8 +7,10 @@ import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 import java.awt.Toolkit;
 
+import com.infotreco.model.HistoricoConsultasModel;
 import com.infotreco.model.Paciente;
 import com.infotreco.model.PacienteModel;
+import com.infotreco.repository.ConsultaDAO;
 import com.infotreco.repository.DAO;
 import com.infotreco.repository.PacienteDAO;
 import com.infotreco.view.CadastroPaciente;
@@ -71,13 +73,48 @@ public class ListaPaciente extends JFrame {
 
 		//////////////////// BOTÕES ////////////////////
 
-		//////////////////// ALTERAR ////////////////////		
+		/////////////////// PERFIL ////////////////////
+
+		JButton btnVerPerfil = new JButton("Ver Perfil");
+		btnVerPerfil.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				int linhaSelecionada = tbPacientes.getSelectedRow();
+
+				try {
+					if (linhaSelecionada < 0) {
+						JOptionPane.showMessageDialog(rootPane, "Selecione um registro!");
+					} else {
+						PacienteModel pModel = (PacienteModel) tbPacientes.getModel();
+						
+						
+						ConsultaDAO consultaDAO = new ConsultaDAO();
+						String nomePaciente = tbPacientes.getColumnName(1);
+
+						Paciente paciente = (Paciente) pModel.getValueAt(linhaSelecionada);
+						
+						HistoricoConsultasModel hModel = new HistoricoConsultasModel(
+						consultaDAO.selecionar("nomePaciente", nomePaciente));
+
+						PerfilPaciente pp = new PerfilPaciente(paciente);
+						pp.setVisible(true);
+						pp.setLocationRelativeTo(null);
+					}
+				} catch (Exception e) {
+				}
+			}
+		});
+		btnVerPerfil.setIcon(new ImageIcon(ListaPaciente.class.getResource("/com/infotreco/img/user.png")));
+		btnVerPerfil.setFont(new Font("Tahoma", Font.PLAIN, 11));
+		btnVerPerfil.setBounds(10, 495, 147, 33);
+		contentPane.add(btnVerPerfil);
+
+		//////////////////// ALTERAR ////////////////////
 		JButton btAlterarPaciente = new JButton("Alterar Paciente");
 		btAlterarPaciente.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btAlterarPaciente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				int linhaSelecionada = tbPacientes.getSelectedRow();
-				
+
 				if (linhaSelecionada < 0) {
 					JOptionPane.showMessageDialog(rootPane, "Selecione um registo!");
 				} else {
@@ -92,12 +129,11 @@ public class ListaPaciente extends JFrame {
 			}
 		});
 		btAlterarPaciente.setHorizontalAlignment(SwingConstants.LEFT);
-		btAlterarPaciente
-				.setIcon(new ImageIcon(ListaPaciente.class.getResource("/com/infotreco/img/alterar.png")));
+		btAlterarPaciente.setIcon(new ImageIcon(ListaPaciente.class.getResource("/com/infotreco/img/alterar.png")));
 		btAlterarPaciente.setBounds(688, 495, 147, 33);
 		contentPane.add(btAlterarPaciente);
 
-		//////////////////// CADASTRAR ///////////////////		
+		//////////////////// CADASTRAR ///////////////////
 		JButton btCadastrarPaciente = new JButton("Cadastrar Paciente");
 		btCadastrarPaciente.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btCadastrarPaciente.setHorizontalAlignment(SwingConstants.LEFT);
@@ -113,7 +149,7 @@ public class ListaPaciente extends JFrame {
 		btCadastrarPaciente.setBounds(515, 495, 163, 33);
 		contentPane.add(btCadastrarPaciente);
 
-		//////////////////// BUSCAR ////////////////////		
+		//////////////////// BUSCAR ////////////////////
 		JButton btBuscar = new JButton("Buscar");
 		btBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -132,7 +168,7 @@ public class ListaPaciente extends JFrame {
 		btBuscar.setBounds(10, 33, 105, 33);
 		contentPane.add(btBuscar);
 
-		//////////////////// EXCLUIR ////////////////////		
+		//////////////////// EXCLUIR ////////////////////
 		JButton btExcluirPaciente = new JButton("Excluir Paciente");
 		btExcluirPaciente.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btExcluirPaciente.addActionListener(new ActionListener() {
@@ -160,12 +196,11 @@ public class ListaPaciente extends JFrame {
 			}
 		});
 		btExcluirPaciente.setHorizontalAlignment(SwingConstants.LEFT);
-		btExcluirPaciente
-				.setIcon(new ImageIcon(ListaPaciente.class.getResource("/com/infotreco/img/excluir.png")));
+		btExcluirPaciente.setIcon(new ImageIcon(ListaPaciente.class.getResource("/com/infotreco/img/excluir.png")));
 		btExcluirPaciente.setBounds(356, 495, 147, 33);
 		contentPane.add(btExcluirPaciente);
 
-		//////////////////// SAIR ////////////////////		
+		//////////////////// SAIR ////////////////////
 		JButton btSair = new JButton("Sair");
 		btSair.setFont(new Font("Tahoma", Font.PLAIN, 11));
 		btSair.addActionListener(new ActionListener() {
@@ -177,36 +212,28 @@ public class ListaPaciente extends JFrame {
 		btSair.setBounds(845, 495, 147, 33);
 		contentPane.add(btSair);
 
-		//////////////////// LABEL		
+		//////////////////// LABEL
 		JLabel lbListaPacientes = new JLabel("LISTA DE PACIENTES");
 		lbListaPacientes.setForeground(SystemColor.textHighlight);
 		lbListaPacientes.setFont(new Font("Tahoma", Font.BOLD, 16));
 		lbListaPacientes.setBounds(817, 11, 175, 20);
 		contentPane.add(lbListaPacientes);
 
-		//////////////////// TEXT FIELDS		
+		//////////////////// TEXT FIELDS
 		tfBuscar = new JTextField();
 		tfBuscar.setBounds(125, 33, 333, 33);
 		contentPane.add(tfBuscar);
 		tfBuscar.setColumns(10);
 
-		//////////////////// PAINEL		
+		//////////////////// PAINEL
 		JPanel panel = new JPanel();
 		panel.setForeground(SystemColor.textHighlight);
 		panel.setBackground(SystemColor.textHighlight);
 		panel.setBounds(0, 82, 1002, 10);
 		contentPane.add(panel);
 
-		//////////////////// TABELA		
+		//////////////////// TABELA
 		tbPacientes = new JTable();
-		tbPacientes.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent arg0) {
-				PerfilPaciente pp = new PerfilPaciente();
-				pp.setVisible(true);
-				pp.setLocationRelativeTo(null);
-			}
-		});
 		tbPacientes.setBounds(1, 30, 980, 260);
 		contentPane.add(tbPacientes);
 		tbPacientes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -224,5 +251,4 @@ public class ListaPaciente extends JFrame {
 		PacienteModel pModel = new PacienteModel(daoP.listar());
 		tbPacientes.setModel(pModel);
 	}
-
 }

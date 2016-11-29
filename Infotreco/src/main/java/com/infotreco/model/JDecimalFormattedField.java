@@ -30,13 +30,10 @@ public class JDecimalFormattedField extends JTextField {
 	// MENSAGEM DE ERRO EXIBIDA QUANDO O NÚMERO DIGITADO FOR INVÁLIDO
 	public static final String ERRO = "Valor inválido";
 
-	/**
-	 * Cria um novo objeto DecimalFormattedField, com o formato especificado
-	 * 
-	 * @param formato
-	 *            Uma String que será o formato (pattern) do DecimalFormat a ser
-	 *            utilizado
-	 */
+	//////////////////// CONSTRUTORES////////////////////
+	// CRIA UM OBJETO QUE TERÁ O FORMATO DEFINIDO
+	// SETA O VALOR ANTIDO COM O VALOR NOVO
+	// TRANSFORMA DE STRING PARA DOUBLE COM O setValue
 	public JDecimalFormattedField(String formato) {
 		super();
 
@@ -50,7 +47,12 @@ public class JDecimalFormattedField extends JTextField {
 		applyActions();
 	}
 
-	/** Aplica um novo DecimalFormat */
+	//////////////////// MÉTODOS////////////////////
+	//////////////////// GET E SET////////////////////
+	//////////////////// decimalFormat////////////////////
+	// ATRIBUI O FORMATO DEFINIDO
+	// REINICIA AS CONFIGUAÇÕES INICIAIS PARA O FORMATO
+	// RETORNA O valorString PARA O VALOR "0.00"
 	public void setDecimalFormat(DecimalFormat decimalFormat) {
 		this.decimalFormat = decimalFormat;
 		setValue("0.00");
@@ -58,14 +60,45 @@ public class JDecimalFormattedField extends JTextField {
 		setText("0.00");
 	}
 
-	/** Retorna o DecimalFormat sendo usado atualmente */
+	// RETORNA O FORMATO SENDO USADO
 	public DecimalFormat getDecimalFormat() {
 		return decimalFormat;
 	}
 
-	/**
-	 * Cria as ações de focus para setar e verificar os valores digitados
-	 */
+	//////////////////// GET E SET////////////////////
+	//////////////////// valorDouble////////////////////
+	// RECEBE A STRING INSERIDA E A TRANSFORMA EM DOUBLE
+	private void setValue(String value) {
+		try {
+			decimalValue = arredondar(Double.parseDouble(value));
+		} catch (Exception e) {
+			// CASO O VALOR DIGITADO NÃO ESTEJA NO FORMATO DEFINIDO
+			value = valorString;
+		}
+		
+		showValue(value);
+	}
+
+	public void setValue(Object value) {
+		if (value instanceof Double) {
+			double d = (Double) value;
+			this.setText(String.format("%f", d));
+		} else {
+			this.setText(value.toString());
+		}
+	}
+
+	public double getDoubleValue() {
+		return decimalValue;
+	}
+
+	public Object getValue() {
+		return getDoubleValue();
+	}
+
+	//////////////////// OUTROS MÉTODOS////////////////////
+	// CRIA AÇÕES PARA VERIFICAR O VALOR QUE FOI INSERIDO
+	// LIMPAR O CAMPO DE TEXTO
 	private void applyActions() {
 
 		this.addActionListener(new ActionListener() {
@@ -89,8 +122,10 @@ public class JDecimalFormattedField extends JTextField {
 		});
 	}
 
-	/** Verifica se o valor digitado é válido, e insere os novos valores */
-	public void thisFocusLost(FocusEvent evt) {
+	// VARIFICA SE O VALOR É VÁLIDO
+	// SUBSTITUI A VÍRGULA POR PONTO
+	// SETA O valorString PARA O NOVO VALOR
+	public void thisFocusLost(FocusEvent arg0) {
 		String valor = getText().replace(',', '.');
 		if (!valor.equals("") && !valor.trim().isEmpty()) {
 			valorString = valor;
@@ -98,88 +133,42 @@ public class JDecimalFormattedField extends JTextField {
 		setValue(valor);
 	}
 
-	/** Limpa o campo para que seja digitado novo valor */
-	public void thisFocusGained(FocusEvent fe) {
+	// LIMPA O CAMPO PARA QUE SEJA DIGITADO UM NOVO VALOR
+	public void thisFocusGained(FocusEvent arg0) {
 		super.setText("");
 		normalText();
 	}
 
-	/** Seta os valores no campo */
-	private void setValue(String value) {
-		try {
-			decimalValue = arredondar(Double.parseDouble(value));
-		} catch (Exception e) {
-			/**
-			 * Aqui o valor é inválido, então coloca novamente o valor antigo
-			 */
-			value = valorString;
-		}
-		showValue(value);
-	}
-
-	public void setValue(Object value) {
-		if (value instanceof Double) {
-			double d = (Double) value;
-			this.setText(String.format("%f", d));
-		} else {
-			this.setText(value.toString());
-		}
-	}
-
-	/**
-	 * Mostra o valor formatado no padrão do DecimalFormat
-	 * 
-	 * @param s
-	 *            valor informado no campo
-	 */
+	// MOSTRA O VALOR NO FORMATO DEFINIDO
 	public void showValue(String s) {
 		try {
 			super.setText(decimalFormat.format(new java.math.BigDecimal(s)));
 		} catch (Exception e) {
-			/** Valor inválido, exibe mensagem de erro */
+			// CASO O VALOR DIGITADO NÃO ESTEJA NO FORMATO DEFINIDO
 			error();
 			decimalValue = Double.NaN;
 		}
 	}
 
-	/**
-	 * Retorna o valor inserido no campo.
-	 * 
-	 * @return dValue double value
-	 */
-	public double getDoubleValue() {
-		return decimalValue;
-	}
-
-	public Object getValue() {
-		return getDoubleValue();
-	}
-
-	/**
-	 * Mostra o texto ERRO em vermelho.
-	 */
+	// MOSTRA A MENSAGEM DE ERRO
 	private void error() {
 		this.setForeground(Color.red);
 		super.setText(ERRO);
 	}
 
-	/**
-	 * Volta o texto ao formato original
-	 */
+	// VOLTA O TEXTO AO FORMATO ORIGINAL
 	private void normalText() {
 		this.setForeground(null);
 	}
 
+	// SETAR O TEXTO INSERIDO
 	@Override
 	public void setText(String valor) {
 		super.setText(valor);
-		this.thisFocusLost(null);
+		//this.thisFocusLost(null);
 	}
 
-	/**
-	 * Arredondamento para corrigir possíveis diferenças em decimal do valor
-	 * exibido com o valor retornado
-	 */
+	// ARREDONDAR O VALOR PARA EVITAR ERROS
 	public double arredondar(double d) {
 		if (d > 0) {
 			return (Math.ceil((d * 100.0))) / 100.0;
