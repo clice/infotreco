@@ -1,9 +1,8 @@
 package com.infotreco.model;
 
-import javax.persistence.Id;
-
 import java.util.Date;
 
+import javax.persistence.Id;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Temporal;
@@ -24,8 +23,9 @@ public class Usuario {
 	@Column(length = 20)
 	private String cpfUsuario;
 
-	@Column(length = 10)
-	private String dataNascimentoUsuario;
+	@Column(length = 20)
+	@Temporal(TemporalType.DATE)
+	private Date dataNascimentoUsuario;
 
 	@Column(length = 200)
 	private String enderecoUsuario;
@@ -67,7 +67,7 @@ public class Usuario {
 		return idUsuario;
 	}
 
-	public void setIdUsuario(long idUsuario) {
+	public void setIdUsuario(Long idUsuario) {
 		this.idUsuario = idUsuario;
 	}
 
@@ -87,11 +87,11 @@ public class Usuario {
 		this.cpfUsuario = cpfUsuario;
 	}
 
-	public String getDataNascimentoUsuario() {
+	public Date getDataNascimentoUsuario() {
 		return dataNascimentoUsuario;
 	}
 
-	public void setDataNascimentoUsuario(String dataNascimentoUsuario) {
+	public void setDataNascimentoUsuario(Date dataNascimentoUsuario) {
 		this.dataNascimentoUsuario = dataNascimentoUsuario;
 	}
 

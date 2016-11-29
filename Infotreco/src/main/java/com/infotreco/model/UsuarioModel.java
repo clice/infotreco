@@ -2,6 +2,8 @@ package com.infotreco.model;
 
 import java.util.List;
 import com.infotreco.model.Usuario;
+import com.infotreco.repository.UsuarioDAO;
+
 import javax.swing.table.AbstractTableModel;
 
 public class UsuarioModel extends AbstractTableModel {
@@ -27,6 +29,8 @@ public class UsuarioModel extends AbstractTableModel {
 	@Override
 	public Object getValueAt(int linha, int coluna) {
 		Usuario usuario = usuarios.get(linha);
+		
+		UsuarioDAO usuarioDAO = new UsuarioDAO();
 
 		switch (coluna) {
 		case 0:
@@ -42,7 +46,7 @@ public class UsuarioModel extends AbstractTableModel {
 			return usuario.getEnderecoUsuario();
 			
 		case 4:
-			return usuario.getDataNascimentoUsuario();
+			return usuarioDAO.transformarDataParaString(usuario.getDataNascimentoUsuario());
 			
 		case 5:
 			return usuario.getCPFUsuario();

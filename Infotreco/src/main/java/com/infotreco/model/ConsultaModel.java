@@ -8,7 +8,7 @@ import javax.swing.table.AbstractTableModel;
 
 public class ConsultaModel extends AbstractTableModel {
 
-	public String[] colunas = { "Código", "Paciente", "Hora", "Data", "Dentista", "Procedimento", "Valor" };
+	public String[] colunas = { "Código", "Paciente", "Horário", "Data", "Dentista", "Procedimento", "Valor" };
 
 	public List<Consulta> consultas;
 
@@ -37,7 +37,6 @@ public class ConsultaModel extends AbstractTableModel {
 			return consulta.getIdConsulta();
 
 		case 1:
-			
 			return consulta.getNomePaciente();
 
 		case 2:

@@ -231,4 +231,5 @@ public class ListaConsulta extends JFrame {
 		ConsultaModel cModel = new ConsultaModel(daoC.listar());
 		tbConsultas.setModel(cModel);
 	}
+	
 }

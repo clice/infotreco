@@ -1,5 +1,6 @@
 package com.infotreco.model;
 
+import java.text.NumberFormat;
 import java.util.Date;
 
 import javax.persistence.Id;
@@ -19,10 +20,10 @@ public class Consulta {
 
 	@Column(length = 20)
 	@Temporal(TemporalType.DATE)
-	private Date dataConsulta;
-
+	private Date dataConsulta;	
+	
 	@Column(length = 10)
-	private String valorConsulta;
+	private double valorConsulta;
 	
 	@Column(length = 20)
 	@Temporal(TemporalType.TIME)
@@ -41,7 +42,7 @@ public class Consulta {
 	private String formaPagamentoConsulta;
 	
 	@Column(length = 20)
-	private String statusPagamentoConsulta;
+	private boolean statusPagamentoConsulta;
 	
 	@Column(length = 20)
 	private String parcelaPagamentoConsulta;
@@ -69,11 +70,11 @@ public class Consulta {
 		this.dataConsulta = dataNascimentoPaciente;
 	}
 	
-	public String getValorConsulta() {
+	public double getValorConsulta() {
 		return valorConsulta;
 	}
 
-	public void setValorConsulta(String valorConsulta) {
+	public void setValorConsulta(double valorConsulta) {
 		this.valorConsulta = valorConsulta;
 	}
 
@@ -117,11 +118,11 @@ public class Consulta {
 		this.formaPagamentoConsulta = formaPagamentoConsulta;
 	}
 
-	public String getStatusPagamentoConsulta() {
+	public boolean getStatusPagamentoConsulta() {
 		return statusPagamentoConsulta;
 	}
 
-	public void setStatusPagamentoConsulta(String statusPagamentoConsulta) {
+	public void setStatusPagamentoConsulta(boolean statusPagamentoConsulta) {
 		this.statusPagamentoConsulta = statusPagamentoConsulta;
 	}
 

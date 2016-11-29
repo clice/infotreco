@@ -178,7 +178,7 @@ public class ListaDentista extends JFrame {
 		JLabel lbListaDentistas = new JLabel("LISTA DE DENTISTAS");
 		lbListaDentistas.setForeground(SystemColor.textHighlight);
 		lbListaDentistas.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lbListaDentistas.setBounds(805, 11, 187, 20);
+		lbListaDentistas.setBounds(802, 11, 190, 20);
 		contentPane.add(lbListaDentistas);
 
 		//////////////////// TEXT FIELDS	

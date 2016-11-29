@@ -118,55 +118,39 @@ public abstract class GenericDAO<Generic> implements DAO<Generic> {
 	public String transformarDataParaString(Date data) {
 		SimpleDateFormat formatoData = new SimpleDateFormat("dd/MM/yyyy");
 		String dataString = formatoData.format(data);
-		
-		//Date novaData = new Date();
-		
-		//Date todayWithZeroTime = formatoData.parse(formatoData.format(novaData));
 
 		return dataString;
 	}
 
-	//////////////////// TRANSFORMAR HORA////////////////////
+	//////////////////// TRANSFORMAR HORA ////////////////////
 	public Date tranformarStringParaHora(String hora) {
 		SimpleDateFormat formatoHora = new SimpleDateFormat("HH:mm");
 		Date horaDate = new Date();
-		
-		try {
-			horaDate = formatoHora.parse(hora);
-		} catch (ParseException e) {
-			e.printStackTrace();
-		}
-		
-		return horaDate;
-		
-		
-		//String horaString = formatoHora.format(hora);
-		
-		//return horaString;
-		
-		/*
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm");
-        try
-        {
-            Date date = simpleDateFormat.parse(s);
 
-            System.out.println("date : "+simpleDateFormat.format(date));
-        }
-        catch (ParseException ex)
-        {
-            System.out.println("Exception "+ex);
-        }
-		
-		
-		Date horaDate = null;
-		
 		try {
 			horaDate = formatoHora.parse(hora);
 		} catch (ParseException e) {
 			e.printStackTrace();
 		}
+
+		return horaDate;
+	}
+
+	//////////////////// TRANSFORMAR VALOR ////////////////////
+	//// CONSEGUI DE UMA FORMA, MAS SALVAVA NO BANCO COMO 0
+	
+	public int transformarStringParaInt(String valorInicial) {
 		
-		return horaDate;*/
+		/*String valorString = null;
+	
+		int valorConvertido = Integer.parseInt(valorString);
+		
+		return valorConvertido;*/
+		int valorConvertido = 0;
+		
+		String valorString = Integer.toString(valorConvertido);
+		
+		return valorConvertido;
 	}
 
 }

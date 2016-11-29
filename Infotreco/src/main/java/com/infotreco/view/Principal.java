@@ -89,6 +89,7 @@ public class Principal extends JFrame {
 				CadastroPaciente cadastroPaciente = new CadastroPaciente();
 				cadastroPaciente.setLocationRelativeTo(null);
 				cadastroPaciente.setVisible(true);
+				cadastroPaciente.setResizable(false);
 			}
 		});
 		mntmCadastrarPaciente.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/paciente12.png")));
@@ -100,6 +101,7 @@ public class Principal extends JFrame {
 				CadastroUsuario cadastroUsuario = new CadastroUsuario();
 				cadastroUsuario.setLocationRelativeTo(null);
 				cadastroUsuario.setVisible(true);
+				cadastroUsuario.setResizable(false);
 			}
 		});
 		mntmCadastrarUsuario.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/user12.png")));
@@ -115,6 +117,7 @@ public class Principal extends JFrame {
 				ListaConsulta listaConsulta = new ListaConsulta();
 				listaConsulta.setLocationRelativeTo(null);
 				listaConsulta.setVisible(true);
+				listaConsulta.setResizable(false);
 			}
 		});
 		mntmConsultas.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/consulta12.png")));
@@ -126,6 +129,7 @@ public class Principal extends JFrame {
 				ListaDentista listaDentista = new ListaDentista();
 				listaDentista.setLocationRelativeTo(null);
 				listaDentista.setVisible(true);
+				listaDentista.setResizable(false);
 			}
 		});
 		mntmDentistas.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/dentista12.png")));
@@ -137,6 +141,7 @@ public class Principal extends JFrame {
 				ListaPaciente listaPacientes = new ListaPaciente();
 				listaPacientes.setLocationRelativeTo(null);
 				listaPacientes.setVisible(true);
+				listaPacientes.setResizable(false);
 			}
 		});
 		mntmPacientes.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/paciente12.png")));
@@ -148,6 +153,7 @@ public class Principal extends JFrame {
 				ListaUsuario listaUsuarios = new ListaUsuario();
 				listaUsuarios.setLocationRelativeTo(null);
 				listaUsuarios.setVisible(true);
+				listaUsuarios.setResizable(false);
 			}
 		});
 		mntmUsuarios.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/user12.png")));
@@ -158,11 +164,12 @@ public class Principal extends JFrame {
 		menuBar.add(mnFinanceiro);
 		
 		JMenuItem mntmSaldo = new JMenuItem("Saldo");
-		mntmCadastrarConsulta.addActionListener(new ActionListener() {
+		mntmSaldo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				SaldoFinanceiro saldoFinanceiro = new SaldoFinanceiro();
 				saldoFinanceiro.setLocationRelativeTo(null);
 				saldoFinanceiro.setVisible(true);
+				saldoFinanceiro.setResizable(false);
 			}
 		});
 		mntmSaldo.setIcon(new ImageIcon(Principal.class.getResource("/com/infotreco/img/financeiro12.png")));

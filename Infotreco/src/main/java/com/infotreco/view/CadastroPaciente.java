@@ -9,6 +9,7 @@ import javax.swing.border.EmptyBorder;
 
 import com.infotreco.model.Paciente;
 import com.infotreco.repository.PacienteDAO;
+import com.toedter.calendar.JDateChooser;
 
 import javax.swing.JTextField;
 import javax.swing.JLabel;
@@ -38,6 +39,7 @@ public class CadastroPaciente extends JDialog {
 	private JTextField tfCpfPaciente;
 	private JComboBox<String> cbEstadoPaciente;
 	private JComboBox<String> cbSexoPaciente;
+	private JDateChooser dtDataNascimentoPaciente;
 
 	/**
 	 * Launch the application.
@@ -64,7 +66,7 @@ public class CadastroPaciente extends JDialog {
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(CadastroPaciente.class.getResource("/com/infotreco/img/paciente12.png")));
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 823, 332);
+		setBounds(100, 100, 829, 352);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -79,7 +81,7 @@ public class CadastroPaciente extends JDialog {
 
 		//////////////////// LABELS ///////////
 		JLabel lblBairro = new JLabel("Bairro: *");
-		lblBairro.setBounds(504, 120, 46, 14);
+		lblBairro.setBounds(529, 120, 46, 14);
 		panel.add(lblBairro);
 
 		JLabel lblCep = new JLabel("CEP: *");
@@ -119,10 +121,24 @@ public class CadastroPaciente extends JDialog {
 		panel.add(lblTelefone);
 
 		//////////////////// TEXT FIELDS, COMBO BOXES, ETC
+		cbEstadoPaciente = new JComboBox();
+		cbEstadoPaciente.setBounds(168, 134, 135, 20);
+		cbEstadoPaciente.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Acre (AC)", "Alagoas (AL)",
+				"Amapá (AP)", "Amazonas (AM)", "Bahia (BA)", "Ceará (CE)", "Distrito Federal (DF)",
+				"Espírito Santo (ES)", "Goiás (GO)", "Maranhão (MA)", "Mato Grosso (MT)", "Mato Grosso do Sul (MS)",
+				"Minas Gerais (MG)", "Pará (PA) ", "Paraíba (PB)", "Paraná (PR)", "Pernambuco (PE)", "Piauí (PI)",
+				"Rio de Janeiro (RJ)", "Rio Grande do Norte (RN)", "Rio Grande do Sul (RS)", "Rondônia (RO)",
+				"Roraima (RR)", "Santa Catarina (SC)", "São Paulo (SP)", "Sergipe (SE)", "Tocantins (TO)" }));
+		panel.add(cbEstadoPaciente);
+		
+		dtDataNascimentoPaciente = new JDateChooser();
+		dtDataNascimentoPaciente.setBounds(648, 89, 135, 20);
+		panel.add(dtDataNascimentoPaciente);
+		
 		tfBairroPaciente = new JTextField();
-		tfBairroPaciente.setBounds(504, 134, 160, 20);
-		panel.add(tfBairroPaciente);
 		tfBairroPaciente.setColumns(10);
+		tfBairroPaciente.setBounds(529, 134, 160, 20);
+		panel.add(tfBairroPaciente);
 
 		tfCepPaciente = new JFormattedTextField();
 		try {
@@ -152,29 +168,10 @@ public class CadastroPaciente extends JDialog {
 		panel.add(tfEnderecoPaciente);
 		tfEnderecoPaciente.setColumns(10);
 
-		cbEstadoPaciente = new JComboBox();
-		cbEstadoPaciente.setBounds(168, 134, 135, 20);
-		panel.add(cbEstadoPaciente);
-		cbEstadoPaciente.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Acre (AC)", "Alagoas (AL)",
-				"Amapá (AP)", "Amazonas (AM)", "Bahia (BA)", "Ceará (CE)", "Distrito Federal (DF)",
-				"Espírito Santo (ES)", "Goiás (GO)", "Maranhão (MA)", "Mato Grosso (MT)", "Mato Grosso do Sul (MS)",
-				"Minas Gerais (MG)", "Pará (PA) ", "Paraíba (PB)", "Paraná (PR)", "Pernambuco (PE)", "Piauí (PI)",
-				"Rio de Janeiro (RJ)", "Rio Grande do Norte (RN)", "Rio Grande do Sul (RS)", "Rondônia (RO)",
-				"Roraima (RR)", "Santa Catarina (SC)", "São Paulo (SP)", "Sergipe (SE)", "Tocantins (TO)" }));
-
 		tfNomePaciente = new JTextField();
 		tfNomePaciente.setBounds(10, 33, 773, 20);
 		panel.add(tfNomePaciente);
 		tfNomePaciente.setColumns(10);
-
-		tfDataDeNascimento = new JTextField();
-		try {
-			javax.swing.text.MaskFormatter tf_dataNascimentoPaciente = new javax.swing.text.MaskFormatter("##/##/####");
-			tfDataDeNascimento = new javax.swing.JFormattedTextField(tf_dataNascimentoPaciente);
-		} catch (Exception e) {
-		}
-		tfDataDeNascimento.setBounds(648, 89, 135, 20);
-		panel.add(tfDataDeNascimento);
 
 		cbSexoPaciente = new JComboBox();
 		cbSexoPaciente.setBounds(330, 190, 165, 20);
@@ -192,16 +189,6 @@ public class CadastroPaciente extends JDialog {
 		panel.add(tfTelefonePaciente);
 
 		//////////////////// BOTÕES ////////////
-		JButton btSair = new JButton("Sair");
-		btSair.setIcon(new ImageIcon(CadastroPaciente.class.getResource("/com/infotreco/img/sair.png")));
-		btSair.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				dispose();
-			}
-		});
-		btSair.setBounds(459, 251, 145, 33);
-		contentPane.add(btSair);
-
 		JButton btSalvar = new JButton("Salvar");
 		btSalvar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -211,7 +198,7 @@ public class CadastroPaciente extends JDialog {
 					paciente.setCEPPaciente(tfCepPaciente.getText());
 					paciente.setCidadePaciente(tfCidadePaciente.getText());
 					paciente.setCPFPaciente(tfCpfPaciente.getText());
-					paciente.setDataNascimentoPaciente(tfDataDeNascimento.getText());
+					paciente.setDataNascimentoPaciente(dtDataNascimentoPaciente.getDate());
 					paciente.setEnderecoPaciente(tfEnderecoPaciente.getText());
 					paciente.setEstadoPaciente((String) cbEstadoPaciente.getSelectedItem());
 					paciente.setSexoPaciente((String) cbSexoPaciente.getSelectedItem());
@@ -227,11 +214,11 @@ public class CadastroPaciente extends JDialog {
 							tfCepPaciente.setText(null);
 							tfCidadePaciente.setText(null);
 							tfCpfPaciente.setText(null);
-							tfDataDeNascimento.setText(null);
 							tfEnderecoPaciente.setText(null);
 							tfTelefonePaciente.setText(null);
 							cbEstadoPaciente.setSelectedIndex(0);
 							cbSexoPaciente.setSelectedIndex(0);
+							dtDataNascimentoPaciente.setDate(null);
 
 							JOptionPane.showMessageDialog(null, "Paciente salvo com sucesso!", "Sucesso",
 									JOptionPane.INFORMATION_MESSAGE);
@@ -257,8 +244,18 @@ public class CadastroPaciente extends JDialog {
 
 		});
 		btSalvar.setIcon(new ImageIcon(CadastroPaciente.class.getResource("/com/infotreco/img/salvar.png")));
-		btSalvar.setBounds(224, 251, 145, 33);
+		btSalvar.setBounds(195, 270, 145, 33);
 		contentPane.add(btSalvar);
+
+		JButton btSair = new JButton("Sair");
+		btSair.setIcon(new ImageIcon(CadastroPaciente.class.getResource("/com/infotreco/img/sair.png")));
+		btSair.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				dispose();
+			}
+		});
+		btSair.setBounds(436, 270, 145, 33);
+		contentPane.add(btSair);
 	}
 
 	public CadastroPaciente() {
@@ -278,10 +275,10 @@ public class CadastroPaciente extends JDialog {
 		tfCepPaciente.setText(paciente.getCEPPaciente());
 		tfCidadePaciente.setText(paciente.getCidadePaciente());
 		tfCpfPaciente.setText(paciente.getCPFPaciente());
-		tfDataDeNascimento.setText(paciente.getDataNascimentoPaciente());
 		tfEnderecoPaciente.setText(paciente.getEnderecoPaciente());
 		tfNomePaciente.setText(paciente.getNomePaciente());
 		tfTelefonePaciente.setText(paciente.getTelPaciente());
+		dtDataNascimentoPaciente.setDate(paciente.getDataNascimentoPaciente());
 		cbEstadoPaciente.setSelectedItem(paciente.getEstadoPaciente());
 		cbSexoPaciente.setSelectedItem(paciente.getSexoPaciente());
 	}

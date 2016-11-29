@@ -20,6 +20,7 @@ import java.awt.event.ActionEvent;
 import com.infotreco.model.Usuario;
 import com.infotreco.repository.DAO;
 import com.infotreco.repository.UsuarioDAO;
+import com.toedter.calendar.JDateChooser;
 
 import javax.swing.JPasswordField;
 import javax.swing.JFormattedTextField;
@@ -35,7 +36,6 @@ public class CadastroUsuario extends JDialog {
 	private JTextField tfCEPUsuario;
 	private JTextField tfCidadeUsuario;
 	private JTextField tfCPFUsuario;
-	private JTextField tfDataNascimentoUsuario;
 	private JTextField tfEnderecoUsuario;
 	private JTextField tfNomeUsuario;
 	private JTextField tfLoginUsuario;
@@ -44,6 +44,7 @@ public class CadastroUsuario extends JDialog {
 	private JComboBox<String> cbSexoUsuario;
 	private JPasswordField pfSenhaUsuario;
 	private JPasswordField pfConfirmaSenhaUsuario;
+	private JDateChooser dtDataNascimentoUsuario;
 
 	/**
 	 * Launch the application.
@@ -133,6 +134,27 @@ public class CadastroUsuario extends JDialog {
 		Panel1.add(lbTelUsuario);
 
 		//////////////////// TEXT FIELDS, COMBO BOXES, ETC////////////////////
+		cbEstadoUsuario = new JComboBox();
+		cbEstadoUsuario.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Acre (AC)", "Alagoas (AL)",
+				"Amapá (AP)", "Amazonas (AM)", "Bahia (BA)", "Ceará (CE)", "Distrito Federal (DF)",
+				"Espírito Santo (ES)", "Goiás (GO)", "Maranhão (MA)", "Mato Grosso (MT)", "Mato Grosso do Sul (MS)",
+				"Minas Gerais (MG)", "Pará (PA) ", "Paraíba (PB)", "Paraná (PR)", "Pernambuco (PE)", "Piauí (PI)",
+				"Rio de Janeiro (RJ)", "Rio Grande do Norte (RN)", "Rio Grande do Sul (RS)", "Rondônia (RO)",
+				"Roraima (RR)", "Santa Catarina (SC)", "São Paulo (SP)", "Sergipe (SE)", "Tocantins (TO)" }));
+		cbEstadoUsuario.setBounds(186, 125, 135, 22);
+		Panel1.add(cbEstadoUsuario);
+
+		cbSexoUsuario = new JComboBox();
+		cbSexoUsuario
+				.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Feminino", "Masculino", "Outros" }));
+		cbSexoUsuario.setToolTipText("");
+		cbSexoUsuario.setBounds(370, 183, 134, 20);
+		Panel1.add(cbSexoUsuario);
+
+		dtDataNascimentoUsuario = new JDateChooser();
+		dtDataNascimentoUsuario.setBounds(548, 71, 134, 22);
+		Panel1.add(dtDataNascimentoUsuario);
+
 		tfBairroUsuario = new JTextField();
 		tfBairroUsuario.setColumns(10);
 		tfBairroUsuario.setBounds(548, 126, 134, 20);
@@ -161,41 +183,15 @@ public class CadastroUsuario extends JDialog {
 		tfCPFUsuario.setBounds(186, 182, 134, 22);
 		Panel1.add(tfCPFUsuario);
 
-		tfDataNascimentoUsuario = new JFormattedTextField();
-		try {
-			javax.swing.text.MaskFormatter tf_dataNascimentoUsuario = new javax.swing.text.MaskFormatter("##/##/####");
-			tfDataNascimentoUsuario = new javax.swing.JFormattedTextField(tf_dataNascimentoUsuario);
-		} catch (Exception e) {
-		}
-		tfDataNascimentoUsuario.setBounds(548, 71, 134, 22);
-		Panel1.add(tfDataNascimentoUsuario);
-
 		tfEnderecoUsuario = new JTextField();
 		tfEnderecoUsuario.setColumns(10);
 		tfEnderecoUsuario.setBounds(10, 72, 494, 20);
 		Panel1.add(tfEnderecoUsuario);
 
-		cbEstadoUsuario = new JComboBox();
-		cbEstadoUsuario.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Acre (AC)", "Alagoas (AL)",
-				"Amapá (AP)", "Amazonas (AM)", "Bahia (BA)", "Ceará (CE)", "Distrito Federal (DF)",
-				"Espírito Santo (ES)", "Goiás (GO)", "Maranhão (MA)", "Mato Grosso (MT)", "Mato Grosso do Sul (MS)",
-				"Minas Gerais (MG)", "Pará (PA) ", "Paraíba (PB)", "Paraná (PR)", "Pernambuco (PE)", "Piauí (PI)",
-				"Rio de Janeiro (RJ)", "Rio Grande do Norte (RN)", "Rio Grande do Sul (RS)", "Rondônia (RO)",
-				"Roraima (RR)", "Santa Catarina (SC)", "São Paulo (SP)", "Sergipe (SE)", "Tocantins (TO)" }));
-		cbEstadoUsuario.setBounds(186, 125, 135, 22);
-		Panel1.add(cbEstadoUsuario);
-
 		tfNomeUsuario = new JTextField();
 		tfNomeUsuario.setColumns(10);
 		tfNomeUsuario.setBounds(10, 23, 672, 20);
 		Panel1.add(tfNomeUsuario);
-
-		cbSexoUsuario = new JComboBox();
-		cbSexoUsuario
-				.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Feminino", "Masculino", "Outros" }));
-		cbSexoUsuario.setToolTipText("");
-		cbSexoUsuario.setBounds(370, 183, 134, 20);
-		Panel1.add(cbSexoUsuario);
 
 		tfTelUsuario = new JFormattedTextField();
 		try {
@@ -225,6 +221,7 @@ public class CadastroUsuario extends JDialog {
 		lbSenhaUsuario.setBounds(240, 11, 55, 14);
 		Panel2.add(lbSenhaUsuario);
 
+		//////////////////// TEXT FIELDS E PASSWORDS////////////////////
 		tfLoginUsuario = new JTextField();
 		tfLoginUsuario.setColumns(10);
 		tfLoginUsuario.setBounds(10, 27, 211, 20);
@@ -246,7 +243,7 @@ public class CadastroUsuario extends JDialog {
 				if (!tfNomeUsuario.getText().isEmpty()) {
 					usuario.setNomeUsuario(tfNomeUsuario.getText());
 					usuario.setCPFUsuario(tfCPFUsuario.getText().toString());
-					usuario.setDataNascimentoUsuario(tfDataNascimentoUsuario.getText().toString());
+					usuario.setDataNascimentoUsuario(dtDataNascimentoUsuario.getDate());
 					usuario.setEnderecoUsuario(tfEnderecoUsuario.getText());
 					usuario.setEstadoUsuario((String) cbEstadoUsuario.getSelectedItem());
 					usuario.setTelUsuario(tfTelUsuario.getText().toString());
@@ -263,19 +260,20 @@ public class CadastroUsuario extends JDialog {
 					if (usuario.getIdUsuario() == null) {
 						if (pfSenhaUsuario.getText().equals(pfConfirmaSenhaUsuario.getText())) {
 							if (usuarioDAO.salvar(usuario)) {
+								usuario.setIdUsuario(null);
 								tfNomeUsuario.setText(null);
 								tfCPFUsuario.setText(null);
-								tfDataNascimentoUsuario.setText(null);
 								tfEnderecoUsuario.setText(null);
-								cbEstadoUsuario.setSelectedItem(0);
 								tfTelUsuario.setText(null);
 								tfCidadeUsuario.setText(null);
 								tfBairroUsuario.setText(null);
 								tfCEPUsuario.setText(null);
-								cbSexoUsuario.setSelectedItem(0);
 								tfLoginUsuario.setText(null);
 								pfSenhaUsuario.setText(null);
 								pfConfirmaSenhaUsuario.setText(null);
+								cbEstadoUsuario.setSelectedItem(0);
+								cbSexoUsuario.setSelectedItem(0);
+								dtDataNascimentoUsuario.setDate(null);
 
 								JOptionPane.showMessageDialog(null, "Usuário salvo com sucesso!", "Sucesso",
 										JOptionPane.INFORMATION_MESSAGE);
@@ -297,8 +295,9 @@ public class CadastroUsuario extends JDialog {
 										JOptionPane.ERROR_MESSAGE);
 							}
 						} else {
-							JOptionPane.showMessageDialog(null, "Falha ao alterar os dados do usuário! Senhas diferentes!",
-									"Falha", JOptionPane.ERROR_MESSAGE);
+							JOptionPane.showMessageDialog(null,
+									"Falha ao alterar os dados do usuário! Senhas diferentes!", "Falha",
+									JOptionPane.ERROR_MESSAGE);
 						}
 					}
 				} else {
@@ -317,7 +316,6 @@ public class CadastroUsuario extends JDialog {
 			}
 		});
 		btnSair.setIcon(new ImageIcon(CadastroUsuario.class.getResource("/com/infotreco/img/sair.png")));
-
 		btnSair.setBounds(445, 332, 114, 37);
 		MainPanel.add(btnSair);
 
@@ -341,13 +339,13 @@ public class CadastroUsuario extends JDialog {
 		tfCEPUsuario.setText(usuario.getCEPUsuario());
 		tfCidadeUsuario.setText(usuario.getCidadeUsuario());
 		tfCPFUsuario.setText(usuario.getCPFUsuario());
-		tfDataNascimentoUsuario.setText(usuario.getDataNascimentoUsuario());
 		tfEnderecoUsuario.setText(usuario.getEnderecoUsuario());
 		tfLoginUsuario.setText(usuario.getLoginUsuario());
 		tfNomeUsuario.setText(usuario.getNomeUsuario());
 		tfTelUsuario.setText(usuario.getTelUsuario());
 		cbEstadoUsuario.setSelectedItem(usuario.getEstadoUsuario());
 		cbSexoUsuario.setSelectedItem(usuario.getSexoUsuario());
+		dtDataNascimentoUsuario.setDate(usuario.getDataNascimentoUsuario());
 		pfSenhaUsuario.setText(usuario.getSenhaUsuario());
 		pfConfirmaSenhaUsuario.setText(usuario.getConfirmaSenha());
 	}

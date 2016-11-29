@@ -24,6 +24,7 @@ import java.awt.event.ActionEvent;
 
 import java.awt.Color;
 import java.awt.Font;
+import com.toedter.calendar.JDateChooser;
 
 public class CadastroDentista extends JDialog {
 
@@ -34,7 +35,6 @@ public class CadastroDentista extends JDialog {
 	private JTextField tfEnderecoDentista;
 	private JTextField tfCepDentista;
 	private JTextField tfCidadeDentista;
-	private JTextField tfDataNascimentoDentista;
 	private JTextField tfBairroDentista;
 	private JTextField tfTelefoneDentista;
 	private JTextField tfCpfDentista;
@@ -45,6 +45,7 @@ public class CadastroDentista extends JDialog {
 	private JComboBox<String> cbEstadoCRODentista;
 	private JComboBox<String> cbEstadoCivilDentista;
 	private JComboBox<String> cbSexoDentista;
+	private JDateChooser dtDataNascimentoDentista;
 
 	/**
 	 * Launch the application.
@@ -71,7 +72,7 @@ public class CadastroDentista extends JDialog {
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(CadastroDentista.class.getResource("/com/infotreco/img/cadastrarnovo.png")));
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 753, 385);
+		setBounds(100, 100, 753, 392);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		contentPane.setLayout(null);
@@ -86,7 +87,7 @@ public class CadastroDentista extends JDialog {
 
 		//////////////////// LABELS
 		JLabel lbCategoriaDentista = new JLabel("Categoria: *");
-		lbCategoriaDentista.setBounds(305, 118, 79, 14);
+		lbCategoriaDentista.setBounds(284, 118, 79, 14);
 		dadosPessoais.add(lbCategoriaDentista);
 
 		JLabel lblCpf = new JLabel("CPF: *");
@@ -127,6 +128,39 @@ public class CadastroDentista extends JDialog {
 		dadosPessoais.add(lblSexo);
 
 		//////////////////// TEXT FIELDS, COMBO BOXES, ETC
+		cbCategoriaDentista = new JComboBox();
+		cbCategoriaDentista.setModel(new DefaultComboBoxModel(
+				new String[] { "Selecione", "Auxiliar de Prótese Dentária", "Auxiliar de Saúde Bucal",
+						"Cirurgião-Dentista", "Técnico em Prótese Dentária", "Técnico em Saúde Bucal" }));
+		cbCategoriaDentista.setBounds(284, 135, 202, 22);
+		dadosPessoais.add(cbCategoriaDentista);
+
+		cbEstadoCivilDentista = new JComboBox();
+		cbEstadoCivilDentista
+				.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Casado", "Solteiro", "Outros" }));
+		cbEstadoCivilDentista.setBounds(284, 87, 124, 20);
+		dadosPessoais.add(cbEstadoCivilDentista);
+
+		cbEstadoCRODentista = new JComboBox();
+		cbEstadoCRODentista.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Acre (AC)", "Alagoas (AL)",
+				"Amapá (AP)", "Amazonas (AM)", "Bahia (BA)", "Ceará (CE)", "Distrito Federal (DF)",
+				"Espírito Santo (ES)", "Goiás (GO)", "Maranhão (MA)", "Mato Grosso (MT)", "Mato Grosso do Sul (MS)",
+				"Minas Gerais (MG)", "Pará (PA)", "Paraíba (PB)", "Paraná (PR)", "Pernambuco (PE)", "Piauí (PI)",
+				"Rio de Janeiro (RJ)", "Rio Grande do Norte (RN)", "Rio Grande do Sul (RS)", "Rondônia (RO)",
+				"Roraima (RR)", "Santa Catarina (SC)", "São Paulo (SP)", "Sergipe (SE)", "Tocantins (TO)" }));
+		cbEstadoCRODentista.setBounds(129, 136, 142, 20);
+		dadosPessoais.add(cbEstadoCRODentista);
+
+		cbSexoDentista = new JComboBox();
+		cbSexoDentista
+				.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Masculino", "Feminino", "Outros" }));
+		cbSexoDentista.setBounds(129, 87, 142, 20);
+		dadosPessoais.add(cbSexoDentista);
+
+		dtDataNascimentoDentista = new JDateChooser();
+		dtDataNascimentoDentista.setBounds(577, 38, 124, 22);
+		dadosPessoais.add(dtDataNascimentoDentista);
+		
 		tfCpfDentista = new JTextField();
 		try {
 			javax.swing.text.MaskFormatter tf_CpfDentista = new javax.swing.text.MaskFormatter("###.###.###-##");
@@ -136,58 +170,20 @@ public class CadastroDentista extends JDialog {
 		tfCpfDentista.setBounds(10, 87, 109, 20);
 		dadosPessoais.add(tfCpfDentista);
 
-		cbCategoriaDentista = new JComboBox();
-		cbCategoriaDentista.setModel(new DefaultComboBoxModel(
-				new String[] { "Selecione", "Auxiliar de Prótese Dentária", "Auxiliar de Saúde Bucal",
-						"Cirurgião-Dentista", "Técnico em Prótese Dentária", "Técnico em Saúde Bucal" }));
-		cbCategoriaDentista.setBounds(305, 135, 196, 22);
-		dadosPessoais.add(cbCategoriaDentista);
-
 		tfCRODentista = new JTextField();
 		tfCRODentista.setBounds(10, 136, 109, 20);
 		tfCRODentista.setColumns(10);
 		dadosPessoais.add(tfCRODentista);
-
-		tfDataNascimentoDentista = new JTextField();
-		try {
-			javax.swing.text.MaskFormatter tf_DataNascimentoDentista = new javax.swing.text.MaskFormatter("##/##/####");
-			tfDataNascimentoDentista = new javax.swing.JFormattedTextField(tf_DataNascimentoDentista);
-		} catch (Exception e) {
-		}
-		tfDataNascimentoDentista.setBounds(577, 41, 142, 20);
-		dadosPessoais.add(tfDataNascimentoDentista);
 
 		tfEmailDentista = new JTextField();
 		tfEmailDentista.setColumns(10);
 		tfEmailDentista.setBounds(418, 87, 301, 20);
 		dadosPessoais.add(tfEmailDentista);
 
-		cbEstadoCRODentista = new JComboBox();
-		cbEstadoCRODentista.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Acre (AC)", "Alagoas (AL)",
-				"Amapá (AP)", "Amazonas (AM)", "Bahia (BA)", "Ceará (CE)", "Distrito Federal (DF)",
-				"Espírito Santo (ES)", "Goiás (GO)", "Maranhão (MA)", "Mato Grosso (MT)", "Mato Grosso do Sul (MS)",
-				"Minas Gerais (MG)", "Pará (PA)", "Paraíba (PB)", "Paraná (PR)", "Pernambuco (PE)", "Piauí (PI)",
-				"Rio de Janeiro (RJ)", "Rio Grande do Norte (RN)", "Rio Grande do Sul (RS)", "Rondônia (RO)",
-				"Roraima (RR)", "Santa Catarina (SC)", "São Paulo (SP)", "Sergipe (SE)", "Tocantins (TO)" }));
-		cbEstadoCRODentista.setBounds(129, 136, 164, 20);
-		dadosPessoais.add(cbEstadoCRODentista);
-
-		cbEstadoCivilDentista = new JComboBox();
-		cbEstadoCivilDentista
-				.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Casado", "Solteiro", "Outros" }));
-		cbEstadoCivilDentista.setBounds(284, 87, 124, 20);
-		dadosPessoais.add(cbEstadoCivilDentista);
-
 		tfNomeDentista = new JTextField();
 		tfNomeDentista.setColumns(10);
 		tfNomeDentista.setBounds(10, 40, 557, 20);
 		dadosPessoais.add(tfNomeDentista);
-
-		cbSexoDentista = new JComboBox();
-		cbSexoDentista
-				.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Masculino", "Feminino", "Outros" }));
-		cbSexoDentista.setBounds(129, 87, 142, 20);
-		dadosPessoais.add(cbSexoDentista);
 
 		//////////////////// PANEL 2 - ENDEREÇO
 		JPanel endereco = new JPanel();
@@ -222,21 +218,21 @@ public class CadastroDentista extends JDialog {
 		endereco.add(lblTelefone);
 
 		//////////////////// TEXT FIELDS, COMBO BOXES, ETC
-		tfEnderecoDentista = new JTextField();
-		tfEnderecoDentista.setColumns(10);
-		tfEnderecoDentista.setBounds(10, 24, 555, 20);
-		endereco.add(tfEnderecoDentista);
-
-		tfCidadeDentista = new JTextField();
-		tfCidadeDentista.setColumns(10);
-		tfCidadeDentista.setBounds(10, 70, 278, 20);
-		endereco.add(tfCidadeDentista);
-
+		cbEstadoDentista = new JComboBox();
+		cbEstadoDentista.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Acre (AC)", "Alagoas (AL)",
+				"Amapá (AP)", "Amazonas (AM)", "Bahia (BA)", "Ceará (CE)", "Distrito Federal (DF)",
+				"Espírito Santo (ES)", "Goiás (GO)", "Maranhão (MA)", "Mato Grosso (MT)", "Mato Grosso do Sul (MS)",
+				"Minas Gerais (MG)", "Pará (PA)", "Paraíba (PB)", "Paraná (PR)", "Pernambuco (PE)", "Piauí (PI)",
+				"Rio de Janeiro (RJ)", "Rio Grande do Norte (RN)", "Rio Grande do Sul (RS)", "Rondônia (RO)",
+				"Roraima (RR)", "Santa Catarina (SC)", "São Paulo (SP)", "Sergipe (SE)", "Tocantins (TO)" }));
+		cbEstadoDentista.setBounds(405, 70, 160, 20);
+		endereco.add(cbEstadoDentista);
+		
 		tfBairroDentista = new JTextField();
 		tfBairroDentista.setColumns(10);
 		tfBairroDentista.setBounds(575, 24, 144, 20);
 		endereco.add(tfBairroDentista);
-
+		
 		tfCepDentista = new JTextField();
 		try {
 			javax.swing.text.MaskFormatter tf_CepDentista = new javax.swing.text.MaskFormatter("##.###-###");
@@ -245,6 +241,16 @@ public class CadastroDentista extends JDialog {
 		}
 		tfCepDentista.setBounds(298, 70, 97, 20);
 		endereco.add(tfCepDentista);
+
+		tfCidadeDentista = new JTextField();
+		tfCidadeDentista.setColumns(10);
+		tfCidadeDentista.setBounds(10, 70, 278, 20);
+		endereco.add(tfCidadeDentista);
+		
+		tfEnderecoDentista = new JTextField();
+		tfEnderecoDentista.setColumns(10);
+		tfEnderecoDentista.setBounds(10, 24, 555, 20);
+		endereco.add(tfEnderecoDentista);
 
 		tfTelefoneDentista = new JTextField();
 		try {
@@ -256,16 +262,6 @@ public class CadastroDentista extends JDialog {
 		tfTelefoneDentista.setBounds(575, 70, 144, 20);
 		endereco.add(tfTelefoneDentista);
 
-		cbEstadoDentista = new JComboBox();
-		cbEstadoDentista.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "Acre (AC)", "Alagoas (AL)",
-				"Amapá (AP)", "Amazonas (AM)", "Bahia (BA)", "Ceará (CE)", "Distrito Federal (DF)",
-				"Espírito Santo (ES)", "Goiás (GO)", "Maranhão (MA)", "Mato Grosso (MT)", "Mato Grosso do Sul (MS)",
-				"Minas Gerais (MG)", "Pará (PA)", "Paraíba (PB)", "Paraná (PR)", "Pernambuco (PE)", "Piauí (PI)",
-				"Rio de Janeiro (RJ)", "Rio Grande do Norte (RN)", "Rio Grande do Sul (RS)", "Rondônia (RO)",
-				"Roraima (RR)", "Santa Catarina (SC)", "São Paulo (SP)", "Sergipe (SE)", "Tocantins (TO)" }));
-		cbEstadoDentista.setBounds(405, 70, 160, 20);
-		endereco.add(cbEstadoDentista);
-
 		//////////////////// BOTÕES
 		JButton btSalvar = new JButton("Salvar");
 		btSalvar.addActionListener(new ActionListener() {
@@ -276,7 +272,7 @@ public class CadastroDentista extends JDialog {
 					dentista.setCidadeDentista(tfCidadeDentista.getText());
 					dentista.setCPFDentista(tfCpfDentista.getText());
 					dentista.setCRODentista(tfCRODentista.getText());
-					dentista.setDataNascimentoDentista(tfDataNascimentoDentista.getText());
+					dentista.setDataNascimentoDentista(dtDataNascimentoDentista.getDate());
 					dentista.setEmailDentista(tfEmailDentista.getText());
 					dentista.setEnderecoDentista(tfEnderecoDentista.getText());
 					dentista.setNomeDentista(tfNomeDentista.getText());
@@ -292,21 +288,22 @@ public class CadastroDentista extends JDialog {
 
 					if (dentista.getIdDentista() == null) {
 						if (dentistaDAO.salvar(dentista)) {
+							dentista.setIdDentista(null);
 							tfBairroDentista.setText(null);
 							tfCepDentista.setText(null);
 							tfCidadeDentista.setText(null);
 							tfCpfDentista.setText(null);
 							tfCRODentista.setText(null);
-							tfDataNascimentoDentista.setText(null);
 							tfEmailDentista.setText(null);
 							tfEnderecoDentista.setText(null);
 							tfNomeDentista.setText(null);
 							tfTelefoneDentista.setText(null);
-							cbCategoriaDentista.setSelectedIndex(0);;
+							cbCategoriaDentista.setSelectedIndex(0);
 							cbEstadoCivilDentista.setSelectedIndex(0);
 							cbEstadoCRODentista.setSelectedIndex(0);
 							cbEstadoDentista.setSelectedIndex(0);
 							cbSexoDentista.setSelectedIndex(0);
+							dtDataNascimentoDentista.setDate(null);
 
 							JOptionPane.showMessageDialog(null, "Dentista salvo com sucesso!", "Sucesso",
 									JOptionPane.INFORMATION_MESSAGE);
@@ -362,11 +359,11 @@ public class CadastroDentista extends JDialog {
 		tfCidadeDentista.setText(dentista.getCidadeDentista());
 		tfCpfDentista.setText(dentista.getCPFDentista());
 		tfCRODentista.setText(dentista.getCRODentista());
-		tfDataNascimentoDentista.setText(dentista.getDataNascimentoDentista());
 		tfEmailDentista.setText(dentista.getEmailDentista());
 		tfEnderecoDentista.setText(dentista.getEnderecoDentista());
 		tfNomeDentista.setText(dentista.getNomeDentista());
 		tfTelefoneDentista.setText(dentista.getTelDentista());
+		dtDataNascimentoDentista.setDate(dentista.getDataNascimentoDentista());
 		cbCategoriaDentista.setSelectedItem(dentista.getCategoriaDentista());
 		cbEstadoCivilDentista.setSelectedItem(dentista.getEstadoCivilDentista());
 		cbEstadoCRODentista.setSelectedItem(dentista.getEstadoCRODentista());

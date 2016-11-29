@@ -1,8 +1,12 @@
 package com.infotreco.model;
 
+import java.util.Date;
+
 import javax.persistence.Id;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 import javax.persistence.GeneratedValue;
 
 @Entity
@@ -19,8 +23,9 @@ public class Dentista {
 	@Column(length = 20)
 	private String cpfDentista;
 
-	@Column(length = 10)
-	private String dataNascimentoDentista;
+	@Column(length = 20)
+	@Temporal(TemporalType.DATE)
+	private Date dataNascimentoDentista;
 
 	@Column(length = 200)
 	private String enderecoDentista;
@@ -88,11 +93,11 @@ public class Dentista {
 		this.cpfDentista = cpfDentista;
 	}
 
-	public String getDataNascimentoDentista() {
+	public Date getDataNascimentoDentista() {
 		return dataNascimentoDentista;
 	}
 
-	public void setDataNascimentoDentista(String dataNascimentoDentista) {
+	public void setDataNascimentoDentista(Date dataNascimentoDentista) {
 		this.dataNascimentoDentista = dataNascimentoDentista;
 	}
 
