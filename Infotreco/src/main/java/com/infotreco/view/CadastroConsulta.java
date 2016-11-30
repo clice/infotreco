@@ -162,6 +162,14 @@ public class CadastroConsulta extends JFrame {
 				} else {
 					cbParcelaConsulta.setEnabled(false);
 				}
+
+				if (item.equals("À Prazo")) {
+					consulta.setStatusPagamentoConsulta(false);
+				} else if (item.equals("Cartão de Débito")) {
+					consulta.setStatusPagamentoConsulta(true);
+				} else if (item.equals("À Vista")) {
+					consulta.setStatusPagamentoConsulta(true);
+				}
 			}
 		});
 		cbFormaPagamentoConsulta.setBounds(10, 192, 140, 22);
@@ -191,6 +199,18 @@ public class CadastroConsulta extends JFrame {
 		panel.add(cbPacienteConsulta);
 
 		cbParcelaConsulta = new JComboBox();
+		cbParcelaConsulta.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				cbParcelaConsulta = (JComboBox) arg0.getSource();
+				String item = (String) cbParcelaConsulta.getSelectedItem();
+
+				if (item.equals("1x")) {
+					consulta.setStatusPagamentoConsulta(true);
+				} else {
+					consulta.setStatusPagamentoConsulta(false);
+				}
+			}
+		});
 		cbParcelaConsulta.setEnabled(false);
 		cbParcelaConsulta
 				.setModel(new DefaultComboBoxModel(new String[] { "Selecione", "1x", "2x", "4x", "6x", "12x" }));
@@ -200,9 +220,8 @@ public class CadastroConsulta extends JFrame {
 		cbProcedimentoConsulta = new JComboBox();
 		cbProcedimentoConsulta.setBounds(312, 136, 425, 22);
 		cbProcedimentoConsulta.setModel(new DefaultComboBoxModel(new String[] { "Selecione o Procedimento", "Limpeza",
-				"Restauração", "Canal", "Revisão", "Extração de Dente",
-				"Clareamento Dental", "Aparelho Ortodôntico Fixo  Arcada Superior",
-				"Aparelho Ortodôntico Fixo  Arcada Inferior",
+				"Restauração", "Canal", "Revisão", "Extração de Dente", "Clareamento Dental",
+				"Aparelho Ortodôntico Fixo  Arcada Superior", "Aparelho Ortodôntico Fixo  Arcada Inferior",
 				"Aparelho Ortodôntico Fixo Parcial - Arcada Inferior",
 				"Aparelho Ortodôntico Fixo Parcial - Arcada Superior", "Aparelho Ortodôntico Funcional",
 				"Consulta de Emergência", "Consulta de Urgência",
@@ -272,9 +291,11 @@ public class CadastroConsulta extends JFrame {
 
 		JButton btSair = new JButton("Sair");
 		btSair.addActionListener(new ActionListener() {
+
 			public void actionPerformed(ActionEvent arg0) {
 				dispose();
 			}
+
 		});
 		btSair.setIcon(new ImageIcon(CadastroConsulta.class.getResource("/com/infotreco/img/sair.png")));
 		btSair.setBounds(454, 245, 114, 37);
@@ -303,5 +324,4 @@ public class CadastroConsulta extends JFrame {
 		cbProcedimentoConsulta.setSelectedItem(consulta.getProcedimentoConsulta());
 		cbFormaPagamentoConsulta.setSelectedItem(consulta.getFormaPagamentoConsulta());
 	}
-
 }

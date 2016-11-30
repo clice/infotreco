@@ -8,7 +8,7 @@ import javax.swing.table.AbstractTableModel;
 
 public class HistoricoConsultasModel extends AbstractTableModel {
 
-	public String[] colunas = { "Código", "Horário", "Data", "Dentista", "Valor" };
+	public String[] colunas = { "Código", "Horário", "Data", "Dentista", "Procedimento", "Valor" };
 
 	public List<Consulta> consultas;
 
@@ -42,8 +42,11 @@ public class HistoricoConsultasModel extends AbstractTableModel {
 		case 2:
 			return consultaDAO.transformarDataParaString(consulta.getDataConsulta());
 
-		case 4:
+		case 3:
 			return consulta.getNomeDentista();
+			
+		case 4:
+			return consulta.getProcedimentoConsulta();
 			
 		case 5:
 			return consultaDAO.formatarDoubleParaDinheiro(consulta.getValorConsulta());
@@ -73,6 +76,9 @@ public class HistoricoConsultasModel extends AbstractTableModel {
 
 		case 4:
 			return colunas[4];
+			
+		case 5:
+			return colunas[5];
 		}
 
 		return null;

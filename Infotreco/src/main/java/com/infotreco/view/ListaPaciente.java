@@ -74,32 +74,20 @@ public class ListaPaciente extends JFrame {
 		//////////////////// BOTÕES ////////////////////
 
 		/////////////////// PERFIL ////////////////////
-
 		JButton btnVerPerfil = new JButton("Ver Perfil");
 		btnVerPerfil.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
+			public void actionPerformed(ActionEvent e) {
 				int linhaSelecionada = tbPacientes.getSelectedRow();
 
-				try {
-					if (linhaSelecionada < 0) {
-						JOptionPane.showMessageDialog(rootPane, "Selecione um registro!");
-					} else {
-						PacienteModel pModel = (PacienteModel) tbPacientes.getModel();
-						
-						
-						ConsultaDAO consultaDAO = new ConsultaDAO();
-						String nomePaciente = tbPacientes.getColumnName(1);
-
-						Paciente paciente = (Paciente) pModel.getValueAt(linhaSelecionada);
-						
-						HistoricoConsultasModel hModel = new HistoricoConsultasModel(
-						consultaDAO.selecionar("nomePaciente", nomePaciente));
-
-						PerfilPaciente pp = new PerfilPaciente(paciente);
-						pp.setVisible(true);
-						pp.setLocationRelativeTo(null);
-					}
-				} catch (Exception e) {
+				if (linhaSelecionada < 0) {
+					JOptionPane.showMessageDialog(rootPane, "Selecione um registo!");
+				} else {
+					PacienteModel pModel = (PacienteModel) tbPacientes.getModel();
+					Paciente paciente = (Paciente) pModel.getValueAt(linhaSelecionada);
+					
+					PerfilPaciente pPerfilPaciente = new PerfilPaciente(paciente);
+					pPerfilPaciente.setVisible(true);
+					pPerfilPaciente.setLocationRelativeTo(null);
 				}
 			}
 		});

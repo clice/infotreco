@@ -9,10 +9,13 @@ import javax.swing.border.EmptyBorder;
 
 import com.infotreco.model.Consulta;
 import com.infotreco.model.ConsultaModel;
+import com.infotreco.model.HistoricoConsultasModel;
+import com.infotreco.model.Paciente;
 import com.infotreco.model.SaldoTotalModel;
 import com.infotreco.model.SaldoReceberModel;
 import com.infotreco.repository.ConsultaDAO;
 import com.infotreco.repository.DAO;
+import com.infotreco.repository.GenericDAO;
 
 import java.awt.Toolkit;
 import javax.swing.JTable;
@@ -34,10 +37,9 @@ public class SaldoFinanceiro extends JFrame {
 
 	private JTable tbSaldoTotal;
 	private JPanel contentPane;
-
-	private JTextField tfValorTotal;
-	private JTextField tfValorReceber;
 	private JTable tbSaldoReceber;
+	private JLabel lbValorTotal2;
+	private JLabel lbValorReceber2;
 
 	/**
 	 * Launch the application.
@@ -72,13 +74,24 @@ public class SaldoFinanceiro extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-		JButton btSair = new JButton("Sair");
-		btSair.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				dispose();
-			}
-		});
+		//////////////////// LABELS ////////////////////
+		JLabel lbValorTotal1 = new JLabel("Valor Total:");
+		lbValorTotal1.setBounds(10, 318, 72, 14);
+		contentPane.add(lbValorTotal1);
 
+		JLabel lbValorReceber1 = new JLabel("Valor a Receber:");
+		lbValorReceber1.setBounds(406, 318, 104, 14);
+		contentPane.add(lbValorReceber1);
+
+		lbValorTotal2 = new JLabel();
+		lbValorTotal2.setBounds(84, 318, 109, 14);
+		contentPane.add(lbValorTotal2);
+
+		lbValorReceber2 = new JLabel();
+		lbValorReceber2.setBounds(507, 318, 104, 14);
+		contentPane.add(lbValorReceber2);
+
+		//////////////////// TABLES ////////////////////
 		tbSaldoTotal = new JTable();
 		tbSaldoTotal.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		tbSaldoTotal.setBorder(new LineBorder(new Color(0, 0, 0)));
@@ -93,32 +106,21 @@ public class SaldoFinanceiro extends JFrame {
 		tbSaldoReceber.setBorder(new LineBorder(new Color(0, 0, 0)));
 		tbSaldoReceber.setBounds(1, 1, 173, 16);
 		contentPane.add(tbSaldoReceber);
-
+		
 		JScrollPane Colunas2 = new JScrollPane(tbSaldoReceber);
 		Colunas2.setBounds(406, 11, 375, 296);
 		contentPane.add(Colunas2);
 
+		//////////////////// BOTÕES ////////////////////
+		JButton btSair = new JButton("Sair");
+		btSair.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				dispose();
+			}
+		});
 		btSair.setIcon(new ImageIcon(SaldoFinanceiro.class.getResource("/com/infotreco/img/sair.png")));
-		btSair.setBounds(675, 346, 104, 34);
+		btSair.setBounds(677, 348, 104, 34);
 		contentPane.add(btSair);
-
-		tfValorTotal = new JTextField();
-		tfValorTotal.setBounds(80, 315, 109, 20);
-		contentPane.add(tfValorTotal);
-		tfValorTotal.setColumns(10);
-
-		tfValorReceber = new JTextField();
-		tfValorReceber.setBounds(670, 315, 109, 20);
-		contentPane.add(tfValorReceber);
-		tfValorReceber.setColumns(10);
-
-		JLabel lbValorTotal = new JLabel("Valor Total:");
-		lbValorTotal.setBounds(10, 318, 72, 14);
-		contentPane.add(lbValorTotal);
-
-		JLabel lbValorReceber = new JLabel("Valor a Receber:");
-		lbValorReceber.setBounds(567, 318, 104, 14);
-		contentPane.add(lbValorReceber);
 
 		SaldoTotal();
 		SaldoReceber();
@@ -128,30 +130,30 @@ public class SaldoFinanceiro extends JFrame {
 
 	/////////////// MÉTODO PARA CALCULAR O TOTAL RECEBIDO ///////////////////
 	public void somaTotal() {
-
 		double total = 0;
 		String valor = "";
 		int linhas = tbSaldoTotal.getRowCount();
+		ConsultaDAO cDAO = new ConsultaDAO();
 
 		for (int i = 0; i < linhas; i++) {
 			valor = String.valueOf(tbSaldoTotal.getValueAt(i, 1));
 			total = total + Double.parseDouble(valor);
 		}
-		tfValorTotal.setText("R$ " + total);
+		lbValorTotal2.setText(cDAO.formatarDoubleParaDinheiro(total));
 	}
 
 	/////////////// MÉTODO PARA CALCULAR O TOTAL A RECEBER ///////////////////
 	public void somaReceber() {
-
 		double total = 0;
 		String valor = "";
 		int linhas = tbSaldoReceber.getRowCount();
+		ConsultaDAO cDAO = new ConsultaDAO();
 
 		for (int i = 0; i < linhas; i++) {
 			valor = String.valueOf(tbSaldoReceber.getValueAt(i, 1));
 			total = total + Double.parseDouble(valor);
 		}
-		tfValorReceber.setText("R$ " + total);
+		lbValorReceber2.setText(cDAO.formatarDoubleParaDinheiro(total));
 	}
 
 	/////////////// CHAMANDO MÉTODO PARA PREENCHER A TABELA ///////////////////
@@ -163,8 +165,10 @@ public class SaldoFinanceiro extends JFrame {
 
 	/////////////// CHAMANDO MÉTODO PARA PREENCHER A TABELA ///////////////////
 	private void SaldoReceber() {
-		DAO<Consulta> daoC = new ConsultaDAO();
-		SaldoReceberModel sModel = new SaldoReceberModel(daoC.listar());
+		ConsultaDAO consultaDAO = new ConsultaDAO();
+
+		SaldoReceberModel sModel = new SaldoReceberModel(consultaDAO.selecionar("statusPagamentoConsulta", false));
+
 		tbSaldoReceber.setModel(sModel);
 	}
 }

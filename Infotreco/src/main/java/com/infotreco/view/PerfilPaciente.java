@@ -1,35 +1,36 @@
 package com.infotreco.view;
 
 import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 import java.awt.Toolkit;
-import javax.swing.JLabel;
-import javax.swing.JTable;
-import javax.swing.ListSelectionModel;
-import javax.swing.ImageIcon;
-import javax.swing.SwingConstants;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import javax.swing.border.LineBorder;
 
-import com.infotreco.model.Consulta;
-import com.infotreco.model.HistoricoConsultasModel;
 import com.infotreco.model.Paciente;
 import com.infotreco.model.PacienteModel;
-import com.infotreco.repository.ConsultaDAO;
 import com.infotreco.repository.DAO;
 import com.infotreco.repository.PacienteDAO;
 
+import javax.swing.JTable;
+import javax.swing.JButton;
+import javax.swing.ImageIcon;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Font;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+
+import com.infotreco.model.Consulta;
+import com.infotreco.model.HistoricoConsultasModel;
+import com.infotreco.repository.ConsultaDAO;
+
+import java.awt.Font;
 
 public class PerfilPaciente extends JFrame {
-
-	private Paciente paciente;
 
 	private JPanel contentPane;
 	private JTable tbHistoricoConsultas;
@@ -60,20 +61,45 @@ public class PerfilPaciente extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit()
 				.getImage(PerfilPaciente.class.getResource("/com/infotreco/img/userFormLogin.png")));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 663, 518);
+		setBounds(100, 100, 811, 518);
 
 		//////////////////// PAINEL////////////////////
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-		
-				//////////////////// TABLE////////////////////		
-				tbHistoricoConsultas = new JTable();
-				tbHistoricoConsultas.setBounds(12, 397, 621, -171);
-				contentPane.add(tbHistoricoConsultas);
-				tbHistoricoConsultas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
+		//////////////////// BOTÕES////////////////////
+		JButton btSair = new JButton("Sair");
+		btSair.setIcon(new ImageIcon(PerfilPaciente.class.getResource("/com/infotreco/img/sair.png")));
+		btSair.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				dispose();
+			}
+		});
+		btSair.setBounds(664, 431, 121, 37);
+		contentPane.add(btSair);
+
+		//////////////////// TABLE////////////////////
+		tbHistoricoConsultas = new JTable();
+		tbHistoricoConsultas.setBounds(12, 397, 621, 171);
+		contentPane.add(tbHistoricoConsultas);
+		tbHistoricoConsultas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		
+		JScrollPane scrollPane = new JScrollPane(tbHistoricoConsultas);
+		scrollPane.setBounds(10, 224, 775, 187);
+		contentPane.add(scrollPane);
+	}
+	
+	public PerfilPaciente() {
+		initComponents();
+	}
+
+	public PerfilPaciente(Paciente paciente) {
+		initComponents();
+		
+		PacienteDAO pacienteDAO = new PacienteDAO();
+		
 		//////////////////// LABELS////////////////////
 		JLabel lbHistoricoConsultas = new JLabel("Histórico de consultas:");
 		lbHistoricoConsultas.setFont(new Font("Tahoma", Font.BOLD, 15));
@@ -86,30 +112,6 @@ public class PerfilPaciente extends JFrame {
 		lbPerfilPaciente.setBounds(10, 11, 135, 155);
 		contentPane.add(lbPerfilPaciente);
 
-		//////////////////// BOTÕES////////////////////
-		JButton btSair = new JButton("Sair");
-		btSair.setIcon(new ImageIcon(PerfilPaciente.class.getResource("/com/infotreco/img/sair.png")));
-		btSair.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				dispose();
-			}
-		});
-		btSair.setBounds(517, 424, 121, 37);
-		contentPane.add(btSair);
-
-		preencherTabela();
-	}
-
-	public PerfilPaciente() {
-		initComponents();
-	}
-
-	public PerfilPaciente(Paciente paciente) {
-		initComponents();
-
-		PacienteDAO pacienteDAO = new PacienteDAO();
-
-		//////////////////// LABELS////////////////////
 		JLabel lblBairro = new JLabel("Bairro: " + paciente.getBairroPaciente());
 		lblBairro.setBounds(398, 115, 205, 16);
 		contentPane.add(lblBairro);
@@ -134,17 +136,18 @@ public class PerfilPaciente extends JFrame {
 		JLabel lbNomePaciente = new JLabel("Nome: " + paciente.getNomePaciente());
 		lbNomePaciente.setBounds(175, 28, 443, 16);
 		contentPane.add(lbNomePaciente);
+
+		preencherTabela(paciente);
 	}
 
 	//////////////////// CHAMANDO MÉTODO PARA PREENCHER A TABELA
-	private void preencherTabela() {
-		DAO<Consulta> daoC = new ConsultaDAO();
-		HistoricoConsultasModel hModel = new HistoricoConsultasModel(daoC.listar());
+	private void preencherTabela(Paciente paciente) {
+		ConsultaDAO consultaDAO = new ConsultaDAO();
+		String nomePaciente = paciente.getNomePaciente();
+
+		HistoricoConsultasModel hModel = new HistoricoConsultasModel(
+				consultaDAO.selecionar("nomePaciente", nomePaciente));
 		tbHistoricoConsultas.setModel(hModel);
-		
-		/*PacienteModel pModel = new PacienteModel(
-							pacienteDAO.selecionar("nomePaciente", tfBuscar.getText()));
-					tbPacientes.setModel(pModel);*/
 	}
 
 }

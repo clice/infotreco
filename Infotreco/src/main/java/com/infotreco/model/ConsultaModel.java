@@ -52,7 +52,7 @@ public class ConsultaModel extends AbstractTableModel {
 			return consulta.getProcedimentoConsulta();
 
 		case 6:
-			return consulta.getValorConsulta();
+			return consultaDAO.formatarDoubleParaDinheiro(consulta.getValorConsulta());
 
 		}
 

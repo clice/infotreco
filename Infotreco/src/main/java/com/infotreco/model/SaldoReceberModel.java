@@ -4,6 +4,8 @@ import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
+import com.infotreco.repository.ConsultaDAO;
+
 public class SaldoReceberModel extends AbstractTableModel {
 
 	public String[] colunas = { "Nome", "Valor", "Forma de Pagamento"};
@@ -27,6 +29,8 @@ public class SaldoReceberModel extends AbstractTableModel {
 	@Override
 	public Object getValueAt(int linha, int coluna) {
 		Consulta consulta = consultas.get(linha);
+		
+		ConsultaDAO consultaDAO = new ConsultaDAO();
 
 		switch (coluna) {
 		case 0:
