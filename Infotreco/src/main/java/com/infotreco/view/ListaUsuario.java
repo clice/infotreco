@@ -211,6 +211,6 @@ public class ListaUsuario extends JFrame {
 		UsuarioModel uModel = new UsuarioModel(daoU.listar());
 		tbUsuarios.setModel(uModel);
 		
-		tbUsuarios.setRowSorter(new TableRowSorter<>(uModel));
+		
 	}
 }

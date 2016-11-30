@@ -214,8 +214,6 @@ public class ListaDentista extends JFrame {
 		DAO<Dentista> daoD = new DentistaDAO();
 		DentistaModel dModel = new DentistaModel(daoD.listar());
 		tbDentistas.setModel(dModel);
-		
-		tbDentistas.setRowSorter(new TableRowSorter<>(dModel));
 	}
 
 }

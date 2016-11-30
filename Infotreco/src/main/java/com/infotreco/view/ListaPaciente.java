@@ -12,6 +12,7 @@ import java.awt.Toolkit;
 import com.infotreco.model.HistoricoConsultasModel;
 import com.infotreco.model.Paciente;
 import com.infotreco.model.PacienteModel;
+import com.infotreco.model.UsuarioModel;
 import com.infotreco.repository.ConsultaDAO;
 import com.infotreco.repository.DAO;
 import com.infotreco.repository.PacienteDAO;
@@ -234,10 +235,6 @@ public class ListaPaciente extends JFrame {
 		scrollPane.setBounds(10, 103, 982, 343);
 		contentPane.add(scrollPane);
 		
-		//PacienteModel pModel = (PacienteModel) tbPacientes.getModel();
-		
-		
-
 		preencherTabela();
 	}
 
@@ -247,6 +244,5 @@ public class ListaPaciente extends JFrame {
 		PacienteModel pModel = new PacienteModel(daoP.listar());
 		tbPacientes.setModel(pModel);
 		
-		tbPacientes.setRowSorter(new TableRowSorter<>(pModel));
 	}
 }

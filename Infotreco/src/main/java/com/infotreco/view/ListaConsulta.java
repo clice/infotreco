@@ -231,8 +231,6 @@ public class ListaConsulta extends JFrame {
 		DAO<Consulta> daoC = new ConsultaDAO();
 		ConsultaModel cModel = new ConsultaModel(daoC.listar());
 		tbConsultas.setModel(cModel);
-		
-		tbConsultas.setRowSorter(new TableRowSorter<>(cModel));
 	}
 	
 }
