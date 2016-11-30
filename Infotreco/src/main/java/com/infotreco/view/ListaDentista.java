@@ -6,6 +6,8 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.TableRowSorter;
+
 import java.awt.Toolkit;
 
 import com.infotreco.model.Dentista;
@@ -212,6 +214,8 @@ public class ListaDentista extends JFrame {
 		DAO<Dentista> daoD = new DentistaDAO();
 		DentistaModel dModel = new DentistaModel(daoD.listar());
 		tbDentistas.setModel(dModel);
+		
+		tbDentistas.setRowSorter(new TableRowSorter<>(dModel));
 	}
 
 }

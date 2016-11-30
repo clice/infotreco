@@ -5,6 +5,8 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.TableRowSorter;
+
 import java.awt.Toolkit;
 
 import com.infotreco.model.HistoricoConsultasModel;
@@ -70,6 +72,8 @@ public class ListaPaciente extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
+		
+		
 
 		//////////////////// BOTÕES ////////////////////
 
@@ -229,6 +233,10 @@ public class ListaPaciente extends JFrame {
 		JScrollPane scrollPane = new JScrollPane(tbPacientes);
 		scrollPane.setBounds(10, 103, 982, 343);
 		contentPane.add(scrollPane);
+		
+		//PacienteModel pModel = (PacienteModel) tbPacientes.getModel();
+		
+		
 
 		preencherTabela();
 	}
@@ -238,5 +246,7 @@ public class ListaPaciente extends JFrame {
 		DAO<Paciente> daoP = new PacienteDAO();
 		PacienteModel pModel = new PacienteModel(daoP.listar());
 		tbPacientes.setModel(pModel);
+		
+		tbPacientes.setRowSorter(new TableRowSorter<>(pModel));
 	}
 }

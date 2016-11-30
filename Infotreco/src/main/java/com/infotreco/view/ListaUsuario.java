@@ -6,6 +6,8 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.TableRowSorter;
+
 import java.awt.Toolkit;
 
 import com.infotreco.model.Usuario;
@@ -208,5 +210,7 @@ public class ListaUsuario extends JFrame {
 		DAO<Usuario> daoU = new UsuarioDAO();
 		UsuarioModel uModel = new UsuarioModel(daoU.listar());
 		tbUsuarios.setModel(uModel);
+		
+		tbUsuarios.setRowSorter(new TableRowSorter<>(uModel));
 	}
 }

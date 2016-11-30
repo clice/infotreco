@@ -42,6 +42,7 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -230,6 +231,8 @@ public class ListaConsulta extends JFrame {
 		DAO<Consulta> daoC = new ConsultaDAO();
 		ConsultaModel cModel = new ConsultaModel(daoC.listar());
 		tbConsultas.setModel(cModel);
+		
+		tbConsultas.setRowSorter(new TableRowSorter<>(cModel));
 	}
 	
 }
